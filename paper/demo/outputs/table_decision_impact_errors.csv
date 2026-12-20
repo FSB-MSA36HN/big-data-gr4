@@ -1,0 +1,6 @@
+Id_Error,Data_Target_Type,Id_type_data,Impact_Error
+ID-ER1,S,ID-TD1,+
+ID-ER2,S,ID-TD2,+
+ID-ER3,S,ID-TD1,+
+ID-ER4,S,ID-TD4,+
+ID-ER5,SS,ID-TD3,-

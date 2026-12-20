@@ -1,0 +1,106 @@
+{
+  "total_test_rows": 4875,
+  "total_errors": 194,
+  "false_positives_count": 76,
+  "false_negatives_count": 118,
+  "sample_false_positives": [
+    {
+      "review_id": "REV-18238",
+      "category": "Electronics",
+      "true_label": 0,
+      "predicted": 1,
+      "prob_positive": 0.9887,
+      "review_text": "Honestly surprised by how well-made this wireless earbuds feels. Friends noticed it right away and asked where I got it because the charging speed is so good. No regrets at all with this purchase."
+    },
+    {
+      "review_id": "REV-21863",
+      "category": "Sports & Outdoors",
+      "true_label": 0,
+      "predicted": 1,
+      "prob_positive": 0.9881,
+      "review_text": "Exactly what I needed \u2014 this waterproof dry bag works seamlessly every single day. Friends noticed it right away and asked where I got it because the lightweight portability is so good. No regrets at all with this purchase. Shipping took about three business days."
+    },
+    {
+      "review_id": "REV-15002",
+      "category": "Sports & Outdoors",
+      "true_label": 0,
+      "predicted": 1,
+      "prob_positive": 0.986,
+      "review_text": "This waterproof dry bag exceeded my expectations in almost every way. Friends noticed it right away and asked where I got it because the lightweight portability is so good. Five stars well earned! Ordered during a weekend sale."
+    },
+    {
+      "review_id": "REV-18709",
+      "category": "Books & Media",
+      "true_label": 0,
+      "predicted": 1,
+      "prob_positive": 0.9835,
+      "review_text": "Exactly what I needed \u2014 this sci-fi trilogy works seamlessly every single day. I especially appreciate the chapter pacing, which makes daily use effortless. Customer service was also prompt when I asked a quick question."
+    },
+    {
+      "review_id": "REV-19860",
+      "category": "Books & Media",
+      "true_label": 0,
+      "predicted": 1,
+      "prob_positive": 0.9829,
+      "review_text": "I bought this audiobook set last month and it has been fantastic so far. Friends noticed it right away and asked where I got it because the writing clarity is so good. No regrets at all with this purchase. Bought this as a replacement for my previous one."
+    },
+    {
+      "review_id": "REV-13667",
+      "category": "Beauty & Personal Care",
+      "true_label": 0,
+      "predicted": 1,
+      "prob_positive": 0.9825,
+      "review_text": "Solid value and dependable performance from this argan oil shampoo. Friends noticed it right away and asked where I got it because the subtle fragrance is so good. Would definitely buy again and recommend to family. Purchased after reading several online reviews."
+    }
+  ],
+  "sample_false_negatives": [
+    {
+      "review_id": "REV-12345",
+      "category": "Electronics",
+      "true_label": 1,
+      "predicted": 0,
+      "prob_negative": 0.9807,
+      "review_text": "Very disappointed with this smartwatch; it did not live up to the listing. The bluetooth pairing is noticeably poor and feels poorly engineered. Look for a more reputable brand instead."
+    },
+    {
+      "review_id": "REV-01039",
+      "category": "Beauty & Personal Care",
+      "true_label": 1,
+      "predicted": 0,
+      "prob_negative": 0.9737,
+      "review_text": "Not sure how this exfoliating scrub has good ratings because mine was awful. Right away I had issues with the packaging pump, making it barely usable. Definitely returning this and will not buy from this seller again. Purchased after reading several online reviews."
+    },
+    {
+      "review_id": "REV-05725",
+      "category": "Electronics",
+      "true_label": 1,
+      "predicted": 0,
+      "prob_negative": 0.9729,
+      "review_text": "Save your money and look elsewhere for a better external SSD. Customer support took forever to reply about the defective charging speed. Really frustrating experience overall. Used it mostly at home and occasionally while traveling."
+    },
+    {
+      "review_id": "REV-12597",
+      "category": "Sports & Outdoors",
+      "true_label": 1,
+      "predicted": 0,
+      "prob_negative": 0.9724,
+      "review_text": "Save your money and look elsewhere for a better insulated water bottle. Way below standard \u2014 the strap durability feels like a knockoff. Definitely returning this and will not buy from this seller again. Bought this as a replacement for my previous one."
+    },
+    {
+      "review_id": "REV-16584",
+      "category": "Electronics",
+      "true_label": 1,
+      "predicted": 0,
+      "prob_negative": 0.9724,
+      "review_text": "Not sure how this gaming mouse has good ratings because mine was awful. Way below standard \u2014 the build quality feels like a knockoff. Look for a more reputable brand instead."
+    },
+    {
+      "review_id": "REV-09088",
+      "category": "Fashion & Apparel",
+      "true_label": 1,
+      "predicted": 0,
+      "prob_negative": 0.9705,
+      "review_text": "This canvas backpack felt cheap the moment I opened the package. After minimal use, the color accuracy degraded rapidly and became unreliable. Learned my lesson the hard way \u2014 avoid this item."
+    }
+  ]
+}

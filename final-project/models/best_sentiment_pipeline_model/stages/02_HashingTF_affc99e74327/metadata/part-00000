@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.HashingTF","timestamp":1797752285367,"sparkVersion":"3.5.5","uid":"HashingTF_affc99e74327","paramMap":{"outputCol":"raw_tf","numFeatures":1024,"inputCol":"filtered_tokens"},"defaultParamMap":{"binary":false,"outputCol":"HashingTF_affc99e74327__output","numFeatures":262144}}

@@ -1,0 +1,343 @@
+{
+  "spark_version": "3.5.5",
+  "total_rows": 25000,
+  "rdd_elapsed_sec": 1.623,
+  "overall": [
+    {
+      "sentiment_label": 1,
+      "review_count": 14679,
+      "pct_share": 58.72,
+      "avg_words": 33.62,
+      "avg_chars": 209.26,
+      "avg_helpful": 3.85,
+      "avg_rating": 4.54
+    },
+    {
+      "sentiment_label": 0,
+      "review_count": 10321,
+      "pct_share": 41.28,
+      "avg_words": 32.86,
+      "avg_chars": 203.69,
+      "avg_helpful": 4.45,
+      "avg_rating": 1.55
+    }
+  ],
+  "by_category": [
+    {
+      "product_category": "Electronics",
+      "total_reviews": 6051,
+      "pos_reviews": 3402,
+      "neg_reviews": 2649,
+      "pos_rate_pct": 56.22,
+      "avg_rating": 3.24,
+      "avg_words": 33.1
+    },
+    {
+      "product_category": "Home & Kitchen",
+      "total_reviews": 5044,
+      "pos_reviews": 3024,
+      "neg_reviews": 2020,
+      "pos_rate_pct": 59.95,
+      "avg_rating": 3.35,
+      "avg_words": 33.7
+    },
+    {
+      "product_category": "Fashion & Apparel",
+      "total_reviews": 4426,
+      "pos_reviews": 2373,
+      "neg_reviews": 2053,
+      "pos_rate_pct": 53.62,
+      "avg_rating": 3.16,
+      "avg_words": 33.0
+    },
+    {
+      "product_category": "Books & Media",
+      "total_reviews": 3487,
+      "pos_reviews": 2348,
+      "neg_reviews": 1139,
+      "pos_rate_pct": 67.34,
+      "avg_rating": 3.55,
+      "avg_words": 33.1
+    },
+    {
+      "product_category": "Sports & Outdoors",
+      "total_reviews": 3007,
+      "pos_reviews": 1870,
+      "neg_reviews": 1137,
+      "pos_rate_pct": 62.19,
+      "avg_rating": 3.41,
+      "avg_words": 33.4
+    },
+    {
+      "product_category": "Beauty & Personal Care",
+      "total_reviews": 2985,
+      "pos_reviews": 1662,
+      "neg_reviews": 1323,
+      "pos_rate_pct": 55.68,
+      "avg_rating": 3.2,
+      "avg_words": 33.6
+    }
+  ],
+  "by_verified": [
+    {
+      "verified_purchase": "Yes",
+      "total_reviews": 20435,
+      "pos_rate_pct": 60.0,
+      "avg_rating": 3.34,
+      "avg_helpful": 4.11
+    },
+    {
+      "verified_purchase": "No",
+      "total_reviews": 4565,
+      "pos_rate_pct": 52.95,
+      "avg_rating": 3.13,
+      "avg_helpful": 4.08
+    }
+  ],
+  "monthly": [
+    {
+      "review_month": "2024-01",
+      "total_reviews": 798,
+      "pos_rate_pct": 57.89
+    },
+    {
+      "review_month": "2024-02",
+      "total_reviews": 742,
+      "pos_rate_pct": 59.43
+    },
+    {
+      "review_month": "2024-03",
+      "total_reviews": 816,
+      "pos_rate_pct": 59.19
+    },
+    {
+      "review_month": "2024-04",
+      "total_reviews": 813,
+      "pos_rate_pct": 57.32
+    },
+    {
+      "review_month": "2024-05",
+      "total_reviews": 955,
+      "pos_rate_pct": 60.63
+    },
+    {
+      "review_month": "2024-06",
+      "total_reviews": 1035,
+      "pos_rate_pct": 58.45
+    },
+    {
+      "review_month": "2024-07",
+      "total_reviews": 903,
+      "pos_rate_pct": 61.02
+    },
+    {
+      "review_month": "2024-08",
+      "total_reviews": 1028,
+      "pos_rate_pct": 60.51
+    },
+    {
+      "review_month": "2024-09",
+      "total_reviews": 979,
+      "pos_rate_pct": 59.04
+    },
+    {
+      "review_month": "2024-10",
+      "total_reviews": 1073,
+      "pos_rate_pct": 58.9
+    },
+    {
+      "review_month": "2024-11",
+      "total_reviews": 1552,
+      "pos_rate_pct": 59.86
+    },
+    {
+      "review_month": "2024-12",
+      "total_reviews": 1793,
+      "pos_rate_pct": 58.67
+    },
+    {
+      "review_month": "2025-01",
+      "total_reviews": 860,
+      "pos_rate_pct": 58.72
+    },
+    {
+      "review_month": "2025-02",
+      "total_reviews": 753,
+      "pos_rate_pct": 54.98
+    },
+    {
+      "review_month": "2025-03",
+      "total_reviews": 842,
+      "pos_rate_pct": 59.74
+    },
+    {
+      "review_month": "2025-04",
+      "total_reviews": 759,
+      "pos_rate_pct": 59.55
+    },
+    {
+      "review_month": "2025-05",
+      "total_reviews": 946,
+      "pos_rate_pct": 58.77
+    },
+    {
+      "review_month": "2025-06",
+      "total_reviews": 951,
+      "pos_rate_pct": 57.31
+    },
+    {
+      "review_month": "2025-07",
+      "total_reviews": 949,
+      "pos_rate_pct": 60.7
+    },
+    {
+      "review_month": "2025-08",
+      "total_reviews": 1021,
+      "pos_rate_pct": 59.75
+    },
+    {
+      "review_month": "2025-09",
+      "total_reviews": 961,
+      "pos_rate_pct": 56.92
+    },
+    {
+      "review_month": "2025-10",
+      "total_reviews": 1019,
+      "pos_rate_pct": 55.84
+    },
+    {
+      "review_month": "2025-11",
+      "total_reviews": 1501,
+      "pos_rate_pct": 57.69
+    },
+    {
+      "review_month": "2025-12",
+      "total_reviews": 1951,
+      "pos_rate_pct": 58.23
+    }
+  ],
+  "rdd_top_positive_words": [
+    {
+      "word": "every",
+      "count": 3107
+    },
+    {
+      "word": "solid",
+      "count": 2759
+    },
+    {
+      "word": "well",
+      "count": 2393
+    },
+    {
+      "word": "asked",
+      "count": 2355
+    },
+    {
+      "word": "quick",
+      "count": 2336
+    },
+    {
+      "word": "reliable",
+      "count": 2318
+    },
+    {
+      "word": "right",
+      "count": 2252
+    },
+    {
+      "word": "daily",
+      "count": 2224
+    },
+    {
+      "word": "use",
+      "count": 2215
+    },
+    {
+      "word": "during",
+      "count": 2099
+    },
+    {
+      "word": "purchased",
+      "count": 2085
+    },
+    {
+      "word": "especially",
+      "count": 2077
+    },
+    {
+      "word": "recommend",
+      "count": 2041
+    },
+    {
+      "word": "great",
+      "count": 1961
+    },
+    {
+      "word": "good",
+      "count": 1851
+    }
+  ],
+  "rdd_top_negative_words": [
+    {
+      "word": "way",
+      "count": 2559
+    },
+    {
+      "word": "frustrating",
+      "count": 2291
+    },
+    {
+      "word": "experience",
+      "count": 1938
+    },
+    {
+      "word": "look",
+      "count": 1822
+    },
+    {
+      "word": "money",
+      "count": 1704
+    },
+    {
+      "word": "good",
+      "count": 1574
+    },
+    {
+      "word": "quality",
+      "count": 1514
+    },
+    {
+      "word": "during",
+      "count": 1494
+    },
+    {
+      "word": "purchased",
+      "count": 1488
+    },
+    {
+      "word": "refund",
+      "count": 1465
+    },
+    {
+      "word": "packaging",
+      "count": 1414
+    },
+    {
+      "word": "better",
+      "count": 1304
+    },
+    {
+      "word": "price",
+      "count": 1255
+    },
+    {
+      "word": "yet",
+      "count": 1241
+    },
+    {
+      "word": "actual",
+      "count": 1241
+    }
+  ]
+}

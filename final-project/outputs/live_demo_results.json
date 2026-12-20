@@ -1,0 +1,107 @@
+{
+  "custom_reviews": [
+    {
+      "review_id": "DEMO-01",
+      "case_type": "Positive (Clear)",
+      "predicted": "POSITIVE",
+      "prob_positive": 0.8662,
+      "confidence_pct": 86.6
+    },
+    {
+      "review_id": "DEMO-02",
+      "case_type": "Negative (Clear)",
+      "predicted": "POSITIVE",
+      "prob_positive": 0.5547,
+      "confidence_pct": 55.5
+    },
+    {
+      "review_id": "DEMO-03",
+      "case_type": "Positive (Negation)",
+      "predicted": "POSITIVE",
+      "prob_positive": 0.9027,
+      "confidence_pct": 90.3
+    },
+    {
+      "review_id": "DEMO-04",
+      "case_type": "Negative (Negation)",
+      "predicted": "NEGATIVE",
+      "prob_positive": 0.0467,
+      "confidence_pct": 95.3
+    },
+    {
+      "review_id": "DEMO-05",
+      "case_type": "Positive (Contrast)",
+      "predicted": "POSITIVE",
+      "prob_positive": 0.8446,
+      "confidence_pct": 84.5
+    },
+    {
+      "review_id": "DEMO-06",
+      "case_type": "Negative (Contrast)",
+      "predicted": "NEGATIVE",
+      "prob_positive": 0.0975,
+      "confidence_pct": 90.2
+    },
+    {
+      "review_id": "DEMO-07",
+      "case_type": "Negative (Sarcasm \u2014 Hard Case)",
+      "predicted": "NEGATIVE",
+      "prob_positive": 0.0955,
+      "confidence_pct": 90.5
+    },
+    {
+      "review_id": "DEMO-08",
+      "case_type": "Positive (Subtle)",
+      "predicted": "POSITIVE",
+      "prob_positive": 0.9594,
+      "confidence_pct": 95.9
+    }
+  ],
+  "micro_batches": [
+    {
+      "batch": 1,
+      "category": "Electronics",
+      "n": 200,
+      "pos_pct": 48.0,
+      "neg_pct": 52.0,
+      "latency_ms": 641.2,
+      "status": "ALERT: HIGH NEGATIVE SPIKE!"
+    },
+    {
+      "batch": 2,
+      "category": "Home & Kitchen",
+      "n": 200,
+      "pos_pct": 56.5,
+      "neg_pct": 43.5,
+      "latency_ms": 334.6,
+      "status": "NORMAL"
+    },
+    {
+      "batch": 3,
+      "category": "Fashion & Apparel",
+      "n": 200,
+      "pos_pct": 53.0,
+      "neg_pct": 47.0,
+      "latency_ms": 296.5,
+      "status": "ALERT: HIGH NEGATIVE SPIKE!"
+    },
+    {
+      "batch": 4,
+      "category": "Books & Media",
+      "n": 200,
+      "pos_pct": 63.5,
+      "neg_pct": 36.5,
+      "latency_ms": 298.9,
+      "status": "NORMAL"
+    },
+    {
+      "batch": 5,
+      "category": "Beauty & Personal Care",
+      "n": 200,
+      "pos_pct": 56.0,
+      "neg_pct": 44.0,
+      "latency_ms": 280.6,
+      "status": "NORMAL"
+    }
+  ]
+}

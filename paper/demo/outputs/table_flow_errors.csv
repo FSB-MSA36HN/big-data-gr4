@@ -1,0 +1,6 @@
+Id_Error,Name_Error,Err_Frequency,Id_Type_Data,Scope_Error,Is_Frequent
+ID-ER1,Missing value,0.134,ID-TD1,Real-Time,1
+ID-ER2,Unknown date format,0.181,ID-TD2,Real-Time,1
+ID-ER3,Noise / sensor spike,0.0802,ID-TD1,Real-Time,1
+ID-ER4,Duplicate records,0.0566,ID-TD4,Batch,1
+ID-ER5,Rare unit note typo,0.0106,ID-TD3,Batch,0

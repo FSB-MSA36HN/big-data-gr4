@@ -1,0 +1,49 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+
+# Spark CRC checksum files (generated next to parquet/model files)
+*.crc
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Spark / Hive local runtime artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+checkpoint/
+checkpoints/
+_temporary/
+.sparkStaging/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and temp files
+*.log
+*.tmp
+*~
+.cache/
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,307 @@
+{
+  "dataset": {
+    "n_base_events": 5000,
+    "n_with_dups": 5300,
+    "n_dups": 300
+  },
+  "error_rates_pct": {
+    "ID-ER1": 13.4,
+    "ID-ER2": 18.1,
+    "ID-ER3": 8.02,
+    "ID-ER4": 5.66,
+    "ID-ER5": 1.06
+  },
+  "missing_value_benchmark": [
+    {
+      "id_algo": "Id-Alg-MV1",
+      "name": "RandomRangeImputation (Sec III.E)",
+      "rmse": 23.788,
+      "mae": 19.638,
+      "score": 0.5242,
+      "latency_ms": 0.817
+    },
+    {
+      "id_algo": "Id-Alg-MV2",
+      "name": "MeanImputation",
+      "rmse": 13.193,
+      "mae": 10.89,
+      "score": 0.7361,
+      "latency_ms": 0.491
+    },
+    {
+      "id_algo": "Id-Alg-MV3",
+      "name": "RollingMedianImputation",
+      "rmse": 4.615,
+      "mae": 3.671,
+      "score": 0.9077,
+      "latency_ms": 2.355
+    }
+  ],
+  "anomaly_detection_benchmark": [
+    {
+      "id_algo": "Id-Alg1",
+      "name": "MAD",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 2.699
+    },
+    {
+      "id_algo": "Id-Alg2",
+      "name": "RunMAD",
+      "precision": 0.9663,
+      "recall": 1.0,
+      "f1": 0.9828,
+      "latency_ms": 4.808
+    },
+    {
+      "id_algo": "Id-Alg3",
+      "name": "Boxplot_IQR",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "latency_ms": 2.363
+    },
+    {
+      "id_algo": "Id-Alg4",
+      "name": "MovingAverage",
+      "precision": 0.994,
+      "recall": 0.414,
+      "f1": 0.5845,
+      "latency_ms": 2.568
+    }
+  ],
+  "stream_simulation": {
+    "raw_avg_quality_pct": 64.02,
+    "stage1_advisor_avg_quality_pct": 90.72,
+    "stage2_autonomous_avg_quality_pct": 99.97,
+    "autonomous_optimal_rate_pct": 93.3,
+    "total_rt_latency_ms": 114.83,
+    "throughput_events_per_sec": 43544.1,
+    "avg_ms_per_event": 0.023,
+    "batch_dups_removed": 300,
+    "batch_dedup_latency_ms": 7.058
+  },
+  "batches": [
+    {
+      "batch": 1,
+      "stage": "Advisor",
+      "mv_algo": "RandomRangeImputation (Sec III.E)",
+      "an_algo": "MovingAverage",
+      "dt_algo": "StrictISOParser",
+      "raw_quality_pct": 68.8,
+      "cleaned_quality_pct": 72.8,
+      "batch_latency_ms": 4.84,
+      "optimal_chosen": 0
+    },
+    {
+      "batch": 2,
+      "stage": "Advisor",
+      "mv_algo": "MeanImputation",
+      "an_algo": "Boxplot_IQR",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 64.4,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 6.41,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 3,
+      "stage": "Advisor",
+      "mv_algo": "RollingMedianImputation",
+      "an_algo": "MAD",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 64.4,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 5.87,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 4,
+      "stage": "Advisor",
+      "mv_algo": "RollingMedianImputation",
+      "an_algo": "RunMAD",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 65.2,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 6.28,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 5,
+      "stage": "Advisor",
+      "mv_algo": "RandomRangeImputation (Sec III.E)",
+      "an_algo": "RunMAD",
+      "dt_algo": "StrictISOParser",
+      "raw_quality_pct": 65.2,
+      "cleaned_quality_pct": 80.8,
+      "batch_latency_ms": 4.1,
+      "optimal_chosen": 0
+    },
+    {
+      "batch": 6,
+      "stage": "Autonomous",
+      "mv_algo": "RollingMedianImputation",
+      "an_algo": "MAD",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 61.2,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 5.9,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 7,
+      "stage": "Autonomous",
+      "mv_algo": "RollingMedianImputation",
+      "an_algo": "RunMAD",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 66.0,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 6.18,
+      "optimal_chosen": 0
+    },
+    {
+      "batch": 8,
+      "stage": "Autonomous",
+      "mv_algo": "MeanImputation",
+      "an_algo": "RunMAD",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 63.2,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 5.57,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 9,
+      "stage": "Autonomous",
+      "mv_algo": "MeanImputation",
+      "an_algo": "RunMAD",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 67.2,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 5.61,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 10,
+      "stage": "Autonomous",
+      "mv_algo": "MeanImputation",
+      "an_algo": "RunMAD",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 64.8,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 5.93,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 11,
+      "stage": "Autonomous",
+      "mv_algo": "MeanImputation",
+      "an_algo": "RunMAD",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 62.4,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 6.42,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 12,
+      "stage": "Autonomous",
+      "mv_algo": "MeanImputation",
+      "an_algo": "RunMAD",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 64.8,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 6.31,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 13,
+      "stage": "Autonomous",
+      "mv_algo": "MeanImputation",
+      "an_algo": "Boxplot_IQR",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 63.2,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 6.44,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 14,
+      "stage": "Autonomous",
+      "mv_algo": "MeanImputation",
+      "an_algo": "Boxplot_IQR",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 61.6,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 5.3,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 15,
+      "stage": "Autonomous",
+      "mv_algo": "MeanImputation",
+      "an_algo": "RunMAD",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 64.0,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 5.62,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 16,
+      "stage": "Autonomous",
+      "mv_algo": "MeanImputation",
+      "an_algo": "Boxplot_IQR",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 62.4,
+      "cleaned_quality_pct": 99.6,
+      "batch_latency_ms": 5.65,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 17,
+      "stage": "Autonomous",
+      "mv_algo": "MeanImputation",
+      "an_algo": "Boxplot_IQR",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 62.4,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 5.43,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 18,
+      "stage": "Autonomous",
+      "mv_algo": "MeanImputation",
+      "an_algo": "Boxplot_IQR",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 64.8,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 5.33,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 19,
+      "stage": "Autonomous",
+      "mv_algo": "MeanImputation",
+      "an_algo": "RunMAD",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 60.0,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 6.0,
+      "optimal_chosen": 1
+    },
+    {
+      "batch": 20,
+      "stage": "Autonomous",
+      "mv_algo": "MeanImputation",
+      "an_algo": "RunMAD",
+      "dt_algo": "MultiFormatDateNormalizer",
+      "raw_quality_pct": 64.4,
+      "cleaned_quality_pct": 100.0,
+      "batch_latency_ms": 5.65,
+      "optimal_chosen": 1
+    }
+  ]
+}
