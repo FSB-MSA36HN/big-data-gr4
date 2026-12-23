@@ -1,343 +1,290 @@
 {
-  "spark_version": "3.5.5",
-  "total_rows": 25000,
-  "rdd_elapsed_sec": 1.623,
+  "source": "Kaggle: Women's E-Commerce Clothing Reviews",
+  "license": "CC0",
+  "total_rows_raw": 22642,
+  "total_rows_binary": 19819,
+  "neutral_rows_excluded": 2823,
+  "rdd_elapsed_sec": 10.866,
   "overall": [
     {
       "sentiment_label": 1,
-      "review_count": 14679,
-      "pct_share": 58.72,
-      "avg_words": 33.62,
-      "avg_chars": 209.26,
-      "avg_helpful": 3.85,
-      "avg_rating": 4.54
+      "review_count": 17449,
+      "avg_words": 62.25,
+      "avg_chars": 321.71,
+      "avg_helpful": 2.43,
+      "avg_rating": 4.72,
+      "pct_share": 88.04
     },
     {
       "sentiment_label": 0,
-      "review_count": 10321,
-      "pct_share": 41.28,
-      "avg_words": 32.86,
-      "avg_chars": 203.69,
-      "avg_helpful": 4.45,
-      "avg_rating": 1.55
+      "review_count": 2370,
+      "avg_words": 63.98,
+      "avg_chars": 331.39,
+      "avg_helpful": 3.43,
+      "avg_rating": 1.65,
+      "pct_share": 11.96
     }
   ],
-  "by_category": [
+  "by_department": [
     {
-      "product_category": "Electronics",
-      "total_reviews": 6051,
-      "pos_reviews": 3402,
-      "neg_reviews": 2649,
-      "pos_rate_pct": 56.22,
-      "avg_rating": 3.24,
-      "avg_words": 33.1
+      "product_category": "Tops",
+      "total_reviews": 8748,
+      "pos_reviews": 7652,
+      "pos_rate_pct": 87.47,
+      "avg_rating": 4.33,
+      "avg_words": 59.6,
+      "neg_reviews": 1096
     },
     {
-      "product_category": "Home & Kitchen",
-      "total_reviews": 5044,
-      "pos_reviews": 3024,
-      "neg_reviews": 2020,
-      "pos_rate_pct": 59.95,
-      "avg_rating": 3.35,
-      "avg_words": 33.7
+      "product_category": "Dresses",
+      "total_reviews": 5316,
+      "pos_reviews": 4635,
+      "pos_rate_pct": 87.19,
+      "avg_rating": 4.32,
+      "avg_words": 66.9,
+      "neg_reviews": 681
     },
     {
-      "product_category": "Fashion & Apparel",
-      "total_reviews": 4426,
-      "pos_reviews": 2373,
-      "neg_reviews": 2053,
-      "pos_rate_pct": 53.62,
-      "avg_rating": 3.16,
-      "avg_words": 33.0
+      "product_category": "Bottoms",
+      "total_reviews": 3255,
+      "pos_reviews": 2938,
+      "pos_rate_pct": 90.26,
+      "avg_rating": 4.44,
+      "avg_words": 63.5,
+      "neg_reviews": 317
     },
     {
-      "product_category": "Books & Media",
-      "total_reviews": 3487,
-      "pos_reviews": 2348,
-      "neg_reviews": 1139,
-      "pos_rate_pct": 67.34,
-      "avg_rating": 3.55,
-      "avg_words": 33.1
+      "product_category": "Intimate",
+      "total_reviews": 1476,
+      "pos_reviews": 1329,
+      "pos_rate_pct": 90.04,
+      "avg_rating": 4.42,
+      "avg_words": 57.3,
+      "neg_reviews": 147
     },
     {
-      "product_category": "Sports & Outdoors",
-      "total_reviews": 3007,
-      "pos_reviews": 1870,
-      "neg_reviews": 1137,
-      "pos_rate_pct": 62.19,
-      "avg_rating": 3.41,
-      "avg_words": 33.4
+      "product_category": "Jackets",
+      "total_reviews": 912,
+      "pos_reviews": 804,
+      "pos_rate_pct": 88.16,
+      "avg_rating": 4.38,
+      "avg_words": 67.7,
+      "neg_reviews": 108
     },
     {
-      "product_category": "Beauty & Personal Care",
-      "total_reviews": 2985,
-      "pos_reviews": 1662,
-      "neg_reviews": 1323,
-      "pos_rate_pct": 55.68,
-      "avg_rating": 3.2,
-      "avg_words": 33.6
+      "product_category": "Trend",
+      "total_reviews": 99,
+      "pos_reviews": 78,
+      "pos_rate_pct": 78.79,
+      "avg_rating": 4.0,
+      "avg_words": 70.2,
+      "neg_reviews": 21
+    },
+    {
+      "product_category": "Unknown",
+      "total_reviews": 13,
+      "pos_reviews": 13,
+      "pos_rate_pct": 100.0,
+      "avg_rating": 5.0,
+      "avg_words": 36.4,
+      "neg_reviews": 0
     }
   ],
-  "by_verified": [
+  "by_division": [
     {
-      "verified_purchase": "Yes",
-      "total_reviews": 20435,
-      "pos_rate_pct": 60.0,
-      "avg_rating": 3.34,
-      "avg_helpful": 4.11
+      "division_name": "General",
+      "total_reviews": 11626,
+      "pos_rate_pct": 87.71,
+      "avg_age": 43.6
     },
     {
-      "verified_purchase": "No",
-      "total_reviews": 4565,
-      "pos_rate_pct": 52.95,
-      "avg_rating": 3.13,
-      "avg_helpful": 4.08
+      "division_name": "General Petite",
+      "total_reviews": 6908,
+      "pos_rate_pct": 88.2,
+      "avg_age": 43.6
+    },
+    {
+      "division_name": "Initmates",
+      "total_reviews": 1272,
+      "pos_rate_pct": 90.09,
+      "avg_age": 41.3
+    },
+    {
+      "division_name": "Unknown",
+      "total_reviews": 13,
+      "pos_rate_pct": 100.0,
+      "avg_age": 38.9
     }
   ],
-  "monthly": [
+  "by_age_band": [
     {
-      "review_month": "2024-01",
-      "total_reviews": 798,
-      "pos_rate_pct": 57.89
+      "age_band": 10,
+      "total_reviews": 39,
+      "pos_rate_pct": 94.87
     },
     {
-      "review_month": "2024-02",
-      "total_reviews": 742,
-      "pos_rate_pct": 59.43
+      "age_band": 20,
+      "total_reviews": 2412,
+      "pos_rate_pct": 88.81
     },
     {
-      "review_month": "2024-03",
-      "total_reviews": 816,
-      "pos_rate_pct": 59.19
+      "age_band": 30,
+      "total_reviews": 6367,
+      "pos_rate_pct": 87.45
     },
     {
-      "review_month": "2024-04",
-      "total_reviews": 813,
-      "pos_rate_pct": 57.32
+      "age_band": 40,
+      "total_reviews": 5163,
+      "pos_rate_pct": 87.04
     },
     {
-      "review_month": "2024-05",
-      "total_reviews": 955,
-      "pos_rate_pct": 60.63
+      "age_band": 50,
+      "total_reviews": 3396,
+      "pos_rate_pct": 88.9
     },
     {
-      "review_month": "2024-06",
-      "total_reviews": 1035,
-      "pos_rate_pct": 58.45
+      "age_band": 60,
+      "total_reviews": 2023,
+      "pos_rate_pct": 90.16
     },
     {
-      "review_month": "2024-07",
-      "total_reviews": 903,
-      "pos_rate_pct": 61.02
+      "age_band": 70,
+      "total_reviews": 317,
+      "pos_rate_pct": 86.12
     },
     {
-      "review_month": "2024-08",
-      "total_reviews": 1028,
-      "pos_rate_pct": 60.51
+      "age_band": 80,
+      "total_reviews": 89,
+      "pos_rate_pct": 93.26
     },
     {
-      "review_month": "2024-09",
-      "total_reviews": 979,
-      "pos_rate_pct": 59.04
-    },
-    {
-      "review_month": "2024-10",
-      "total_reviews": 1073,
-      "pos_rate_pct": 58.9
-    },
-    {
-      "review_month": "2024-11",
-      "total_reviews": 1552,
-      "pos_rate_pct": 59.86
-    },
-    {
-      "review_month": "2024-12",
-      "total_reviews": 1793,
-      "pos_rate_pct": 58.67
-    },
-    {
-      "review_month": "2025-01",
-      "total_reviews": 860,
-      "pos_rate_pct": 58.72
-    },
-    {
-      "review_month": "2025-02",
-      "total_reviews": 753,
-      "pos_rate_pct": 54.98
-    },
-    {
-      "review_month": "2025-03",
-      "total_reviews": 842,
-      "pos_rate_pct": 59.74
-    },
-    {
-      "review_month": "2025-04",
-      "total_reviews": 759,
-      "pos_rate_pct": 59.55
-    },
-    {
-      "review_month": "2025-05",
-      "total_reviews": 946,
-      "pos_rate_pct": 58.77
-    },
-    {
-      "review_month": "2025-06",
-      "total_reviews": 951,
-      "pos_rate_pct": 57.31
-    },
-    {
-      "review_month": "2025-07",
-      "total_reviews": 949,
-      "pos_rate_pct": 60.7
-    },
-    {
-      "review_month": "2025-08",
-      "total_reviews": 1021,
-      "pos_rate_pct": 59.75
-    },
-    {
-      "review_month": "2025-09",
-      "total_reviews": 961,
-      "pos_rate_pct": 56.92
-    },
-    {
-      "review_month": "2025-10",
-      "total_reviews": 1019,
-      "pos_rate_pct": 55.84
-    },
-    {
-      "review_month": "2025-11",
-      "total_reviews": 1501,
-      "pos_rate_pct": 57.69
-    },
-    {
-      "review_month": "2025-12",
-      "total_reviews": 1951,
-      "pos_rate_pct": 58.23
+      "age_band": 90,
+      "total_reviews": 13,
+      "pos_rate_pct": 69.23
     }
   ],
   "rdd_top_positive_words": [
     {
-      "word": "every",
-      "count": 3107
+      "word": "dress",
+      "count": 9510
     },
     {
-      "word": "solid",
-      "count": 2759
+      "word": "love",
+      "count": 9427
     },
     {
-      "word": "well",
-      "count": 2393
-    },
-    {
-      "word": "asked",
-      "count": 2355
-    },
-    {
-      "word": "quick",
-      "count": 2336
-    },
-    {
-      "word": "reliable",
-      "count": 2318
-    },
-    {
-      "word": "right",
-      "count": 2252
-    },
-    {
-      "word": "daily",
-      "count": 2224
-    },
-    {
-      "word": "use",
-      "count": 2215
-    },
-    {
-      "word": "during",
-      "count": 2099
-    },
-    {
-      "word": "purchased",
-      "count": 2085
-    },
-    {
-      "word": "especially",
-      "count": 2077
-    },
-    {
-      "word": "recommend",
-      "count": 2041
+      "word": "size",
+      "count": 7252
     },
     {
       "word": "great",
-      "count": 1961
+      "count": 7041
     },
     {
-      "word": "good",
-      "count": 1851
+      "word": "top",
+      "count": 6494
+    },
+    {
+      "word": "fit",
+      "count": 5985
+    },
+    {
+      "word": "wear",
+      "count": 5512
+    },
+    {
+      "word": "like",
+      "count": 5050
+    },
+    {
+      "word": "too",
+      "count": 4313
+    },
+    {
+      "word": "perfect",
+      "count": 4303
+    },
+    {
+      "word": "color",
+      "count": 3856
+    },
+    {
+      "word": "small",
+      "count": 3725
+    },
+    {
+      "word": "cute",
+      "count": 3558
+    },
+    {
+      "word": "beautiful",
+      "count": 3558
+    },
+    {
+      "word": "fabric",
+      "count": 3405
     }
   ],
   "rdd_top_negative_words": [
     {
-      "word": "way",
-      "count": 2559
+      "word": "dress",
+      "count": 1188
     },
     {
-      "word": "frustrating",
-      "count": 2291
+      "word": "like",
+      "count": 1141
     },
     {
-      "word": "experience",
-      "count": 1938
+      "word": "too",
+      "count": 913
+    },
+    {
+      "word": "top",
+      "count": 878
+    },
+    {
+      "word": "fit",
+      "count": 797
+    },
+    {
+      "word": "fabric",
+      "count": 782
+    },
+    {
+      "word": "would",
+      "count": 750
+    },
+    {
+      "word": "size",
+      "count": 687
+    },
+    {
+      "word": "back",
+      "count": 629
+    },
+    {
+      "word": "small",
+      "count": 573
+    },
+    {
+      "word": "love",
+      "count": 533
     },
     {
       "word": "look",
-      "count": 1822
+      "count": 530
     },
     {
-      "word": "money",
-      "count": 1704
+      "word": "ordered",
+      "count": 513
     },
     {
-      "word": "good",
-      "count": 1574
+      "word": "really",
+      "count": 504
     },
     {
-      "word": "quality",
-      "count": 1514
-    },
-    {
-      "word": "during",
-      "count": 1494
-    },
-    {
-      "word": "purchased",
-      "count": 1488
-    },
-    {
-      "word": "refund",
-      "count": 1465
-    },
-    {
-      "word": "packaging",
-      "count": 1414
-    },
-    {
-      "word": "better",
-      "count": 1304
-    },
-    {
-      "word": "price",
-      "count": 1255
-    },
-    {
-      "word": "yet",
-      "count": 1241
-    },
-    {
-      "word": "actual",
-      "count": 1241
+      "word": "material",
+      "count": 460
     }
   ]
 }

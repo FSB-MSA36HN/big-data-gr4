@@ -18,6 +18,7 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 
 os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
 os.environ.setdefault("PYSPARK_DRIVER_PYTHON", sys.executable)
@@ -54,8 +55,8 @@ from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql.types import IntegerType, StringType, StructField, StructType
 
-BASE_DIR = "/workspace/big-data-final-project"
-DATA_PATH = os.path.join(BASE_DIR, "data", "ecommerce_reviews_25k.csv")
+BASE_DIR = str(Path(__file__).resolve().parents[1])
+DATA_PATH = os.path.join(BASE_DIR, "data", "womens_clothing_reviews.csv")
 OUT_DIR = os.path.join(BASE_DIR, "outputs")
 MODEL_DIR = os.path.join(BASE_DIR, "models", "best_sentiment_pipeline_model")
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -107,12 +108,12 @@ def build_feature_stages(num_features: int = 1024):
     )
     cat_ohe = OneHotEncoder(inputCols=["category_idx"], outputCols=["category_ohe"])
 
-    ver_indexer = StringIndexer(
-        inputCol="verified_purchase",
-        outputCol="verified_idx",
+    div_indexer = StringIndexer(
+        inputCol="division_name",
+        outputCol="division_idx",
         handleInvalid="keep",
     )
-    ver_ohe = OneHotEncoder(inputCols=["verified_idx"], outputCols=["verified_ohe"])
+    div_ohe = OneHotEncoder(inputCols=["division_idx"], outputCols=["division_ohe"])
 
     # Bucketizer on review word count (Course: One-Hot Encoding / Bucketing)
     length_bucketizer = Bucketizer(
@@ -125,7 +126,7 @@ def build_feature_stages(num_features: int = 1024):
         inputCols=[
             "tfidf_features",
             "category_ohe",
-            "verified_ohe",
+            "division_ohe",
             "length_bucket",
             "helpful_votes",
             "exclamation_count",
@@ -140,8 +141,8 @@ def build_feature_stages(num_features: int = 1024):
         idf,
         cat_indexer,
         cat_ohe,
-        ver_indexer,
-        ver_ohe,
+        div_indexer,
+        div_ohe,
         length_bucketizer,
         assembler,
     ]
@@ -201,7 +202,7 @@ def evaluate_predictions(preds):
 def preprocess_raw_df(df):
     # Explicitly drop 'rating' to prevent target leakage!
     return (
-        df.drop("rating")
+        df.drop("rating", "recommended_ind")
         .withColumn(
             "clean_text",
             F.lower(F.regexp_replace(F.col("review_text"), r"[^a-zA-Z0-9\s']", " "))
@@ -223,18 +224,8 @@ def main():
     spark = build_spark()
     print(f"Spark {spark.version} | Parallelism: {spark.sparkContext.defaultParallelism}")
 
-    schema = StructType([
-        StructField("review_id", StringType(), False),
-        StructField("product_category", StringType(), False),
-        StructField("verified_purchase", StringType(), False),
-        StructField("review_date", StringType(), False),
-        StructField("helpful_votes", IntegerType(), False),
-        StructField("rating", IntegerType(), False),
-        StructField("review_text", StringType(), False),
-        StructField("sentiment_label", IntegerType(), False),
-    ])
-
-    raw_df = spark.read.csv(DATA_PATH, header=True, schema=schema, quote='"', escape='"')
+    raw_df = spark.read.csv(DATA_PATH, header=True, inferSchema=True, quote='"', escape='"')
+    raw_df = raw_df.filter(F.col("sentiment_label") >= 0)
     df = preprocess_raw_df(raw_df).repartition(8).cache()
 
     # 80/20 split BEFORE fitting any transformer (anti-leakage!)
@@ -315,10 +306,12 @@ def main():
     # ------------------------------------------------------------------
     # PART 2: Cross-Validation + ParamGridBuilder (Ridge vs ElasticNet vs Lasso)
     # ------------------------------------------------------------------
-    print("\n--- PART 2: 3-Fold CrossValidator + ParamGridBuilder (Logistic Regression) ---")
+    print("\n--- PART 2: 2-Fold CrossValidator + ParamGridBuilder (Logistic Regression) ---")
     lr_cv = LogisticRegression(featuresCol="features", labelCol="sentiment_label", maxIter=50)
-    reg_vals = [0.001, 0.01, 0.1]
-    en_vals = [0.0, 0.5, 1.0]
+    # Compact grid keeps the classroom demo reproducible on a laptop while
+    # still comparing Ridge and Elastic-Net regularization.
+    reg_vals = [0.01, 0.1]
+    en_vals = [0.0, 0.5]
 
     param_grid = (
         ParamGridBuilder()
@@ -333,7 +326,7 @@ def main():
         estimator=lr_cv,
         estimatorParamMaps=param_grid,
         evaluator=evaluator_roc,
-        numFolds=3,
+        numFolds=2,
         seed=42,
         parallelism=4,
     )
@@ -353,7 +346,7 @@ def main():
     best_lr = cv_model.bestModel
     best_reg = float(best_lr.getRegParam())
     best_en = float(best_lr.getElasticNetParam())
-    print(f"CrossValidator (9 configs x 3 folds = 27 fits) finished in {cv_sec:.2f}s")
+    print(f"CrossValidator (4 configs x 2 folds = 8 fits) finished in {cv_sec:.2f}s")
     print(f"Best Hyperparameters: regParam={best_reg}, elasticNetParam={best_en}")
 
     # Build and fit the FULL watertight end-to-end PipelineModel with best hyperparameters
@@ -680,7 +673,7 @@ def main():
         grid_mat[ri, ci] = rec["cv_auc"]
     im_cv = ax1.imshow(grid_mat, cmap="YlGnBu", aspect="auto")
     ax1.set_xticks(range(len(en_vals)))
-    ax1.set_xticklabels(["0.0 (Ridge)", "0.5 (Elastic)", "1.0 (Lasso)"])
+    ax1.set_xticklabels(["0.0 (Ridge)", "0.5 (Elastic)"])
     ax1.set_yticks(range(len(reg_vals)))
     ax1.set_yticklabels([str(r) for r in reg_vals])
     ax1.set_xlabel("elasticNetParam (Penalty Type)")

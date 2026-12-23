@@ -11,18 +11,18 @@
 | Thành viên | Email FSB | Nhiệm vụ Xây dựng Đồ án (Offline) | Phụ trách Slide Bảo vệ | Thời lượng nói |
 |---|---|---|---|---|
 | **1. Nguyễn Công Trọng** | `trong25MS13297@fsb.edu.vn` | Nghiên cứu bối cảnh thương mại điện tử, Big Data 4Vs, so sánh Hadoop MapReduce vs Apache Spark, tổng hợp bản đồ liên kết 14 tài liệu giáo trình | **Slide 7, 8, 13** (Kiến trúc, Pipeline Anti-Leakage & **Live Demo 3 phút**) | ~5,5 phút (gồm Demo) |
-| **2. Nguyễn Văn Vũ** | `vu25MS13298@fsb.edu.vn` | Kiểm định thiết kế bộ dữ liệu 25k đánh giá, viết & chạy phân tích EDA bằng PySpark RDD & Spark SQL (`01_eda_rdd_sql.py`), phân tích insight danh mục & mùa vụ | **Slide 4, 5, 6** (Dữ liệu, EDA Spark SQL & RDD WordCount) | ~3,5 phút |
-| **3. Phạm Ngọc Hoà** | `hoa25MS13299@fsb.edu.vn` | Thiết kế Kiến trúc hệ thống, lập trình Watertight `pyspark.ml.Pipeline` (11 stages, chống Data Leakage, giữ từ phủ định), lưu model & thực hiện **Live Demo** (`03_predict_live_demo.py`) | **Slide 1, 2, 3** (Mở đầu, Bài toán & Nền tảng Spark) | ~3,5 phút |
+| **2. Nguyễn Văn Vũ** | `vu25MS13298@fsb.edu.vn` | Chuẩn hóa dataset Kaggle Women's E-Commerce Clothing Reviews, viết & chạy EDA bằng PySpark RDD & Spark SQL (`01_eda_kaggle.py`), phân tích insight danh mục & nhóm tuổi | **Slide 4, 5, 6** (Dữ liệu, EDA Spark SQL & RDD WordCount) | ~3,5 phút |
+| **3. Phạm Ngọc Hoà** | `hoa25MS13299@fsb.edu.vn` | Thiết kế Kiến trúc hệ thống và liên kết Pipeline MLlib với dataset Kaggle | **Slide 1, 2, 3** (Mở đầu, Bài toán & Nền tảng Spark) | ~3,5 phút |
 | **4. Dương Long Sơn** | `son25MS13300@fsb.edu.vn` | Đánh giá đối chứng 4 mô hình MLlib, 3-fold Cross-Validation (Ridge/ElasticNet/Lasso), Phân tích lỗi (Error Analysis), Scalability Benchmark & Tổng kết hướng phát triển | **Slide 9, 10, 11, 12, 14, 15** (Mô hình, ROC/CM, Lỗi, Scalability, Hạn chế & Kết luận) | ~4,5 phút |
 
 ### Bảng Mốc Tiến độ Nhóm (Project Milestones)
 
 | Giai đoạn | Nội dung công việc | Người chủ trì | Đầu ra kiểm chứng |
 |---|---|---|---|
-| **Mốc 1** | Chốt đề tài, đối chiếu giáo trình, thiết kế schema & sinh tập dữ liệu 25.000 dòng | Trọng + Vũ | `data/ecommerce_reviews_25k.csv` |
-| **Mốc 2** | Chạy EDA phân tán với PySpark RDD & Spark SQL, xuất biểu đồ `fig1`, `fig2` | Vũ | `01_eda_rdd_sql.py`, `eda_summary.json` |
-| **Mốc 3** | Xây dựng Watertight Pipeline 11 stage, so sánh 4 mô hình, 3-fold CV, Error Analysis & Scalability | Hoà + Sơn | `02_train_evaluate_pipeline.py`, `fig3..5`, `models/` |
-| **Mốc 4** | Xây dựng Live Demo (`03_predict_live_demo.py`), hoàn thiện Báo cáo, Q&A & Slide `.pptx`, chạy thử ghép thoại 4 người | Cả nhóm (Hoà điều phối Demo) | Bộ ZIP hoàn chỉnh sẵn sàng bảo vệ |
+| **Mốc 1** | Tải và chuẩn hóa dataset Kaggle, thiết kế nhãn nhị phân và schema | Trọng + Vũ | `data/womens_clothing_reviews.csv` |
+| **Mốc 2** | Chạy EDA phân tán với PySpark RDD & Spark SQL, xuất biểu đồ `fig1`, `fig2` | Vũ | `01_eda_kaggle.py`, `eda_summary.json` |
+| **Mốc 3** | Xây dựng Watertight Pipeline 11 stage, so sánh 4 mô hình, 2-fold CV, Error Analysis & Scalability | Hoà + Sơn | `02_train_evaluate_pipeline.py`, `fig3..5`, `models/` |
+| **Mốc 4** | Xây dựng Live Demo (`03_predict_live_demo_kaggle.py`), hoàn thiện Báo cáo, Q&A & Slide `.pptx`, chạy thử ghép thoại 4 người | Cả nhóm (Trọng điều phối Demo) | Bộ ZIP hoàn chỉnh sẵn sàng bảo vệ |
 
 ---
 
@@ -46,7 +46,7 @@
 ### PHẦN B — NGUYỄN VĂN VŨ (Slide 4 – 6 | ~3,5 phút)
 
 #### Slide 4 — Thiết kế Bộ dữ liệu & Chống Rò rỉ Dữ liệu (3:30 – 4:40)
-> *"Cảm ơn Hoà. Để kiểm thử trọn vẹn sự kết hợp giữa văn bản phi cấu trúc và metadata có cấu trúc, đồng thời đảm bảo chạy tái lập 100% offline, nhóm xây dựng bộ dữ liệu benchmark gồm **25.000 đánh giá thương mại điện tử** (6,14 MB) trên 6 danh mục sản phẩm trong 2 năm 2024–2025.*  
+> *"Cảm ơn Hoà. Nhóm sử dụng dataset công khai **Women's E-Commerce Clothing Reviews** trên Kaggle (CC0). Sau khi ghép Title và Review Text, chúng em có **22.642 review có nội dung**; 19.819 review rating 1–2 hoặc 4–5 được chuyển thành nhãn nhị phân, còn 2.823 review 3 sao được loại khỏi huấn luyện.*  
 > *Nhóm khai báo lược đồ `StructType` tường minh khi nạp vào Spark. Điểm thiết kế then chốt là chúng em mô phỏng đầy đủ các ca NLP khó (câu tương phản, phủ định, mỉa mai cùng ~4% nhiễu nhãn tự nhiên) và **loại bỏ hoàn toàn cột `rating` (số sao)** khỏi tập đặc trưng huấn luyện để ngăn chặn tuyệt đối hiện tượng Target Leakage."*
 
 #### Slide 5 — Khám phá Dữ liệu với Spark SQL (`fig1`) (4:40 – 6:00)
@@ -57,7 +57,7 @@
 > *- Thứ tư, nhóm **Verified Purchase** có tỷ lệ tích cực **60,0%**, cao hơn nhóm chưa xác minh (**53,0%**) tới 7 điểm phần trăm — chứng minh đây là đặc trưng metadata có giá trị dự báo cao."*
 
 #### Slide 6 — Phân tích Tần suất Từ Phân tán bằng PySpark RDD (`fig2`) (6:00 – 7:00)
-> *"Song song với Spark SQL, nhóm ứng dụng chuỗi biến đổi PySpark RDD (`filter -> flatMap -> map -> reduceByKey -> sortBy`) để đếm từ phân tán trên 25.000 bình luận trong khoảng **1,62 giây**.*  
+> *"Song song với Spark SQL, nhóm ứng dụng chuỗi biến đổi PySpark RDD (`filter -> flatMap -> map -> reduceByKey -> sortBy`) để đếm từ phân tán trên 22.642 bình luận trong khoảng **10,87 giây**.*  
 > *Trên biểu đồ bên phải có một phát hiện NLP rất thú vị: bên cạnh các từ tiêu cực rõ ràng như `frustrating` (2.291) hay `refund` (1.465), từ **`good` xuất hiện tới 1.574 lần trong các đánh giá tiêu cực** (do các cụm *'not good'* hay *'good ratings'*). Phát hiện này trực tiếp dẫn tới quyết định kỹ thuật giữ lại từ phủ định trong bước tiền xử lý. Xin mời anh **Nguyễn Công Trọng** trình bày Kiến trúc hệ thống và Pipeline MLlib."*
 
 ---
@@ -65,12 +65,12 @@
 ### PHẦN C — NGUYỄN CÔNG TRỌNG (Slide 7, 8 & Live Demo Slide 13 | ~5,5 phút)
 
 #### Slide 7 — Kiến trúc Hệ thống Tổng thể (7:00 – 8:15)
-> *"Cảm ơn Vũ. Em là Trọng. Trên slide là kiến trúc end-to-end mà nhóm triển khai trên **Apache Spark 3.5.5**. Từ dữ liệu CSV đầu vào, `SparkSession` định nghĩa schema tường minh, loại bỏ `rating`, rồi rẽ làm ba luồng: luồng EDA bằng RDD & Spark SQL, luồng huấn luyện MLlib tách Train/Test 80/20 (`20.125` Train / `4.875` Test) trước khi đi vào **Watertight Pipeline 11 stage**, tối ưu bằng 3-fold CrossValidator, lưu thành `PipelineModel` hoàn chỉnh để phục vụ trực tiếp cho tầng suy luận Live Demo và giám sát micro-batch."*
+> *"Cảm ơn Vũ. Em là Trọng. Dataset Kaggle được chuẩn hóa, gắn nhãn từ Rating rồi tách Train/Test 80/20 (`15.973` Train / `3.846` Test) trước khi đi vào **Watertight Pipeline 11 stage**, tối ưu bằng 2-fold CrossValidator và lưu thành `PipelineModel` cho tầng suy luận Live Demo."*
 
 #### Slide 8 — Chi tiết Watertight Pipeline 11 Giai đoạn & Chống Data Leakage (8:15 – 9:30)
 > *"Bám sát bài giảng *Pipeline* và *One-Hot Encoding*, nhóm kết hợp hai nhánh đặc trưng trong cùng một `Pipeline`:*  
 > *- **Nhánh văn bản NLP:** Làm sạch bằng `regexp_replace` → `Tokenizer` → **`StopWordsRemover` tùy biến giữ lại 26 từ phủ định** (*not, no, never, didn't...*) → `HashingTF(1024)` → `IDF(minDocFreq=5)`.*  
-> *- **Nhánh Metadata có cấu trúc:** `StringIndexer` + `OneHotEncoder` cho danh mục và trạng thái xác minh mua hàng (tránh thứ tự giả), `Bucketizer` chia độ dài bình luận thành 4 nhóm, rồi gom tất cả cùng `helpful_votes` và số dấu chấm than qua `VectorAssembler`.*  
+> *- **Nhánh Metadata có cấu trúc:** `StringIndexer` + `OneHotEncoder` cho `product_category` và `division_name`, `Bucketizer` chia nhóm độ dài review, rồi gom tất cả cùng `helpful_votes` và số dấu chấm than qua `VectorAssembler`.*  
 > *Toàn bộ 11 stage chỉ được `.fit()` trên tập Train, đảm bảo không rò rỉ một chút thông tin nào từ tập Test. Tiếp theo, xin mời anh **Dương Long Sơn** trình bày kết quả đối chứng 4 mô hình, Cross-Validation và Scalability Benchmark, sau đó em sẽ quay lại chạy Live Demo trực tiếp."*
 
 ---
@@ -79,7 +79,7 @@
 
 #### Slide 9 — So sánh 4 Mô hình PySpark MLlib (`fig3`) (9:30 – 10:35)
 > *"Cảm ơn Trọng. Nhóm đối chứng công bằng 4 thuật toán MLlib trên cùng tập kiểm thử 4.875 dòng:*  
-> *- **Tuned Logistic Regression (CV — Lasso)** dẫn đầu toàn diện với **ROC-AUC 0,9609**, **Accuracy 96,02%**, **Weighted F1 96,03%**, huấn luyện trọn 11 stage chỉ mất **3,41 giây**.*  
+> *- **Tuned Logistic Regression (CV — Ridge)** dẫn đầu về ROC-AUC với **0,9412**, Accuracy **91,08%**, Weighted F1 **89,38%** trên 3.846 review test.*  
 > *- **Gradient-Boosted Trees (GBT)** đứng thứ hai với AUC **0,9580** và F1 **95,88%**, nhưng tốn **7,30 giây** (chậm hơn 2,7 lần).*  
 > *- **Random Forest** đạt AUC **0,9556** (F1 91,78%), cải thiện rõ rệt so với **Decision Tree** đơn lẻ (**AUC 0,9006**), xác nhận sức mạnh của Ensemble Learning đúng như giáo trình. Tuy nhiên trên không gian TF-IDF thưa 1.024 chiều, mô hình tuyến tính Logistic Regression vẫn vượt trội cả về độ chính xác lẫn tốc độ."*
 
@@ -92,18 +92,18 @@
 
 #### Slide 12 — Đánh giá Khả năng Mở rộng Big Data Scalability (`fig5`) (12:20 – 13:15)
 > *"Để chứng minh đúng bản chất Big Data, nhóm thực hiện hai thí nghiệm Scalability trên Spark:*  
-> *- **Biểu đồ giữa (Partition Scaling trên 25k dòng):** Tăng từ 1 lên **4 partitions** giúp giảm thời gian fit từ **3,39s xuống 1,61s (tăng tốc 2,11×)**; tăng tiếp lên 8 partitions lại chậm lên **2,13s** do chi phí lập lịch task vượt quá lợi ích khi mỗi mảnh dữ liệu quá nhỏ (~768 KB).*  
-> *- **Biểu đồ phải (Volume Scaling 10k → 100k dòng):** Khi dữ liệu tăng **10 lần**, thời gian fit chỉ tăng **1,75 lần** (1,86s → 3,25s), đẩy thông lượng tăng **5,7 lần** lên **30.799 đánh giá/giây**. Sau đây em xin mời anh **Nguyễn Công Trọng** chạy **Live Demo** trực tiếp trên terminal."*
+> *- **Biểu đồ giữa (Partition Scaling trên 19,8k dòng):** Tăng từ 1 lên **8 partitions** giúp giảm thời gian fit từ **18,16s xuống 6,88s**.*  
+> *- **Biểu đồ phải (Volume Scaling 10k → 79k dòng):** Khi dữ liệu tăng gần **8 lần**, thời gian fit tăng từ **11,28s lên 15,39s**. Sau đây em xin mời anh **Nguyễn Công Trọng** chạy **Live Demo** trực tiếp trên terminal."*
 
 ---
 
 ### PHẦN E — NGUYỄN CÔNG TRỌNG: LIVE DEMO TRỰC TIẾP (Slide 13 | ~3,0 phút)
 
-#### Slide 13 — Live Demo (`python code/03_predict_live_demo.py`) (13:15 – 16:15)
-> *(Trọng chuyển sang cửa sổ Terminal và chạy `python code/03_predict_live_demo.py`)*  
-> *"Thưa thầy, trên màn hình em đang chạy trực tiếp script `03_predict_live_demo.py` trên Apache Spark thật. Như thầy thấy, mô hình `PipelineModel` 11 stage đã lưu sẵn được nạp trong khoảng **5 giây** mà không cần huấn luyện lại.*  
-> *- Ở **Demo 1**, hệ thống suy luận 8 bình luận khó trong chưa đầy **1 giây**: mô hình xử lý đúng 7/8 ca, bao gồm câu phủ định kép **'Not bad at all!'** (Positive 90,3%), câu phủ định **'Not worth the price'** (Negative 95,3%), câu tương phản **'liked the design... however broke'** (Negative 90,2%) và cả câu mỉa mai **'Looks amazing on my shelf because it refuses to work'** (Negative 90,5%). Đặc biệt em cũng xin chỉ ra ca `DEMO-02` bị phân vân 55,5% do từ mới `leaked` chưa gặp và va chạm băm của `HashingTF(1024)` — đây là minh họa rất thực tế cho giới hạn kỹ thuật mà nhóm sẽ nêu ở slide tiếp theo.*  
-> *- Ở **Demo 2**, hệ thống mô phỏng 5 micro-batch (200 đánh giá/batch) chạy trong chỉ **280–640 mili-giây/batch**, và tự động bật cờ cảnh báo **`ALERT: HIGH NEGATIVE SPIKE!`** cho **Electronics (52% tiêu cực)** và **Fashion & Apparel (47% tiêu cực)**. Em xin mời anh **Dương Long Sơn** chốt lại phần Hạn chế, Hướng phát triển và Kết luận."*
+#### Slide 13 — Live Demo (`python code/03_predict_live_demo_kaggle.py`) (13:15 – 16:15)
+> *(Trọng chuyển sang cửa sổ Terminal và chạy `python code/03_predict_live_demo_kaggle.py`)*  
+> *"Thưa thầy, trên màn hình em đang chạy trực tiếp script `03_predict_live_demo_kaggle.py` trên Apache Spark thật. Mô hình `PipelineModel` 11 stage đã lưu sẵn được nạp trong khoảng **24 giây** mà không cần huấn luyện lại.*  
+> *- Ở **Demo 1**, hệ thống suy luận 4 review tùy chỉnh. Ba ca được dự đoán Positive với độ tin cậy 65,1%–92,8%; hai câu tiêu cực bị dự đoán nhầm, cho thấy giới hạn của Unigram TF-IDF khi gặp phủ định và tương phản.*  
+> *- Ở **Demo 2**, hệ thống mô phỏng 5 micro-batch (200 đánh giá/batch) theo các danh mục Bottoms, Dresses, Intimate, Jackets và Tops. Tỷ lệ tiêu cực dao động 3%–10%, thời gian xử lý 1.276–3.089 mili-giây/batch. Em xin mời anh **Dương Long Sơn** chốt lại phần Hạn chế, Hướng phát triển và Kết luận."*
 
 ---
 
@@ -114,4 +114,4 @@
 > *Hướng mở rộng trong thực tế sản xuất gồm 3 trụ cột: (1) Nâng cấp đặc trưng lên `CountVectorizer` + Bigrams (`NGram(2)`); (2) Kết nối **Apache Kafka → Spark Structured Streaming → Delta Lake**; và (3) Tích hợp **Spark NLP / PhoBERT** qua Pandas UDF để hỗ trợ tiếng Việt và phân tích cảm xúc theo từng khía cạnh sản phẩm."*
 
 #### Slide 15 — Tổng kết, Đóng góp Nhóm & Q&A (17:10 – 17:45)
-> *"Tóm lại, đồ án đã hoàn thành trọn vẹn hệ thống Sentiment Analysis phân tán trên Apache Spark 3.5.5, đạt **ROC-AUC 0,9609 / F1 96,03%**, thông lượng **30.799 dòng/giây**, bám sát toàn bộ giáo trình Big Data và có sản phẩm Live Demo chạy thực tế. Nhóm em xin chân thành cảm ơn thầy và lớp đã lắng nghe; nhóm rất mong nhận được câu hỏi và góp ý của thầy ạ!"*
+> *"Tóm lại, đồ án đã hoàn thành hệ thống Sentiment Analysis phân tán trên Apache Spark 3.5.5, đạt **ROC-AUC 0,9412 / F1 89,38%** trên dataset Kaggle, bám sát giáo trình Big Data và có Live Demo chạy thực tế. Nhóm em xin chân thành cảm ơn thầy và lớp đã lắng nghe!"*

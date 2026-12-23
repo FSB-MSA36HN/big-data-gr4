@@ -34,7 +34,7 @@
 ### Slide 4 — Thiết kế Bộ dữ liệu Benchmark & Nguyên tắc Chống Rò rỉ Dữ liệu
 - **Người trình bày:** Nguyễn Văn Vũ
 - **Nội dung chính:**
-  - KPI Strip: **25.000 đánh giá** | **6,14 MB** | **6 danh mục** | **24 tháng (2024–2025)** | **100% Offline Reproducible**.
+  - KPI Strip: **22.642 review có text** | **19.819 review nhị phân** | **7 danh mục** | **3 mức rating** | **CC0 Kaggle**.
   - Bảng lược đồ `StructType` tường minh (8 cột) với điểm nhấn đỏ: **LOẠI BỎ `rating` (1–5 sao) khỏi ML features để chống Target Leakage**.
   - Cấu trúc độ khó NLP thực tế: 66% rõ ràng, 18% tương phản, 9–10% phủ định, 5–6% mỉa mai/tinh tế, ~4% nhiễu nhãn tự nhiên.
 
@@ -50,7 +50,7 @@
 - **Người trình bày:** Nguyễn Văn Vũ
 - **Hình ảnh chèn:** `/workspace/big-data-final-project/outputs/fig2_top_words_rdd_comparison.png`
 - **Nội dung chính:**
-  - Chuỗi RDD: `filter → flatMap → map(w, 1) → reduceByKey → sortBy` hoàn tất trong khoảng **1,62 giây** trên 25.000 văn bản.
+  - Chuỗi RDD: `filter → flatMap → map(w, 1) → reduceByKey → sortBy` hoàn tất trong khoảng **10,87 giây** trên 22.642 văn bản.
   - **Phát hiện NLP then chốt:** Từ `good` xuất hiện tới **1.574 lần trong đánh giá tiêu cực** (do câu phủ định/tương phản như *"not good"*) → Cơ sở kỹ thuật buộc phải giữ lại 26 từ phủ định trong `StopWordsRemover`.
 
 ### Slide 7 — Kiến trúc Hệ thống End-to-End trên Apache Spark 3.5.5
@@ -64,7 +64,7 @@
 - **Nội dung chính:**
   - Chia 2 luồng trực quan hợp nhất tại `VectorAssembler`:
     - **Luồng NLP (4 stages):** `regexp_replace` → `Tokenizer` → `StopWordsRemover` *(giữ 26 từ phủ định)* → `HashingTF(1024)` → `IDF(minDocFreq=5)`.
-    - **Luồng Metadata (5 stages):** `StringIndexer` + `OneHotEncoder` (`product_category`, `verified_purchase`) + `Bucketizer` (`review_word_count`: 0–20–35–50–∞) + `helpful_votes` + `exclamation_count`.
+    - **Luồng Metadata (5 stages):** `StringIndexer` + `OneHotEncoder` (`product_category`, `division_name`) + `Bucketizer` (`age`) + `helpful_votes` + `exclamation_count`.
   - Khung nổi bật **Anti-Leakage Guarantee:** Toàn bộ 11 stages chỉ `.fit()` trên tập Train (`20.125` dòng), không bao giờ nhìn thấy tập Test (`4.875` dòng).
 
 ### Slide 9 — Đối chứng 4 Mô hình PySpark MLlib (Benchmark)
@@ -98,11 +98,11 @@
 - **Hình ảnh chèn:** `/workspace/big-data-final-project/outputs/fig5_cv_hyperparameter_and_scalability.png`
 - **3 KPI nổi bật (khớp 3 panel của `fig5`):**
   - **3-Fold CV (27 fits trong 28,27s):** Lasso L1 (`λ=0.001, α=1.0`) đạt đỉnh **0,9633**; phạt quá mạnh (`λ=0.1`) làm Lasso sụt xuống 0,9352 trong khi Ridge L2 giữ 0,9627.
-  - **Partition Scaling (25k dòng):** **4 partitions tối ưu (1,61s — nhanh gấp 2,11× so với 1 partition 3,39s)**; 8 partitions (2,13s) minh họa overhead khi over-partition.
+  - **Partition Scaling (19,8k dòng):** 1 → 8 partitions giảm thời gian fit **18,16s → 6,88s**.
   - **Volume Scaling (10k → 100k dòng):** Dữ liệu tăng **10×**, thời gian chỉ tăng **1,75×** (1,86s → 3,25s), thông lượng tăng **5,7×** đạt **30.799 dòng/giây**.
 
 ### Slide 13 — Live Demo: Suy luận Thời gian thực & Giám sát Micro-Batch
-- **Người trình bày:** Nguyễn Công Trọng (kết hợp chạy trực tiếp `python code/03_predict_live_demo.py`)
+- **Người trình bày:** Nguyễn Công Trọng (kết hợp chạy trực tiếp `python code/03_predict_live_demo_kaggle.py`)
 - **Nội dung chính:**
   - Nạp sẵn `PipelineModel` 11 stages trong **5,44s**.
   - **Demo 1 (8 Custom Reviews trong 988,9 ms):** Đạt 7/8 ca khó (Negation `90,3%`, Negative Negation `95,3%`, Contrast `90,2%`, Sarcasm `90,5%`).

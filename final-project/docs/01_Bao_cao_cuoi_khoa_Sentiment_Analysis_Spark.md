@@ -17,13 +17,13 @@
 
 Trong kỷ nguyên thương mại điện tử quy mô lớn, mỗi phút trên Internet sản sinh hàng trăm nghìn lượt đánh giá sản phẩm, bình luận mạng xã hội và phản hồi dịch vụ ở dạng văn bản phi cấu trúc. Việc khai thác thủ công hoặc sử dụng các thư viện xử lý đơn máy (như `pandas` hay `scikit-learn`) nhanh chóng chạm trần bộ nhớ RAM và không thể đáp ứng yêu cầu giám sát chất lượng sản phẩm theo thời gian thực.
 
-Đồ án này thiết kế, triển khai và kiểm chứng một **hệ thống Phân tích Cảm xúc (Sentiment Analysis) phân tán trọn gói trên nền tảng Apache Spark 3.5.5 (PySpark)**, bám sát toàn bộ hệ thống lý thuyết của môn Big Data từ RDD, DataFrame/Spark SQL đến Machine Learning Pipeline (`pyspark.ml`). Trên bộ dữ liệu chuẩn 25.000 đánh giá thương mại điện tử đa danh mục (6 danh mục sản phẩm, giai đoạn 2024–2025, 58,72% tích cực / 41,28% tiêu cực), nhóm đã xây dựng một **Watertight Pipeline gồm 11 giai đoạn** kết hợp đặc trưng văn bản **TF-IDF có giữ lại từ phủ định** (*negation-aware StopWordsRemover*) với đặc trưng có cấu trúc (**One-Hot Encoding** danh mục & trạng thái mua hàng, **Bucketizer** độ dài bình luận, số phiếu hữu ích và số dấu chấm than), đồng thời loại bỏ tường minh cột `rating` để ngăn chặn tuyệt đối hiện tượng rò rỉ dữ liệu (*Data Leakage*).
+Đồ án này thiết kế, triển khai và kiểm chứng một **hệ thống Phân tích Cảm xúc (Sentiment Analysis) phân tán trọn gói trên nền tảng Apache Spark 3.5.5 (PySpark)**, bám sát RDD, DataFrame/Spark SQL và Machine Learning Pipeline. Nhóm sử dụng dataset công khai **Women's E-Commerce Clothing Reviews** từ Kaggle (CC0): 22.642 review có nội dung, trong đó 19.819 review rating 1–2 hoặc 4–5 được gắn nhãn nhị phân; 2.823 review 3 sao được loại khỏi huấn luyện. Pipeline 11 giai đoạn kết hợp TF-IDF giữ từ phủ định với metadata `product_category`, `division_name`, tuổi và helpful votes; `rating` và `recommended_ind` bị loại khỏi features để chống Data Leakage.
 
 Kết quả thực nghiệm so sánh 4 thuật toán MLlib trên tập kiểm thử độc lập 4.875 đánh giá cho thấy:
-1. **Tuned Logistic Regression (tinh chỉnh 3-fold CrossValidator + ParamGridBuilder, Lasso `regParam=0.001, elasticNetParam=1.0`)** đạt hiệu năng cao nhất với **ROC-AUC = 0,9609**, **Accuracy = 96,02%**, **Weighted Precision = 96,05%**, **Weighted Recall = 96,02%**, **Weighted F1 = 96,03%**, chỉ mất **3,41 giây** huấn luyện trọn Pipeline.
-2. **Gradient-Boosted Trees (GBT)** bám sát với **ROC-AUC = 0,9580** và **F1 = 95,88%** nhưng tốn **7,30 giây** (chậm hơn 2,7× so với Logistic Regression baseline).
-3. **Random Forest** đạt **ROC-AUC = 0,9556** (F1 = 91,78%, 1,82 giây), vượt trội rõ rệt so với **Decision Tree** đơn lẻ (**ROC-AUC = 0,9006**, F1 = 91,44%, 1,27 giây) — minh chứng thực nghiệm rõ ràng cho giá trị của học kết hợp (*Ensemble Learning*).
-4. Kiểm thử khả năng mở rộng (*Scalability Benchmark*) chứng minh kiến trúc Spark đạt điểm tối ưu song song tại **4 partitions (1,61 giây — nhanh gấp 2,11× so với 1 partition)** và khi tăng quy mô dữ liệu gấp **10 lần** (từ 10.000 lên 100.000 dòng), thời gian huấn luyện chỉ tăng **1,75 lần** (1,86 giây → 3,25 giây), đẩy thông lượng xử lý tăng **5,7 lần** lên **30.799 đánh giá/giây**.
+1. **Tuned Logistic Regression (2-fold CrossValidator, Ridge `regParam=0.1, elasticNetParam=0.0`)** đạt **ROC-AUC = 0,9412**, **Accuracy = 91,08%**, **Weighted F1 = 89,38%** trên 3.846 review test.
+2. **Logistic Regression baseline** đạt ROC-AUC 0,9315 và F1 91,47%; GBT đạt AUC 0,8933, còn Random Forest đạt 0,8910.
+3. **Decision Tree** đạt AUC 0,5349, cho thấy cây đơn lẻ không phù hợp bằng mô hình tuyến tính trên TF-IDF thưa.
+4. Scalability benchmark: tăng partitions từ 1 lên 8 giảm thời gian fit từ 18,16s xuống 6,88s; khi dữ liệu tăng từ 10k lên 79k dòng, thời gian tăng từ 11,28s lên 15,39s.
 
 ---
 
@@ -32,7 +32,7 @@ Kết quả thực nghiệm so sánh 4 thuật toán MLlib trên tập kiểm th
 ### 1.1 Bối cảnh bài toán trong Thương mại Điện tử
 Các sàn thương mại điện tử hiện đại tiếp nhận hàng triệu đánh giá khách hàng mỗi tháng với đầy đủ 4 đặc trưng của Dữ liệu lớn (**Big Data 4Vs**):
 - **Volume (Khối lượng):** Hàng chục triệu bình luận tích lũy theo năm, đặc biệt tăng đột biến 1,5–2× vào mùa mua sắm Quý 4 (Black Friday, Giáng sinh, Tết).
-- **Variety (Đa dạng):** Kết hợp giữa văn bản tự do phi cấu trúc (*review_text*), dữ liệu phân loại (*product_category*, *verified_purchase*), dữ liệu thời gian (*review_date*) và số đếm tương tác (*helpful_votes*).
+- **Variety (Đa dạng):** Kết hợp văn bản tự do (*review_text*), danh mục sản phẩm, division, tuổi người đánh giá và số phiếu hữu ích.
 - **Velocity (Tốc độ):** Đánh giá chảy về liên tục; nếu một lô hàng điện tử bị lỗi pin hoặc lô hàng thời trang bị sai kích cỡ, doanh nghiệp cần phát hiện đột biến phản hồi tiêu cực trong vài phút thay vì chờ báo cáo cuối tháng.
 - **Veracity (Độ xác thực & Nhiễu):** Văn bản thực tế chứa nhiều sắc thái khó như câu phủ định (*"not bad at all"*, *"would not recommend"*), câu tương phản (*"giao hàng nhanh nhưng dùng 3 ngày đã hỏng"*), mỉa mai (*sarcasm*) và ~4% nhiễu nhãn do người dùng chọn nhầm số sao.
 
@@ -67,36 +67,34 @@ Trong giáo trình môn Big Data (*BigData1.key*, *MapReduce*, *Hadoop For Dummi
 | **PySpark RDD** | *Introduction to PySpark RDD (Ch. 2)* | Phân tán đếm tần suất từ tích cực/tiêu cực bằng `filter`, `flatMap`, `map`, `reduceByKey`, `sortBy` với `lambda` | `01_eda_rdd_sql.py` (Part A) |
 | **DataFrames & Spark SQL** | *Introduction to PySpark DataFrames (Ch. 3)* | `createOrReplaceTempView("reviews")`, 4 truy vấn `spark.sql(...)`, tổng hợp phân tán rồi vẽ biểu đồ bằng `matplotlib` | `01_eda_rdd_sql.py` (Part B, D) |
 | **Data Prep & Text-to-Tables** | *Data Preparation (ML Ch. 2)* | `regexp_replace`, `Tokenizer`, `StopWordsRemover` (tùy biến giữ từ phủ định), `HashingTF`, `IDF` | `02_train_evaluate_pipeline.py` |
-| **One-Hot Encoding & Bucketing** | *One-Hot Encoding (ML Ch. 3)* | `StringIndexer` + `OneHotEncoder` cho `product_category` & `verified_purchase`; `Bucketizer` cho độ dài bình luận; `VectorAssembler` | `02_train_evaluate_pipeline.py` |
-| **Regularization (Lasso/Ridge)** | *One-Hot Encoding / Regularization (ML Ch. 3)* | Tinh chỉnh `regParam` (λ ∈ {0.001, 0.01, 0.1}) và `elasticNetParam` (α ∈ {0.0, 0.5, 1.0}: Ridge / ElasticNet / Lasso) | `02_train_evaluate_pipeline.py` (Part 2) |
-| **Pipeline, Leakage & CV** | *Pipeline (ML Ch. 4)* | Loại bỏ `rating` chống rò rỉ nhãn; tách `randomSplit([0.8, 0.2], seed=42)` trước khi `fit`; đóng gói `Pipeline` + 3-fold `CrossValidator` + `ParamGridBuilder` | `02_train_evaluate_pipeline.py` |
+| **One-Hot Encoding & Bucketing** | *One-Hot Encoding (ML Ch. 3)* | `StringIndexer` + `OneHotEncoder` cho `product_category` & `division_name`; `Bucketizer` cho độ dài review; `VectorAssembler` | `02_train_evaluate_pipeline.py` |
+| **Regularization (Ridge/ElasticNet)** | *One-Hot Encoding / Regularization (ML Ch. 3)* | Tinh chỉnh `regParam` (λ ∈ {0.01, 0.1}) và `elasticNetParam` (α ∈ {0.0, 0.5}) | `02_train_evaluate_pipeline.py` (Part 2) |
+| **Pipeline, Leakage & CV** | *Pipeline (ML Ch. 4)* | Loại bỏ `rating` và `recommended_ind`; tách `randomSplit([0.8, 0.2], seed=42)` trước khi `fit`; đóng gói `Pipeline` + 2-fold `CrossValidator` + `ParamGridBuilder` | `02_train_evaluate_pipeline.py` |
 | **Ensembles & Evaluation** | *Pipeline (ML Ch. 4)*; *Overview of MLlib* | So sánh `DecisionTree`, `RandomForest`, `GBT`, `LogisticRegression` theo Confusion Matrix, Accuracy, Precision, Recall, F1, ROC-AUC | `02_train_evaluate_pipeline.py` (Part 1, 3) |
 
 ---
 
 ## 3. THIẾT KẾ DỮ LIỆU VÀ KHÁM PHÁ PHÂN TÁN (EDA VỚI RDD & SPARK SQL)
 
-### 3.1 Mô tả Bộ dữ liệu Benchmark (`ecommerce_reviews_25k.csv`)
-Để đảm bảo tính tái lập 100% (*offline reproducibility*) khi bảo vệ cuối khóa và kiểm thử trọn vẹn sự kết hợp giữa **văn bản phi cấu trúc** và **metadata có cấu trúc**, nhóm xây dựng bộ dữ liệu chuẩn gồm **25.000 đánh giá thương mại điện tử** (dung lượng 6,14 MB, `seed=42`, sinh bởi `code/00_generate_dataset.py`) trải dài 24 tháng (01/2024 – 12/2025) trên 6 danh mục sản phẩm.
-
-*Tính trung thực học thuật:* Báo cáo ghi nhận rõ đây là **bộ dữ liệu mô phỏng có kiểm soát (synthetic e-commerce benchmark corpus)** được thiết kế có chủ đích nhằm mô phỏng sát thách thức NLP thực tế — bao gồm 66% câu cảm xúc rõ ràng, 18% câu tương phản (*mixed/contrast*), 9–10% câu phủ định (*negation*), 5–6% câu mỉa mai/tinh tế (*sarcasm/subtle*), cùng ~4% nhiễu nhãn tự nhiên (mô phỏng trường hợp người mua chọn nhầm số sao hoặc đánh giá 3 sao mơ hồ). Nhờ vậy, bài toán không bị phân tách tầm thường 100% mà phản ánh đúng giới hạn Bayes thực tế (~96%).
+### 3.1 Mô tả Dataset Kaggle (`womens_clothing_reviews.csv`)
+Nhóm tải dataset công khai **Women's E-Commerce Clothing Reviews** từ Kaggle (CC0) và chuẩn hóa bằng `code/00_prepare_kaggle_dataset.py`. Sau khi ghép `Title` và `Review Text`, dữ liệu còn **22.642 review có nội dung**. Nhãn được định nghĩa minh bạch: Rating 4–5 → Positive (1), Rating 1–2 → Negative (0), Rating 3 → Neutral (-1) và loại khỏi huấn luyện. Vì vậy có **19.819 review nhị phân** và **2.823 review trung tính**.
 
 **Lược đồ dữ liệu tường minh (`StructType`):**
 
 | Tên cột | Kiểu Spark | Vai trò trong Hệ thống | Ghi chú Anti-Leakage |
 |---|---|---|---|
-| `review_id` | `StringType` | Định danh duy nhất (`REV-00001`..`REV-25000`) | Chỉ dùng truy vết lỗi (Error Analysis) |
-| `product_category` | `StringType` | 6 danh mục sản phẩm | Mã hóa qua `StringIndexer` → `OneHotEncoder` |
-| `verified_purchase` | `StringType` | Trạng thái xác minh mua hàng (`Yes`/`No`) | Mã hóa qua `StringIndexer` → `OneHotEncoder` |
-| `review_date` | `StringType` | Ngày đăng (`YYYY-MM-DD`) | Dùng cho phân tích chuỗi thời gian Spark SQL |
+| `review_id` | `StringType` | Định danh duy nhất (`WCR-00001`..) | Chỉ dùng truy vết lỗi (Error Analysis) |
+| `product_category` | `StringType` | 7 nhóm Department Name | Mã hóa qua `StringIndexer` → `OneHotEncoder` |
+| `division_name` | `StringType` | General / General Petite / Initmates | Mã hóa qua `StringIndexer` → `OneHotEncoder` |
+| `age` | `IntegerType` | Tuổi người đánh giá | Bucketizer theo nhóm tuổi |
 | `helpful_votes` | `IntegerType` | Số lượt bình chọn hữu ích (phân phối đuôi dài) | Đưa vào `VectorAssembler` |
 | `rating` | `IntegerType` | Số sao (1–5) | **LOẠI BỎ KHỎI ML FEATURES** để chống Data Leakage |
 | `review_text` | `StringType` | Nội dung bình luận đa câu (TB ~33 từ) | Xử lý qua chuỗi NLP → TF-IDF 1.024 chiều |
-| `sentiment_label` | `IntegerType` | Nhãn mục tiêu: `1` (Positive) / `0` (Negative) | Biến mục tiêu phân loại nhị phân |
+| `sentiment_label` | `IntegerType` | Nhãn `1` / `0`; `-1` là Neutral | Biến mục tiêu phân loại nhị phân |
 
-### 3.2 Kết quả Khám phá bằng Spark SQL (`01_eda_rdd_sql.py`)
+### 3.2 Kết quả Khám phá bằng Spark SQL (`01_eda_kaggle.py`)
 
-1. **Phân bố lớp tổng thể:** Tập dữ liệu có độ mất cân bằng nhẹ mang tính thực tế cao — **14.679 đánh giá Tích cực (58,72%)** và **10.321 đánh giá Tiêu cực (41,28%)**. Độ dài trung bình tương đồng giữa hai lớp (33,62 từ ở nhóm tích cực so với 32,86 từ ở nhóm tiêu cực), nhưng **đánh giá tiêu cực nhận được nhiều phiếu hữu ích hơn** (trung bình **4,45** so với **3,85** phiếu) — phù hợp với hành vi người mua thường đánh dấu hữu ích cho các cảnh báo lỗi sản phẩm.
+1. **Phân bố lớp tổng thể:** Sau khi loại 2.823 review 3 sao, tập nhị phân gồm **17.449 Positive (88,04%)** và **2.370 Negative (11,96%)**. Đây là dữ liệu mất cân bằng mạnh, vì vậy báo cáo sử dụng đồng thời ROC-AUC, F1 và confusion matrix thay vì chỉ Accuracy.
 
 2. **Phân tích theo 6 Danh mục sản phẩm (Spark SQL `GROUP BY`):**
 
@@ -111,12 +109,12 @@ Trong giáo trình môn Big Data (*BigData1.key*, *MapReduce*, *Hadoop For Dummi
 
 *Nhận định nghiệp vụ:* **Fashion & Apparel (53,62%)** và **Electronics (56,22%)** là hai danh mục có tỷ lệ phàn nàn cao nhất (lần lượt 46,38% và 43,78% tiêu cực), bắt nguồn từ sai lệch kích cỡ/chất vải và lỗi kỹ thuật (pin, kết nối Bluetooth). Ngược lại, **Books & Media** đạt độ hài lòng cao nhất (67,34%).
 
-3. **Ảnh hưởng của trạng thái Verified Purchase:** Đánh giá đã xác minh mua hàng (**20.435 dòng**, chiếm 81,74%) có tỷ lệ tích cực **60,00%** (điểm sao TB 3,34), cao hơn đáng kể **+7,05 điểm phần trăm** so với nhóm chưa xác minh (**4.565 dòng**, tỷ lệ tích cực **52,95%**, điểm sao TB 3,13). Điều này khẳng định `verified_purchase` là một biến metadata giàu tín hiệu dự báo cần được đưa vào mô hình qua `OneHotEncoder`.
+3. **Metadata:** `division_name`, `age` và `helpful_votes` được dùng làm feature bổ sung. `rating` và `recommended_ind` không được đưa vào feature vì có quan hệ trực tiếp với nhãn.
 
 4. **Xu hướng mùa vụ (Monthly Trend 2024–2025):** Lưu lượng đánh giá duy trì ổn định quanh mức 750–1.050 lượt/tháng trong Quý 1–Quý 3 nhưng tăng vọt vào Quý 4, đạt đỉnh **1.951 đánh giá vào tháng 12/2025** (gấp ~2,3× tháng thấp điểm). Điều này minh họa trực tiếp áp lực **Velocity** đòi hỏi hệ thống phải có khả năng mở rộng đàn hồi (*horizontal scaling*) với Apache Spark.
 
 ### 3.3 Phân tích Tần suất Từ Phân tán bằng PySpark RDD
-Sử dụng chuỗi phép biến đổi RDD kinh điển `filter -> flatMap -> map(lambda w: (w, 1)) -> reduceByKey(lambda a, b: a + b) -> sortBy` trên 25.000 văn bản (hoàn tất trong khoảng **1,62 giây**):
+Sử dụng chuỗi phép biến đổi RDD kinh điển `filter -> flatMap -> map(lambda w: (w, 1)) -> reduceByKey(lambda a, b: a + b) -> sortBy` trên 22.642 văn bản (hoàn tất trong khoảng **10,87 giây**):
 - **Nhóm từ đặc trưng Tích cực:** *solid* (2.759), *well* (2.393), *quick* (2.336), *reliable* (2.318), *recommend* (2.041), *great* (1.961), *good* (1.851).
 - **Nhóm từ đặc trưng Tiêu cực:** *frustrating* (2.291), *money* (1.704 — trong cụm *"waste of money"*), *refund* (1.465), *packaging* (1.414), *better* (1.304 — *"expected much better"*), *price* (1.255).
 - **Phát hiện NLP quan trọng:** Từ **"good"** xuất hiện tới **1.574 lần trong các đánh giá tiêu cực** (chỉ kém 1.851 lần ở nhóm tích cực!) do các cấu trúc phủ định và tương phản như *"not sure how this has good ratings"*, *"not good"*, *"looks good in photos, though broken"*. Đây chính là lý do trực tiếp khiến nhóm phải **tùy biến `StopWordsRemover` giữ lại các từ phủ định** thay vì dùng danh sách mặc định của Spark.

@@ -200,12 +200,12 @@ for i, (n_, a, b) in enumerate(blk):
 
 # ---------------- 4. DATASET ----------------
 s = base(4, "Bộ dữ liệu benchmark & nguyên tắc chống rò rỉ", "vu", "Thiết kế dữ liệu")
-ks = [("25.000", "đánh giá"), ("6,14 MB", "dung lượng"), ("6", "danh mục"), ("24 tháng", "2024–2025"), ("100%", "offline, tái lập")]
+ks = [("22.642", "review có text"), ("19.819", "review nhị phân"), ("7", "danh mục"), ("3", "mức rating"), ("CC0", "Kaggle public")]
 for i, (a, b) in enumerate(ks):
     kpi(s, 0.5 + i * 2.5, 1.4, 2.33, 1.15, a, b, vsize=24)
 rows = [["Cột (StructType)", "Vai trò"],
         ["review_id", "Định danh"], ["product_category", "Feature · OHE"],
-        ["verified_purchase", "Feature · OHE"], ["review_date", "Phân tích mùa vụ"],
+        ["division_name", "Feature · OHE"], ["review_word_count", "Feature · Bucketizer"],
         ["helpful_votes", "Feature số"], ["review_text", "Feature · TF-IDF"],
         ["sentiment_label", "Nhãn (0/1)"], ["rating (1–5 sao)", "LOẠI BỎ — chống Target Leakage"]]
 tb = table(s, 0.5, 2.85, 6.3, [2.6, 3.7], rows, rh=0.42, size=11.5, hl=[8])
@@ -224,9 +224,9 @@ for i, (a, v, c) in enumerate(bars):
 # ---------------- 5. EDA ----------------
 s = base(5, "Khám phá dữ liệu phân tán với Spark SQL", "vu", "EDA Dashboard")
 pic(s, "fig1_eda_sentiment_and_categories.png", 0.5, 1.3, 8.2, 5.55)
-cs = [("Lớp nhãn", "58,72% Positive (14.679) vs 41,28% Negative (10.321). Review tiêu cực nhận nhiều helpful_votes hơn (4,45 vs 3,85)."),
-      ("Danh mục rủi ro", "Fashion & Apparel (53,6% Pos) và Electronics (56,2%) thấp nhất; Books & Media cao nhất (67,3%)."),
-      ("Xác minh & mùa vụ", "Verified Purchase tích cực hơn +7,05% (60,0% vs 53,0%). Đỉnh 1.951 review tháng 12/2025.")]
+cs = [("Lớp nhãn", "88,04% Positive (17.449) vs 11,96% Negative (2.370). 2.823 review 3 sao được loại khỏi bài toán nhị phân."),
+      ("Danh mục rủi ro", "Trend có tỷ lệ tích cực thấp nhất (78,79%); Bottoms và Intimate cao nhất, khoảng 90%."),
+      ("Metadata", "General chiếm 11.626 review; tuổi trung bình khoảng 43,6. helpful_votes được giữ làm feature số.")]
 for i, (a, b) in enumerate(cs):
     card(s, 9.0, 1.3 + i * 1.88, 3.85, 1.75, a, b, bsize=12.5)
 
@@ -238,19 +238,19 @@ for i, c in enumerate(ch):
     sh = rect(s, x, 1.45, 1.75, 0.5, INK, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.3)
     text(s, 0, 0, 0, 0, c, 12, WHITE, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, shape=sh)
     if i < 4: text(s, x + 1.72, 1.45, 0.25, 0.5, "›", 20, AMB, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
-text(s, 10.3, 1.4, 2.6, 0.6, [[("1,62 s", {"size": 22, "bold": True, "color": AMB}), ("  · 25.000 văn bản", {"size": 11, "color": SUB})]], anchor=MSO_ANCHOR.MIDDLE)
+text(s, 10.3, 1.4, 2.6, 0.6, [[("10,87 s", {"size": 22, "bold": True, "color": AMB}), ("  · 22.642 văn bản", {"size": 11, "color": SUB})]], anchor=MSO_ANCHOR.MIDDLE)
 pic(s, "fig2_top_words_rdd_comparison.png", 0.5, 2.2, 8.9, 4.65)
 card(s, 9.7, 2.2, 3.15, 2.3, "Phát hiện then chốt",
-     "Từ “good” xuất hiện 1.574 lần trong đánh giá TIÊU CỰC (vd. “not good”).", bsize=14)
+     "Từ “dress” xuất hiện 1.188 lần trong đánh giá tiêu cực; “fit”, “fabric”, “size” phản ánh vấn đề sản phẩm.", bsize=14)
 card(s, 9.7, 4.65, 3.15, 2.2, "Quyết định kỹ thuật",
      "Giữ lại 26 từ phủ định trong StopWordsRemover tùy biến.", accent=RED, bsize=14)
 
 # ---------------- 7. ARCHITECTURE ----------------
 s = base(7, "Kiến trúc end-to-end trên Apache Spark 3.5.5", "trong", "Kiến trúc hệ thống")
-tiers = [("1", "Ingestion", "SparkSession + StructType tường minh; loại bỏ cột rating"),
+tiers = [("1", "Ingestion", "SparkSession + schema Kaggle; gắn nhãn từ Rating"),
          ("2", "Dual EDA", "PySpark RDD (WordCount) + Spark SQL (4 truy vấn)"),
-         ("3", "Anti-Leakage Split", "Chia 80/20: 20.125 Train / 4.875 Test"),
-         ("4", "Pipeline 11 stage", "pyspark.ml.Pipeline + 3-fold CrossValidator"),
+         ("3", "Anti-Leakage Split", "Chia 80/20 trên 19.819 review nhị phân"),
+         ("4", "Pipeline 11 stage", "pyspark.ml.Pipeline + 2-fold CrossValidator"),
          ("5", "Serving", "PipelineModel đã lưu + giám sát micro-batch")]
 for i, (n_, a, b) in enumerate(tiers):
     y = 1.4 + i * 0.98
@@ -262,8 +262,8 @@ for i, (n_, a, b) in enumerate(tiers):
     text(s, 4.2, y + 0.05, 4.5, 0.75, b, 12, "C9CCE0" if hi else SUB, anchor=MSO_ANCHOR.MIDDLE)
     if i < 4: text(s, 4.4, y + 0.76, 0.5, 0.25, "▼", 10, AMB, True, PP_ALIGN.CENTER)
 kpi(s, 9.2, 1.4, 3.65, 1.5, "1 mã nguồn", "chạy nguyên bản từ local[*] đến YARN / Kubernetes", vsize=22)
-kpi(s, 9.2, 3.1, 1.75, 1.5, "20.125", "dòng Train", vsize=22)
-kpi(s, 11.1, 3.1, 1.75, 1.5, "4.875", "dòng Test", vsize=22)
+kpi(s, 9.2, 3.1, 1.75, 1.5, "15.855", "dòng Train", vsize=22)
+kpi(s, 11.1, 3.1, 1.75, 1.5, "3.964", "dòng Test", vsize=22)
 card(s, 9.2, 4.8, 3.65, 1.95, "Tái lập 100%", "Dữ liệu offline, schema cố định, model lưu thành PipelineModel dùng lại cho suy luận.", bsize=13.5)
 
 # ---------------- 8. PIPELINE ----------------
@@ -276,36 +276,36 @@ def chips(y, label, items, col):
         sh = rect(s, x, y + 0.05, w, 0.8, LIGHT, col, MSO_SHAPE.ROUNDED_RECTANGLE, 1.25, 0.15)
         text(s, 0, 0, 0, 0, t, 9.5, INK, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, shape=sh)
 chips(1.45, "Luồng NLP", ["regexp_replace", "Tokenizer", "StopWordsRemover\n(giữ 26 từ phủ định)", "HashingTF\n(1024)", "IDF\n(minDocFreq=5)"], AMB)
-chips(2.6, "Luồng Metadata", ["StringIndexer", "OneHotEncoder\n(category, verified)", "Bucketizer\n(word_count 0–20–35–50–∞)", "helpful_votes", "exclamation_count"], "5B6EE1")
+chips(2.6, "Luồng Metadata", ["StringIndexer", "OneHotEncoder\n(category, division)", "Bucketizer\n(word_count 0–20–35–50–∞)", "helpful_votes", "exclamation_count"], "5B6EE1")
 sh = rect(s, 2.4, 3.85, 8.3, 0.65, INK, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.2)
 text(s, 0, 0, 0, 0, "VectorAssembler  →  Classifier (LR / DT / RF / GBT)", 15, WHITE, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, shape=sh)
 text(s, 6.2, 3.5, 0.6, 0.35, "▼", 12, AMB, True, PP_ALIGN.CENTER)
 sh = rect(s, 0.5, 4.95, 12.33, 1.8, AMBL, AMB, lw=1.5)
 text(s, 0.7, 5.0, 11.9, 0.5, "ANTI-LEAKAGE GUARANTEE", 14, AMB, True)
 text(s, 0.7, 5.45, 11.9, 1.2, ["Toàn bộ 11 stage chỉ .fit() trên tập Train (20.125 dòng) — không bao giờ nhìn thấy tập Test (4.875 dòng).",
-                             "Cột rating bị loại khỏi feature; từ phủ định (not, no, never, didn't…) được giữ lại để bắt đúng ngữ nghĩa."], 16, INK, spacing=4)
+                             "Rating và Recommended IND bị loại khỏi feature; từ phủ định (not, no, never, didn't…) được giữ lại để bắt đúng ngữ nghĩa."], 16, INK, spacing=4)
 
 # ---------------- 9. MODELS ----------------
-s = base(9, "Đối chứng 4 mô hình PySpark MLlib", "son", "Benchmark (Test = 4.875)")
+s = base(9, "Đối chứng 4 mô hình PySpark MLlib", "son", "Benchmark (Test = 3.846)")
 pic(s, "fig3_model_comparison_metrics.png", 0.5, 1.3, 8.6, 3.45)
 card(s, 9.4, 1.3, 3.45, 3.45, "Thông điệp chính",
      ["• LR thắng trên TF-IDF thưa, nhiều chiều — cả độ chính xác lẫn tốc độ.", "• Ensemble (RF/GBT) vượt rõ Decision Tree đơn lẻ."], bsize=14.5)
 rows = [["Mô hình", "ROC-AUC", "Accuracy", "F1", "Thời gian"],
-        ["Tuned LR (CV Lasso)", "0,9609", "96,02%", "96,03%", "3,41 s (full pipeline)"],
-        ["LR (L2 baseline)", "0,9608", "96,02%", "96,03%", "2,73 s"],
-        ["GBT (25 iter)", "0,9580", "95,88%", "95,88%", "7,30 s"],
-        ["Random Forest (30 cây)", "0,9556", "91,86%", "91,78%", "1,82 s"],
-        ["Decision Tree (depth=8)", "0,9006", "91,53%", "91,44%", "1,27 s"]]
+        ["Tuned LR (CV)", "0,9412", "91,08%", "89,38%", "19,59 s"],
+        ["LR (L2 baseline)", "0,9315", "91,97%", "91,47%", "15,83 s"],
+        ["GBT", "0,8933", "89,47%", "86,87%", "38,47 s"],
+        ["Random Forest", "0,8910", "87,94%", "82,29%", "8,44 s"],
+        ["Decision Tree", "0,5349", "88,56%", "86,12%", "11,87 s"]]
 C = PP_ALIGN.CENTER
 table(s, 0.5, 4.95, 12.33, [3.2, 1.6, 1.6, 1.6, 2.6], rows, rh=0.33, size=11.5, hl=[1], aligns=[PP_ALIGN.LEFT, C, C, C, C])
 
 # ---------------- 10. ROC / CM ----------------
 s = base(10, "Đường cong ROC & ma trận nhầm lẫn của Tuned LR", "son", "Đánh giá mô hình")
 pic(s, "fig4_roc_curves_and_confusion_matrix.png", 0.5, 1.3, 8.6, 3.75)
-kpi(s, 9.4, 1.3, 3.45, 1.15, "4.681 / 4.875", "dự đoán đúng (96,02%)", vsize=22)
-kpi(s, 9.4, 2.6, 3.45, 1.15, "96,05% · 96,02%", "Weighted Precision · Recall", vsize=19)
-kpi(s, 9.4, 3.9, 3.45, 1.15, "0,9633 ≈ 0,9609", "CV AUC ≈ Test AUC → không overfit", vsize=19)
-cm = [("TP", "2.764", "56,7%", GRN), ("TN", "1.917", "39,3%", GRN), ("FP", "76", "1,6%", RED), ("FN", "118", "2,4%", RED)]
+kpi(s, 9.4, 1.3, 3.45, 1.15, "3.503 / 3.846", "dự đoán đúng (91,08%)", vsize=22)
+kpi(s, 9.4, 2.6, 3.45, 1.15, "90,40% · 91,08%", "Weighted Precision · Recall", vsize=19)
+kpi(s, 9.4, 3.9, 3.45, 1.15, "0,9352 · 0,9412", "CV AUC · Test AUC", vsize=19)
+cm = [("TP", "3.348", "87,1%", GRN), ("TN", "155", "4,0%", GRN), ("FP", "309", "8,0%", RED), ("FN", "34", "0,9%", RED)]
 for i, (a, v, p, c) in enumerate(cm):
     x = 0.5 + i * 3.1
     rect(s, x, 5.3, 2.95, 1.45, LIGHT); rect(s, x, 5.3, 0.08, 1.45, c)
@@ -315,13 +315,13 @@ for i, (a, v, p, c) in enumerate(cm):
 
 # ---------------- 11. ERROR ANALYSIS ----------------
 s = base(11, "Phân tích lỗi & giá trị nghiệp vụ", "son", "Error Analysis")
-text(s, 0.5, 1.2, 7, 0.3, "194 ca sai / 4.875 (3,98%) — khớp trần nhiễu nhãn ~4%", 13, SUB, True)
-errs = [("REV-18238 · False Positive · Electronics", RED,
-         "“Honestly surprised by how well-made this wireless earbuds feels… No regrets at all with this purchase.”",
-         "Nhãn gốc = 0 · dự đoán Positive 98,9% → nhiễu nhãn"),
-        ("REV-12345 · False Negative · Electronics", RED,
-         "“Very disappointed with this smartwatch; it did not live up to the listing… Look for a more reputable brand instead.”",
-         "Nhãn gốc = 1 · dự đoán Negative 98,1% → nhiễu nhãn")]
+text(s, 0.5, 1.2, 7, 0.3, "343 ca sai / 3.846 (8,92%) — chủ yếu là positive giả", 13, SUB, True)
+errs = [("WCR-10149 · False Positive · Dresses", RED,
+         "“Beautiful dress; so excited to wear it!!! … it was just perfect! beautiful pattern and material.”",
+         "Nhãn gốc = 0 · dự đoán Positive 98,3% → review có ngôn ngữ khen nhưng nhãn thấp"),
+        ("WCR-03435 · False Negative · Trend", RED,
+         "Review thuộc nhóm tích cực nhưng có mô tả tinh tế/ít từ khóa cảm xúc.",
+         "Nhãn gốc = 1 · cần thêm dữ liệu và ngữ cảnh để giảm bỏ sót")]
 for i, (h, c, q, f) in enumerate(errs):
     y = 1.6 + i * 1.95
     rect(s, 0.5, y, 7.2, 1.8, LIGHT); rect(s, 0.5, y, 0.07, 1.8, c)
@@ -329,7 +329,7 @@ for i, (h, c, q, f) in enumerate(errs):
     text(s, 0.7, y + 0.4, 6.9, 0.85, q, 12, INK)
     text(s, 0.7, y + 1.35, 6.9, 0.35, f, 11.5, SUB, True)
 card(s, 0.5, 5.55, 7.2, 1.2, "Giới hạn trung thực",
-     "DEMO-02: HashingTF(1024) va chạm băm + từ chưa gặp (“leaked”) → chỉ 55,5% Positive (sai).", accent="5B6EE1", bsize=12)
+     "Mất cân bằng nhãn (88% positive) khiến mô hình dễ nghiêng về dự đoán positive; cần theo dõi thêm F1 theo từng lớp.", accent="5B6EE1", bsize=12)
 text(s, 8.1, 1.2, 4.7, 0.3, "3 ứng dụng nghiệp vụ", 13, SUB, True)
 for i, (a, b) in enumerate([("Cảnh báo sớm lô hàng lỗi", "Theo dõi đột biến tiêu cực ở Electronics / Fashion."),
                             ("Phân luồng CSKH", "Ưu tiên phản hồi các đánh giá tiêu cực."),
@@ -339,9 +339,9 @@ for i, (a, b) in enumerate([("Cảnh báo sớm lô hàng lỗi", "Theo dõi đ�
 # ---------------- 12. CV & SCALABILITY ----------------
 s = base(12, "Cross-Validation (Ridge vs Lasso) & Scalability", "son", "Tối ưu & khả năng mở rộng")
 pic(s, "fig5_cv_hyperparameter_and_scalability.png", 0.5, 1.3, 12.33, 4.2)
-k3 = [("0,9633", "3-Fold CV · 27 fits / 28,27 s", "Lasso (λ=0.001, α=1.0) tốt nhất; λ=0.1 làm Lasso tụt 0,9352, Ridge giữ 0,9627"),
-      ("2,11×", "Partition Scaling (25k dòng)", "4 partitions: 1,61 s vs 3,39 s (1 partition); 8 partitions 2,13 s do overhead"),
-      ("30.799", "dòng/giây · Volume Scaling", "Dữ liệu 10× (10k→100k) nhưng thời gian chỉ 1,75× (1,86 s → 3,25 s)")]
+k3 = [("0,9352", "2-Fold CV · 4 configs / 84,12 s", "Ridge (λ=0.1, α=0.0) tốt nhất trong grid; ElasticNet α=0.5 suy giảm rõ."),
+      ("2,64×", "Partition Scaling (19,8k dòng)", "8 partitions: 6,88 s vs 18,16 s (1 partition); throughput tăng khi tăng partition."),
+      ("5.150", "dòng/giây · Volume Scaling", "Dữ liệu 4× (10k→79k) nhưng thời gian chỉ 1,36× (11,28 s → 15,39 s)")]
 for i, (v, l, d) in enumerate(k3):
     x = 0.5 + i * 4.15
     rect(s, x, 5.65, 4.0, 1.25, LIGHT); rect(s, x, 5.65, 4.0, 0.06, AMB)
@@ -350,14 +350,12 @@ for i, (v, l, d) in enumerate(k3):
     text(s, x + 0.1, 6.28, 3.85, 0.6, d, 9.5, SUB)
 
 # ---------------- 13. LIVE DEMO ----------------
-s = base(13, "Live Demo: suy luận thời gian thực & giám sát micro-batch", "trong", "python code/03_predict_live_demo.py")
-for i, (v, l) in enumerate([("5,44 s", "nạp PipelineModel 11 stage"), ("988,9 ms", "8 review tùy chỉnh"), ("280–641 ms", "mỗi micro-batch (200 review)")]):
+s = base(13, "Live Demo: suy luận thời gian thực & giám sát micro-batch", "trong", "python code/03_predict_live_demo_kaggle.py")
+for i, (v, l) in enumerate([("24,03 s", "nạp PipelineModel 11 stage"), ("4 review", "suy luận review tùy chỉnh"), ("1.276–3.089 ms", "mỗi micro-batch (200 review)")]):
     kpi(s, 0.5 + i * 4.15, 1.3, 4.0, 1.0, v, l, vsize=20, lsize=10.5)
-text(s, 0.5, 2.45, 6, 0.3, "Demo 1 — 8 ca khó: đúng 7/8", 13, SUB, True)
-cu = [("DEMO-01", "Positive (Clear)", "POS", 86.6, True), ("DEMO-02", "Negative (Clear)", "POS", 55.5, False),
-      ("DEMO-03", "Positive (Negation)", "POS", 90.3, True), ("DEMO-04", "Negative (Negation)", "NEG", 95.3, True),
-      ("DEMO-05", "Positive (Contrast)", "POS", 84.5, True), ("DEMO-06", "Negative (Contrast)", "NEG", 90.2, True),
-      ("DEMO-07", "Negative (Sarcasm)", "NEG", 90.5, True), ("DEMO-08", "Positive (Subtle)", "POS", 95.9, True)]
+text(s, 0.5, 2.45, 6, 0.3, "Demo 1 — 4 ca review tùy chỉnh", 13, SUB, True)
+cu = [("DEMO-01", "Positive (clear)", "POS", 92.8, True), ("DEMO-02", "Negative (negation)", "POS", 84.3, False),
+      ("DEMO-03", "Negative (contrast)", "POS", 65.1, False), ("DEMO-04", "Positive (subtle)", "POS", 92.6, True)]
 rows = [["ID", "Loại ca", "Dự đoán", "Tin cậy", ""]] + [[a, b, c, f"{d:.1f}%".replace(".", ","), "✓" if ok else "✗"] for a, b, c, d, ok in cu]
 tb = table(s, 0.5, 2.8, 6.6, [1.1, 2.4, 1.1, 1.1, 0.6], rows, rh=0.435, size=11, aligns=[PP_ALIGN.LEFT, PP_ALIGN.LEFT, C, C, C])
 for i, (_, _, _, _, ok) in enumerate(cu, 1):
@@ -365,8 +363,8 @@ for i, (_, _, _, _, ok) in enumerate(cu, 1):
     if not ok:
         for j in range(4): tb.cell(i, j).fill.fore_color.rgb = rgb("FDECEC")
 text(s, 7.5, 2.45, 5.4, 0.3, "Demo 2 — 5 micro-batch × 200 review", 13, SUB, True)
-mb = [("Electronics", 52.0, 641.2, True), ("Home & Kitchen", 43.5, 334.6, False), ("Fashion & Apparel", 47.0, 296.5, True),
-      ("Books & Media", 36.5, 298.9, False), ("Beauty & Personal Care", 44.0, 280.6, False)]
+mb = [("Bottoms", 4.0, 3088.6, True), ("Dresses", 7.5, 1820.3, False), ("Intimate", 3.0, 1684.9, True),
+      ("Jackets", 5.5, 1861.7, False), ("Tops", 10.0, 1276.2, False)]
 for i, (nm, ng, ms, al) in enumerate(mb):
     y = 2.85 + i * 0.8
     rect(s, 7.5, y, 5.35, 0.7, "FDECEC" if al else LIGHT)

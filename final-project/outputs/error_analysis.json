@@ -1,106 +1,106 @@
 {
-  "total_test_rows": 4875,
-  "total_errors": 194,
-  "false_positives_count": 76,
-  "false_negatives_count": 118,
+  "total_test_rows": 3846,
+  "total_errors": 343,
+  "false_positives_count": 309,
+  "false_negatives_count": 34,
   "sample_false_positives": [
     {
-      "review_id": "REV-18238",
-      "category": "Electronics",
+      "review_id": "WCR-10149",
+      "category": "Dresses",
       "true_label": 0,
       "predicted": 1,
-      "prob_positive": 0.9887,
-      "review_text": "Honestly surprised by how well-made this wireless earbuds feels. Friends noticed it right away and asked where I got it because the charging speed is so good. No regrets at all with this purchase."
+      "prob_positive": 0.9826,
+      "review_text": "Beautiful dress; so excited to wear it!!! I saw this dress in the catalog and had to have it. when i went to the store it was sold out so i had them order and ship it to me in two sizes - my regular and one size larger. when i got them, i tried on my regular size first and it was just perfect! beautiful pattern and material. light and airy. sexy with the low-cut \"keyhole.\" i am sooo happy with my purchase."
     },
     {
-      "review_id": "REV-21863",
-      "category": "Sports & Outdoors",
+      "review_id": "WCR-10330",
+      "category": "Bottoms",
       "true_label": 0,
       "predicted": 1,
-      "prob_positive": 0.9881,
-      "review_text": "Exactly what I needed \u2014 this waterproof dry bag works seamlessly every single day. Friends noticed it right away and asked where I got it because the lightweight portability is so good. No regrets at all with this purchase. Shipping took about three business days."
+      "prob_positive": 0.9748,
+      "review_text": "Buyer beware- stretches out significantly! I am obsessed with denim and have two other pairs of ag jeans from retailer that i am very happy with. my recent preference has been for high-rise skinny jeans and decided to give these a try because of the versatile medium wash. when i tried these on in my normal size, they were so cute that i bought them full-priced. i could tell that the material was pretty stretchy (which is what makes them soft and comfortable), but was not expecting them to stretch out and sag after a few hours. by th"
     },
     {
-      "review_id": "REV-15002",
-      "category": "Sports & Outdoors",
+      "review_id": "WCR-10253",
+      "category": "Tops",
       "true_label": 0,
       "predicted": 1,
-      "prob_positive": 0.986,
-      "review_text": "This waterproof dry bag exceeded my expectations in almost every way. Friends noticed it right away and asked where I got it because the lightweight portability is so good. Five stars well earned! Ordered during a weekend sale."
+      "prob_positive": 0.9708,
+      "review_text": "Cute but a bit too long I bought the xs regular and it was a little too long and wide. i was unable to find a petite version in the store or online. the ruffles were also bigger than how they appear on the model. i am 5'1\" tall and weigh 110 lbs. i believe the petite would have been a much better fit. i regret not discovering this top sooner when more size options were available."
     },
     {
-      "review_id": "REV-18709",
-      "category": "Books & Media",
+      "review_id": "WCR-16715",
+      "category": "Bottoms",
       "true_label": 0,
       "predicted": 1,
-      "prob_positive": 0.9835,
-      "review_text": "Exactly what I needed \u2014 this sci-fi trilogy works seamlessly every single day. I especially appreciate the chapter pacing, which makes daily use effortless. Customer service was also prompt when I asked a quick question."
+      "prob_positive": 0.9468,
+      "review_text": "Fatal design flaw... zipper in the back? These would have been the perfect black pants! great cut, love the wide band in the front, true to size, quality construction. but a zipper in the back?!!! i had to ask my husband to help me zip them up. perhaps they would be easier to put on if my bum were a little smaller, but the pants fit perfectly - they were just too hard to put on. sending them back, since i don't have an assistant to zip them up whenever i need."
     },
     {
-      "review_id": "REV-19860",
-      "category": "Books & Media",
+      "review_id": "WCR-02345",
+      "category": "Tops",
       "true_label": 0,
       "predicted": 1,
-      "prob_positive": 0.9829,
-      "review_text": "I bought this audiobook set last month and it has been fantastic so far. Friends noticed it right away and asked where I got it because the writing clarity is so good. No regrets at all with this purchase. Bought this as a replacement for my previous one."
+      "prob_positive": 0.946,
+      "review_text": "Beautiful jacket and i got lots of compliments. true to size. it's not thick but it's very warm."
     },
     {
-      "review_id": "REV-13667",
-      "category": "Beauty & Personal Care",
+      "review_id": "WCR-17573",
+      "category": "Dresses",
       "true_label": 0,
       "predicted": 1,
-      "prob_positive": 0.9825,
-      "review_text": "Solid value and dependable performance from this argan oil shampoo. Friends noticed it right away and asked where I got it because the subtle fragrance is so good. Would definitely buy again and recommend to family. Purchased after reading several online reviews."
+      "prob_positive": 0.9458,
+      "review_text": "So baggy I grabbed this dress to try on in my usual size, because i needed to see what the hype was about this style of dress, and it left me puzzled. the print was pretty, but no amount of tailoring could save it for me. it was wearing me. maybe it could wear three of me. i feel like this is a way for clothing manufacturers to cut corners, by making a garment without details (no installing more time consuming zippers, buttons or snaps, and making something that fits a wide range of sizes because it"
     }
   ],
   "sample_false_negatives": [
     {
-      "review_id": "REV-12345",
-      "category": "Electronics",
+      "review_id": "WCR-03435",
+      "category": "Trend",
       "true_label": 1,
       "predicted": 0,
-      "prob_negative": 0.9807,
-      "review_text": "Very disappointed with this smartwatch; it did not live up to the listing. The bluetooth pairing is noticeably poor and feels poorly engineered. Look for a more reputable brand instead."
+      "prob_negative": 0.9059,
+      "review_text": "Not what i expected I am going to review this pretty much the way the person ahead of me reviewed it. first, the colors are way more vibrant in person than in the photo. there is even a lavender (which you can sort of see under the yellow stripe). it really makes it look different. second, it is monstrously huge. i am 5'3\", 110 pounds and i ordered the xs and it completely swallowed me up. because of the vibrancy of the colors, it didn't blend well with my fair complexion and also, it is like a heavy sweater, not a"
     },
     {
-      "review_id": "REV-01039",
-      "category": "Beauty & Personal Care",
+      "review_id": "WCR-01562",
+      "category": "Bottoms",
       "true_label": 1,
       "predicted": 0,
-      "prob_negative": 0.9737,
-      "review_text": "Not sure how this exfoliating scrub has good ratings because mine was awful. Right away I had issues with the packaging pump, making it barely usable. Definitely returning this and will not buy from this seller again. Purchased after reading several online reviews."
+      "prob_negative": 0.8456,
+      "review_text": "Sizing issue Such a beautiful print. i sized up to a 14 because it looked like it has a high waist and it does. the waist comes almost to my bra line. unfortunately, there's a huge amount of fabric and it swallowed me. not slimming at all. i felt like i was wearing a curtain. i loved the slits in the photo but due to the amount of fabric they weren't visible. i'm short and this literally pooled on the ground a few inches. if you're tall and thin, this is a beauty."
     },
     {
-      "review_id": "REV-05725",
-      "category": "Electronics",
+      "review_id": "WCR-17370",
+      "category": "Bottoms",
       "true_label": 1,
       "predicted": 0,
-      "prob_negative": 0.9729,
-      "review_text": "Save your money and look elsewhere for a better external SSD. Customer support took forever to reply about the defective charging speed. Really frustrating experience overall. Used it mostly at home and occasionally while traveling."
+      "prob_negative": 0.8205,
+      "review_text": "It's not them it's me. so sad. ordered two sizes 25 r and 24 p. nothing about them worked for me. i loved the colors (blue and green). i loved\" the fabric (heavy washed soft cotton). i loved the style. ah but there is the rub. i am so small that the width of the legs just swallowed me up. whereas the 24s fit around the waist and the length, while longer than i'd have liked was doable, there was just so much fabric around my skinny legs i felt as though i was wearing huge balloons on each leg. (t"
     },
     {
-      "review_id": "REV-12597",
-      "category": "Sports & Outdoors",
+      "review_id": "WCR-19683",
+      "category": "Tops",
       "true_label": 1,
       "predicted": 0,
-      "prob_negative": 0.9724,
-      "review_text": "Save your money and look elsewhere for a better insulated water bottle. Way below standard \u2014 the strap durability feels like a knockoff. Definitely returning this and will not buy from this seller again. Bought this as a replacement for my previous one."
+      "prob_negative": 0.7379,
+      "review_text": "Tight in the chest I'm 5'2 and based on some other reviews i opted for the regular rather than petite and am glad i did. even the regular is kind of short. if i raise my arm(s) all the way up, skin is typically exposed. i originally ordered a medium and i liked the fit everywhere except for the chest. i'm a 34dd and i felt like i couldn't move my arms. i exchanged it for a large to sacrifice some of the fit for some more arm movement. the cut is already a bit boxy so having it a bit boxier with more arm movement w"
     },
     {
-      "review_id": "REV-16584",
-      "category": "Electronics",
+      "review_id": "WCR-00789",
+      "category": "Tops",
       "true_label": 1,
       "predicted": 0,
-      "prob_negative": 0.9724,
-      "review_text": "Not sure how this gaming mouse has good ratings because mine was awful. Way below standard \u2014 the build quality feels like a knockoff. Look for a more reputable brand instead."
+      "prob_negative": 0.7284,
+      "review_text": "Cute but short I ordered the green, black and ivory because i thought they were so cute. the sweater is short but still cute. the ivory one i will return though. it has sparkle that's not noticeable in the online picture plus when it arrived it had a huge snag in the fabric. i'm actually quite surprised they sent it to me in such poor condition."
     },
     {
-      "review_id": "REV-09088",
-      "category": "Fashion & Apparel",
+      "review_id": "WCR-05248",
+      "category": "Tops",
       "true_label": 1,
       "predicted": 0,
-      "prob_negative": 0.9705,
-      "review_text": "This canvas backpack felt cheap the moment I opened the package. After minimal use, the color accuracy degraded rapidly and became unreliable. Learned my lesson the hard way \u2014 avoid this item."
+      "prob_negative": 0.7236,
+      "review_text": "Not for the full of chest I am a 34dd so i purchased the small in green, hoping for a more fitted silhouette. i got what i wanted and it looked great overall. except for the chest. it just sort of mashed my chest down in a very unflattering way. but despite all that i almost kept the coat because it was so soft and warm and beautiful. and sturdy! i could have sized up for a better fit in the chest but then it would have been boxy and we hourglass shaped ladies know how poorly that works out. wish this would have worked b"
     }
   ]
 }

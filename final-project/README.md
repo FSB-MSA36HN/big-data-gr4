@@ -22,24 +22,24 @@
 Đồ án tích hợp trực tiếp **toàn bộ 4 khối kiến thức cốt lõi** từ 14 tài liệu môn học:
 
 1. **Nền tảng Big Data, Hadoop/HDFS/YARN & MapReduce vs Spark:** Giải thích đặc trưng 3Vs/4Vs trong đánh giá thương mại điện tử, vì sao Disk I/O theo từng vòng lặp của MapReduce kém hiệu quả cho ML/NLP lặp lại, và cách Spark In-Memory DAG + Partitions giải quyết triệt để.
-2. **PySpark RDD (Ch. 2):** Áp dụng `flatMap`, `filter`, `map`, `reduceByKey`, `sortBy` với hàm `lambda` để thống kê phân tán từ vựng tích cực/tiêu cực trên 25.000 văn bản trong khoảng 1,62 giây.
-3. **PySpark DataFrames & Spark SQL (Ch. 3):** Định nghĩa tường minh `StructType`/`StructField` schema, `createOrReplaceTempView("reviews")` và 4 truy vấn `spark.sql(...)` phân tích tỷ lệ cảm xúc theo danh mục, trạng thái Verified Purchase và mùa vụ Q4.
+2. **PySpark RDD (Ch. 2):** Áp dụng `flatMap`, `filter`, `map`, `reduceByKey`, `sortBy` với hàm `lambda` để thống kê phân tán từ vựng tích cực/tiêu cực trên 22.642 văn bản trong khoảng 10,87 giây.
+3. **PySpark DataFrames & Spark SQL (Ch. 3):** Định nghĩa schema cho dataset Kaggle, `createOrReplaceTempView("reviews")` và truy vấn phân tích tỷ lệ cảm xúc theo danh mục, division và nhóm tuổi.
 4. **Machine Learning với PySpark (`pyspark.ml` — 4 chương):**
    - **Data Preparation & NLP:** `regexp_replace`, `Tokenizer`, `StopWordsRemover` (tùy biến giữ lại từ phủ định *not, no, never, didn't*...), `HashingTF`, `IDF`.
-   - **One-Hot Encoding & Bucketing:** `StringIndexer`, `OneHotEncoder`, `Bucketizer` (phân nhóm độ dài bình luận), `VectorAssembler` kết hợp TF-IDF + metadata.
+   - **One-Hot Encoding & Bucketing:** `StringIndexer`, `OneHotEncoder`, `Bucketizer` (phân nhóm độ dài review), `VectorAssembler` kết hợp TF-IDF + metadata.
    - **Chống Data Leakage & Pipeline:** Loại bỏ tường minh cột `rating`, tách tập Train/Test (80/20, `seed=42`) trước khi `fit`, đóng gói toàn bộ 11 stage vào 1 `pyspark.ml.Pipeline` kín nước (*watertight*).
-   - **So sánh 4 Mô hình & Regularization:** `LogisticRegression` (L2 Ridge / ElasticNet / L1 Lasso), `DecisionTreeClassifier`, `RandomForestClassifier`, `GBTClassifier`; tối ưu bằng 3-fold `CrossValidator` + `ParamGridBuilder`.
+   - **So sánh 4 Mô hình & Regularization:** `LogisticRegression` (Ridge/ElasticNet), `DecisionTreeClassifier`, `RandomForestClassifier`, `GBTClassifier`; tối ưu bằng 2-fold `CrossValidator` + `ParamGridBuilder`.
    - **Đánh giá & Mở rộng:** Confusion Matrix, Accuracy, Precision, Recall, F1, ROC-AUC, Error Analysis, và Scalability Benchmark (1→8 partitions; 10k→100k dòng).
 
 ---
 
 ## 3. Kết quả Thực nghiệm Nổi bật (PySpark 3.5.5)
 
-- **Bộ dữ liệu:** `data/ecommerce_reviews_25k.csv` — 25.000 đánh giá (6,14 MB), 6 danh mục, 58,72% Tích cực / 41,28% Tiêu cực; tập Train = 20.125 dòng, Test = 4.875 dòng.
-- **Mô hình tốt nhất:** **Tuned Logistic Regression (3-fold CV, Lasso `regParam=0.001, elasticNetParam=1.0`)** đạt **ROC-AUC = 0,9609**, **Accuracy = 96,02%**, **Weighted F1 = 96,03%** (vượt GBT 0,9580, Random Forest 0,9556, Decision Tree 0,9006) với thời gian huấn luyện trọn Pipeline chỉ **3,41 giây**.
+- **Bộ dữ liệu:** `data/womens_clothing_reviews.csv` — chuẩn hóa từ Kaggle Women's E-Commerce Clothing Reviews (CC0). Có 22.642 review chứa text; 19.819 review nhị phân được dùng cho mô hình, 2.823 review rating=3 được loại khỏi huấn luyện.
+- **Mô hình tốt nhất:** **Tuned Logistic Regression (2-fold CV, Ridge `regParam=0.1, elasticNetParam=0.0`)** đạt **ROC-AUC = 0,9412**, **Accuracy = 91,08%**, **Weighted F1 = 89,38%** trên 3.846 review test.
 - **Khả năng mở rộng (Scalability):**
-  - *Partition scaling (25k dòng):* Tối ưu tại **4 partitions (1,61s — tăng tốc 2,11× so với 1 partition 3,39s)**; 8 partitions (2,13s) minh họa thực tế chi phí lập lịch task khi over-partition trên dữ liệu nhỏ.
-  - *Volume scaling (10k → 100k dòng):* Dữ liệu tăng **10×** nhưng thời gian fit chỉ tăng **1,75×** (1,86s → 3,25s), thông lượng tăng **5,7×** lên **30.799 dòng/giây**.
+  - *Partition scaling (19,8k dòng):* Tăng từ 1 lên 8 partitions giảm thời gian fit từ **18,16s xuống 6,88s**.
+  - *Volume scaling (10k → 79k dòng):* Dữ liệu tăng gần **8×** nhưng thời gian fit chỉ tăng từ **11,28s lên 15,39s**.
 
 ---
 
@@ -50,12 +50,14 @@ big-data-final-project/
 ├── README.md                                          # Tổng quan đồ án (file này)
 ├── slide-blueprint.md                                 # Thiết kế chi tiết 15 slide bảo vệ (.pptx)
 ├── data/
-│   └── ecommerce_reviews_25k.csv                      # 25.000 đánh giá thương mại điện tử (6,14 MB)
+│   ├── womens_clothing_reviews.csv                    # Dataset Kaggle đã chuẩn hóa (22.642 review có text)
+│   └── kaggle_womens_clothing_reviews.zip              # Bản tải công khai từ Kaggle
 ├── code/
 │   ├── 00_generate_dataset.py                         # Sinh bộ dữ liệu benchmark chuẩn (seed=42)
-│   ├── 01_eda_rdd_sql.py                              # EDA phân tán: PySpark RDD + Spark SQL + fig1, fig2
-│   ├── 02_train_evaluate_pipeline.py                  # Pipeline MLlib, 4 mô hình, 3-fold CV, Error Analysis, Scalability + fig3..5
-│   ├── 03_predict_live_demo.py                        # Live Demo bảo vệ: Custom Reviews + Micro-Batch Monitoring
+│   ├── 00_prepare_kaggle_dataset.py                   # Tải/chuẩn hóa dataset Kaggle, tạo nhãn 0/1/-1
+│   ├── 01_eda_kaggle.py                               # EDA phân tán: PySpark RDD + Spark SQL + fig1, fig2
+│   ├── 02_train_evaluate_pipeline.py                  # Pipeline MLlib, 4 mô hình, 2-fold CV, Error Analysis, Scalability + fig3..5
+│   ├── 03_predict_live_demo_kaggle.py                 # Live Demo: review tùy chỉnh + 5 micro-batch theo danh mục
 │   ├── sentiment_analysis_spark.ipynb                 # Jupyter Notebook tổng hợp có giải thích tiếng Việt
 │   ├── requirements.txt                               # Danh sách thư viện Python
 │   └── README_CODE.md                                 # Hướng dẫn chạy code & kịch bản Live Demo 3 phút
@@ -86,11 +88,12 @@ big-data-final-project/
 pip install -r code/requirements.txt
 
 # 2. Chạy EDA phân tán (RDD + Spark SQL) -> tạo fig1, fig2
-python code/01_eda_rdd_sql.py
+python code/00_prepare_kaggle_dataset.py
+python code/01_eda_kaggle.py
 
 # 3. Huấn luyện, so sánh 4 mô hình, Cross-Validation & Scalability -> tạo fig3, fig4, fig5 & lưu model
 python code/02_train_evaluate_pipeline.py
 
 # 4. Chạy Live Demo bảo vệ (~12 giây, nạp sẵn PipelineModel)
-python code/03_predict_live_demo.py
+python code/03_predict_live_demo_kaggle.py
 ```
