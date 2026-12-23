@@ -12,21 +12,21 @@
 ## DANH SÁCH 15 SLIDE CHI TIẾT
 
 ### Slide 1 — Trang bìa (Title Slide)
-- **Người trình bày:** Nguyễn Công Trọng
+- **Người trình bày:** Phạm Ngọc Hoà
 - **Tiêu đề:** PHÂN TÍCH CẢM XÚC KHÁCH HÀNG THƯƠNG MẠI ĐIỆN TỬ PHÂN TÁN VỚI APACHE SPARK
 - **Phụ đề:** Đồ án Cuối khóa Môn Big Data (FSB) — Sentiment Analysis with PySpark MLlib
 - **Thông tin nhóm:** Danh sách 4 thành viên + Email FSB | Apache Spark 3.5.5 • PySpark • 12/2026
 - **Bố cục:** Dark Navy hero cover với accent Teal, 4 badge công nghệ (`PySpark RDD`, `Spark SQL`, `MLlib Pipeline`, `Cross-Validation`).
 
 ### Slide 2 — Bài toán & Động lực Kinh doanh (Problem & Motivation)
-- **Người trình bày:** Nguyễn Công Trọng
+- **Người trình bày:** Phạm Ngọc Hoà
 - **Nội dung chính:**
   - 4 thẻ **Big Data 4Vs** trong đánh giá TMĐT: Volume (triệu bình luận), Variety (văn bản phi cấu trúc + metadata), Velocity (đỉnh mùa vụ Q4 gấp 2,3×), Veracity (phủ định, tương phản, mỉa mai, ~4% nhiễu nhãn).
   - Giới hạn của hệ thống đơn máy (`pandas`/`scikit-learn` → tràn RAM) & nhu cầu cảnh báo sớm chất lượng sản phẩm.
   - 4 mục tiêu cụ thể của đồ án.
 
 ### Slide 3 — Nền tảng Big Data: Hadoop MapReduce vs Spark & Liên kết Giáo trình
-- **Người trình bày:** Nguyễn Công Trọng
+- **Người trình bày:** Phạm Ngọc Hoà
 - **Nội dung chính:**
   - Bảng so sánh 4 tiêu chí: **Hadoop MapReduce** (Disk I/O sau mỗi job, chậm cho ML lặp) vs **Apache Spark** (In-Memory DAG, Lazy Evaluation, nhanh hơn 10–100×, thống nhất Batch/SQL/ML/Streaming).
   - Sơ đồ ánh xạ 4 khối giáo trình vào đồ án: (1) Big Data/Spark Core → (2) PySpark RDD → (3) DataFrames & Spark SQL → (4) `pyspark.ml` (TF-IDF, OHE, Bucketizer, Regularization, Pipeline, CV, Ensembles).
@@ -54,13 +54,13 @@
   - **Phát hiện NLP then chốt:** Từ `good` xuất hiện tới **1.574 lần trong đánh giá tiêu cực** (do câu phủ định/tương phản như *"not good"*) → Cơ sở kỹ thuật buộc phải giữ lại 26 từ phủ định trong `StopWordsRemover`.
 
 ### Slide 7 — Kiến trúc Hệ thống End-to-End trên Apache Spark 3.5.5
-- **Người trình bày:** Phạm Ngọc Hoà
+- **Người trình bày:** Nguyễn Công Trọng
 - **Nội dung chính:**
   - Sơ đồ khối 5 tầng rõ ràng (Ingestion `StructType` + Drop `rating` → Dual EDA RDD/SQL → Anti-Leakage 80/20 Split [`20.125` Train / `4.875` Test] → Watertight 11-Stage `pyspark.ml.Pipeline` + 3-Fold CV → Saved `PipelineModel` & Micro-Batch Alerting).
   - Điểm mạnh kỹ thuật: Một mã nguồn thống nhất, sẵn sàng đổi `local[*]` sang cụm YARN/Kubernetes.
 
 ### Slide 8 — Kỹ thuật Đặc trưng & Watertight Pipeline 11 Giai đoạn
-- **Người trình bày:** Phạm Ngọc Hoà
+- **Người trình bày:** Nguyễn Công Trọng
 - **Nội dung chính:**
   - Chia 2 luồng trực quan hợp nhất tại `VectorAssembler`:
     - **Luồng NLP (4 stages):** `regexp_replace` → `Tokenizer` → `StopWordsRemover` *(giữ 26 từ phủ định)* → `HashingTF(1024)` → `IDF(minDocFreq=5)`.
@@ -102,7 +102,7 @@
   - **Volume Scaling (10k → 100k dòng):** Dữ liệu tăng **10×**, thời gian chỉ tăng **1,75×** (1,86s → 3,25s), thông lượng tăng **5,7×** đạt **30.799 dòng/giây**.
 
 ### Slide 13 — Live Demo: Suy luận Thời gian thực & Giám sát Micro-Batch
-- **Người trình bày:** Phạm Ngọc Hoà (kết hợp chạy trực tiếp `python code/03_predict_live_demo.py`)
+- **Người trình bày:** Nguyễn Công Trọng (kết hợp chạy trực tiếp `python code/03_predict_live_demo.py`)
 - **Nội dung chính:**
   - Nạp sẵn `PipelineModel` 11 stages trong **5,44s**.
   - **Demo 1 (8 Custom Reviews trong 988,9 ms):** Đạt 7/8 ca khó (Negation `90,3%`, Negative Negation `95,3%`, Contrast `90,2%`, Sarcasm `90,5%`).

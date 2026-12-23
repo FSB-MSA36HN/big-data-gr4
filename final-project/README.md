@@ -10,9 +10,9 @@
 
 | STT | Họ và Tên | Email FSB | Vai trò chính trong Đồ án & Bảo vệ |
 |---|---|---|---|
-| 1 | **Nguyễn Công Trọng** | `trong25MS13297@fsb.edu.vn` | Đặt vấn đề, Động lực kinh doanh, Nền tảng Big Data (3Vs, Hadoop vs Spark) & Liên kết Giáo trình |
+| 1 | **Nguyễn Công Trọng** | `trong25MS13297@fsb.edu.vn` | Kiến trúc Hệ thống, Triển khai Watertight `pyspark.ml.Pipeline`, Chống Data Leakage & **Live Demo** |
 | 2 | **Nguyễn Văn Vũ** | `vu25MS13298@fsb.edu.vn` | Thiết kế Dữ liệu, EDA phân tán với PySpark RDD & Spark SQL, Phân tích xu hướng danh mục |
-| 3 | **Phạm Ngọc Hoà** | `hoa25MS13299@fsb.edu.vn` | Kiến trúc Hệ thống, Triển khai Watertight `pyspark.ml.Pipeline`, Chống Data Leakage & **Live Demo** |
+| 3 | **Phạm Ngọc Hoà** | `hoa25MS13299@fsb.edu.vn` | Đặt vấn đề, Động lực kinh doanh, Nền tảng Big Data (3Vs, Hadoop vs Spark) & Liên kết Giáo trình |
 | 4 | **Dương Long Sơn** | `son25MS13300@fsb.edu.vn` | So sánh 4 Mô hình MLlib, Cross-Validation (Ridge/ElasticNet/Lasso), Phân tích lỗi, Scalability & Kết luận |
 
 ---

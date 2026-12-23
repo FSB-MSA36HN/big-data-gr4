@@ -46,7 +46,7 @@ python code/02_train_evaluate_pipeline.py
 ```bash
 python code/03_predict_live_demo.py
 ```
-**Kịch bản 3 phút cho Phạm Ngọc Hoà trình bày trực tiếp trước giảng viên:**
+**Kịch bản 3 phút cho Nguyễn Công Trọng trình bày trực tiếp trước giảng viên:**
 1. Mở terminal, chạy `python code/03_predict_live_demo.py`.
 2. Chỉ cho giảng viên thấy mô hình `PipelineModel` 11 stage đã lưu sẵn được nạp trong ~5 giây (không cần train lại!).
 3. **Demo 1 (Custom Reviews):** Dự đoán 8 đánh giá thực tế gồm câu rõ ràng, câu phủ định (*Not bad at all!*, *Not worth the price*), câu tương phản (*liked the design... however broke*), và câu mỉa mai (*Looks amazing sitting on my shelf because the pump refuses to work*). Kết quả 7/8 chính xác; giải thích trung thực ca `DEMO-02` (va chạm băm `HashingTF` + từ OOV `leaked`) để ghi điểm phản biện khoa học.
