@@ -16,7 +16,7 @@ LIGHT, LINE, RED, GRN = "F4F5F9", "DDE0EA", "D64545", "2F9E6E"
 AMBL = "FFF3DF"
 
 MEM = {
- "trong": ("Nguyễn Công Trọng", "trong25MS13297@fsb.edu.vn", "Slides 7–8, 13 (Live Demo)"),
+ "trong": ("Nguyễn Công Trọng", "trong25MS13297@fsb.edu.vn", "Slides 7–8"),
  "vu": ("Nguyễn Văn Vũ", "vu25MS13298@fsb.edu.vn", "Slides 4–6"),
  "hoa": ("Phạm Ngọc Hoà", "hoa25MS13299@fsb.edu.vn", "Slides 1–3"),
  "son": ("Dương Long Sơn", "son25MS13300@fsb.edu.vn", "Slides 9–12, 14–15"),
@@ -116,19 +116,11 @@ def base(n, title, who, kicker=None):
     if kicker:
         text(s, 0.45, 0.25, 8, 0.3, kicker.upper(), 11, AMB, True)
     text(s, 0.45, 0.5, 10.2, 0.8, title, 24, INK, True, anchor=MSO_ANCHOR.TOP)
-    pill(s, who)
     # footer
     rect(s, 0.5, 7.0, 12.33, 0.01, LINE)
     text(s, 0.45, 7.05, 6, 0.3, "Big Data Final Project · FSB", 10, SUB)
-    text(s, 11.4, 7.05, 1.5, 0.3, f"{n} / 15", 10, SUB, True, PP_ALIGN.RIGHT)
+    text(s, 11.4, 7.05, 1.5, 0.3, f"{n} / 14", 10, SUB, True, PP_ALIGN.RIGHT)
     return s
-
-def pill(s, who, dark=False):
-    name = MEM[who][0]
-    sh = rect(s, 10.55, 0.3, 2.33, 0.5, AMBL if not dark else "3A3B52", shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.5)
-    text(s, 0, 0, 0, 0, [[("TRÌNH BÀY\n", {"size": 8, "color": AMB, "bold": True}),
-                           (name, {"size": 11, "color": INK if not dark else WHITE, "bold": True})]],
-         shape=sh, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 
 def notes(s, t): s.notes_slide.notes_text_frame.text = t
 
@@ -138,21 +130,18 @@ rect(s, 0, 0, 13.333, 7.5, INK)
 rect(s, 0, 0, 0.35, 7.5, AMB)
 text(s, 0.9, 1.15, 11.2, 2.1, "PHÂN TÍCH CẢM XÚC KHÁCH HÀNG THƯƠNG MẠI ĐIỆN TỬ PHÂN TÁN VỚI APACHE SPARK",
      36, WHITE, True)
-text(s, 0.9, 3.2, 11, 0.5, "Sentiment Analysis with PySpark MLlib — từ RDD & Spark SQL đến Pipeline, Cross-Validation và Live Demo",
+text(s, 0.9, 3.2, 11, 0.5, "Sentiment Analysis with PySpark MLlib — từ RDD & Spark SQL đến Pipeline và Cross-Validation",
      16, "C9CCE0")
 for i, b in enumerate(["PySpark RDD", "Spark SQL", "MLlib Pipeline", "Cross-Validation"]):
     sh = rect(s, 0.9 + i * 2.1, 4.0, 1.9, 0.45, None, AMB, MSO_SHAPE.ROUNDED_RECTANGLE, 1.25, 0.5)
     text(s, 0, 0, 0, 0, b, 12, AMB, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, shape=sh)
-for i, k in enumerate(["trong", "vu", "hoa", "son"]):
-    nm, em, sl = MEM[k]
+for i, role in enumerate(["Bối cảnh & nền tảng", "Dữ liệu & EDA", "Kiến trúc & suy luận", "MLlib & đánh giá"]):
     x = 0.9 + i * 3.0
     rect(s, x, 5.0, 2.85, 1.2, "34354C")
     rect(s, x, 5.0, 2.85, 0.05, AMB)
-    text(s, x + 0.05, 5.1, 2.75, 0.4, nm, 14, WHITE, True)
-    text(s, x + 0.05, 5.5, 2.75, 0.3, em, 9.5, "C9CCE0")
-    text(s, x + 0.05, 5.8, 2.75, 0.3, sl, 10, AMB, True)
+    text(s, x + 0.05, 5.35, 2.75, 0.55, role, 13, WHITE, True, anchor=MSO_ANCHOR.MIDDLE)
 text(s, 0.9, 6.7, 9, 0.35, "Apache Spark 3.5.5 • PySpark • 12/2026", 12, "C9CCE0")
-text(s, 8.5, 6.7, 4.4, 0.35, "Big Data Final Project · FSB     1 / 15", 11, "C9CCE0", align=PP_ALIGN.RIGHT)
+text(s, 8.5, 6.7, 4.4, 0.35, "Big Data Final Project · FSB     1 / 14", 11, "C9CCE0", align=PP_ALIGN.RIGHT)
 notes(s, "Phạm Ngọc Hoà — mở đầu (0:00–0:30).")
 
 # ---------------- 2. PROBLEM ----------------
@@ -171,7 +160,7 @@ card(s, 7.9, 1.55, 4.95, 1.35, "Giới hạn hệ thống đơn máy",
      "pandas / scikit-learn dễ tràn RAM khi dữ liệu tăng; cần cảnh báo sớm chất lượng sản phẩm.", bsize=12)
 text(s, 7.9, 3.05, 5, 0.35, "4 mục tiêu của đồ án", 13, SUB, True)
 for i, g in enumerate(["EDA phân tán bằng RDD & Spark SQL", "Pipeline MLlib chống rò rỉ dữ liệu",
-                       "So sánh 4 mô hình + Cross-Validation", "Live Demo & cảnh báo đột biến tiêu cực"]):
+                       "So sánh 4 mô hình + Cross-Validation", "Suy luận & cảnh báo đột biến tiêu cực"]):
     y = 3.45 + i * 0.8
     c = rect(s, 7.9, y, 0.55, 0.55, AMB, shape=MSO_SHAPE.OVAL)
     text(s, 0, 0, 0, 0, str(i + 1), 16, WHITE, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE, shape=c)
@@ -349,36 +338,8 @@ for i, (v, l, d) in enumerate(k3):
     text(s, x + 1.65, 5.72, 2.3, 0.55, l, 10.5, INK, True, anchor=MSO_ANCHOR.MIDDLE)
     text(s, x + 0.1, 6.28, 3.85, 0.6, d, 9.5, SUB)
 
-# ---------------- 13. LIVE DEMO ----------------
-s = base(13, "Live Demo: suy luận thời gian thực & giám sát micro-batch", "trong", "python code/03_predict_live_demo_kaggle.py")
-for i, (v, l) in enumerate([("20,95 s", "nạp PipelineModel 11 stage"), ("4 review", "suy luận review tùy chỉnh"), ("1.814–4.149 ms", "mỗi micro-batch (200 review)")]):
-    kpi(s, 0.5 + i * 4.15, 1.3, 4.0, 1.0, v, l, vsize=20, lsize=10.5)
-text(s, 0.5, 2.45, 6, 0.3, "Demo 1 — 4 ca review tùy chỉnh", 13, SUB, True)
-cu = [("DEMO-01", "Positive (clear)", "POS", 92.8, True), ("DEMO-02", "Negative (negation)", "POS", 84.3, False),
-      ("DEMO-03", "Negative (contrast)", "POS", 65.1, False), ("DEMO-04", "Positive (subtle)", "POS", 92.6, True)]
-rows = [["ID", "Loại ca", "Dự đoán", "Tin cậy", ""]] + [[a, b, c, f"{d:.1f}%".replace(".", ","), "✓" if ok else "✗"] for a, b, c, d, ok in cu]
-tb = table(s, 0.5, 2.8, 6.6, [1.1, 2.4, 1.1, 1.1, 0.6], rows, rh=0.435, size=11, aligns=[PP_ALIGN.LEFT, PP_ALIGN.LEFT, C, C, C])
-for i, (_, _, _, _, ok) in enumerate(cu, 1):
-    r = tb.cell(i, 4).text_frame.paragraphs[0].runs[0]; r.font.bold = True; r.font.color.rgb = rgb(GRN if ok else RED)
-    if not ok:
-        for j in range(4): tb.cell(i, j).fill.fore_color.rgb = rgb("FDECEC")
-text(s, 7.5, 2.45, 5.4, 0.3, "Demo 2 — 5 micro-batch × 200 review", 13, SUB, True)
-mb = [("Bottoms", 4.0, 3088.6, True), ("Dresses", 7.5, 1820.3, False), ("Intimate", 3.0, 1684.9, True),
-      ("Jackets", 5.5, 1861.7, False), ("Tops", 10.0, 1276.2, False)]
-for i, (nm, ng, ms, al) in enumerate(mb):
-    y = 2.85 + i * 0.8
-    rect(s, 7.5, y, 5.35, 0.7, "FDECEC" if al else LIGHT)
-    rect(s, 7.5, y, 0.07, 0.7, RED if al else GRN)
-    text(s, 7.65, y, 2.2, 0.7, nm, 11.5, INK, True, anchor=MSO_ANCHOR.MIDDLE)
-    rect(s, 9.85, y + 0.25, 1.5, 0.2, WHITE, LINE)
-    rect(s, 9.85, y + 0.25, 1.5 * ng / 60, 0.2, RED if al else GRN)
-    text(s, 11.35, y, 0.75, 0.7, f"{ng:.1f}%".replace(".", ","), 11, INK, True, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, 12.0, y, 0.85, 0.7, "ALERT" if al else "OK", 10, RED if al else GRN, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
-text(s, 7.5, 6.85 - 0.05, 5.3, 0.2, "", 8)
-text(s, 7.5, 6.5 + 0.0, 5.35, 0.0, "", 8)
-
-# ---------------- 14. LIMITS / FUTURE ----------------
-s = base(14, "Hạn chế hiện tại & hướng phát triển", "son", "Nhìn thẳng & đi tiếp")
+# ---------------- 13. LIMITS / FUTURE ----------------
+s = base(13, "Hạn chế hiện tại & hướng phát triển", "son", "Nhìn thẳng & đi tiếp")
 rect(s, 0.5, 1.4, 5.9, 5.35, LIGHT); rect(s, 0.5, 1.4, 5.9, 0.08, RED)
 text(s, 0.7, 1.6, 5.5, 0.4, "HẠN CHẾ HIỆN TẠI", 15, RED, True)
 lim = [("Unigram HashingTF(1024)", "Va chạm băm và từ ngoài từ điển (OOV) làm sai các ca như DEMO-02."),
@@ -399,16 +360,18 @@ for i, (a, b) in enumerate(fut):
     text(s, 7.15, y, 5.5, 0.4, a, 14, WHITE, True)
     text(s, 7.15, y + (0.8 if i == 1 else 0.42), 5.5, 0.7, b, 14, "C9CCE0")
 
-# ---------------- 15. SUMMARY ----------------
-s = base(15, "Tổng kết, đóng góp nhóm & Q&A", "son", "Kết luận")
+# ---------------- 14. SUMMARY ----------------
+s = base(14, "Tổng kết, đóng góp nhóm & Q&A", "son", "Kết luận")
 for i, (v, l) in enumerate([("100%", "bám sát giáo trình"), ("0,9609 / 96,03%", "ROC-AUC / F1"),
-                            ("30.799", "dòng/giây"), ("Live Demo", "chạy thực trên Spark")]):
+                            ("30.799", "dòng/giây"), ("Pipeline", "chạy thực trên Spark")]):
     kpi(s, 0.5 + i * 3.1, 1.3, 2.95, 1.2, v, l, vsize=22 if i != 1 else 19)
-rows = [["Thành viên", "Phụ trách", "Slide"]] + \
-       [[MEM[k][0], r, MEM[k][2].replace("Slides ", "")] for k, r in
-        [("hoa", "Bối cảnh, 4Vs, Spark vs MapReduce"), ("vu", "Dữ liệu, EDA (RDD + Spark SQL)"),
-         ("trong", "Kiến trúc, Pipeline, Live Demo"), ("son", "Mô hình, CV, lỗi, scalability, kết luận")]]
-table(s, 0.5, 2.8, 7.6, [2.2, 3.6, 1.8], rows, rh=0.5, size=11.5)
+rows = [["Hạng mục", "Nội dung phụ trách"]] + [
+    [a, b] for a, b in [
+        ("Bối cảnh & nền tảng", "4Vs, Spark vs MapReduce, liên kết giáo trình"),
+        ("Dữ liệu & EDA", "Dataset Kaggle, RDD WordCount, Spark SQL"),
+        ("Kiến trúc & suy luận", "Pipeline chống leakage, suy luận micro-batch"),
+        ("MLlib & đánh giá", "Mô hình, CV, lỗi, scalability, kết luận")]]
+table(s, 0.5, 2.8, 7.6, [2.5, 5.1], rows, rh=0.5, size=11.5)
 text(s, 8.4, 2.75, 4.4, 0.3, "Tài liệu tham khảo", 13, SUB, True)
 text(s, 8.4, 3.1, 4.45, 1.9, ["Zaharia et al. (2016)", "Meng et al. (2016)", "Devisetty (2024)", "Collier (2024)"], 12.5, INK, spacing=5)
 sh = rect(s, 0.5, 5.5, 12.33, 1.3, INK)
