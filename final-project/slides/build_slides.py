@@ -16,9 +16,9 @@ LIGHT, LINE, RED, GRN = "F4F5F9", "DDE0EA", "D64545", "2F9E6E"
 AMBL = "FFF3DF"
 
 MEM = {
- "trong": ("Nguyễn Công Trọng", "trong25MS13297@fsb.edu.vn", "Slides 1–3"),
+ "trong": ("Nguyễn Công Trọng", "trong25MS13297@fsb.edu.vn", "Slides 7–8, 13 (Live Demo)"),
  "vu": ("Nguyễn Văn Vũ", "vu25MS13298@fsb.edu.vn", "Slides 4–6"),
- "hoa": ("Phạm Ngọc Hoà", "hoa25MS13299@fsb.edu.vn", "Slides 7–8, 13 (Live Demo)"),
+ "hoa": ("Phạm Ngọc Hoà", "hoa25MS13299@fsb.edu.vn", "Slides 1–3"),
  "son": ("Dương Long Sơn", "son25MS13300@fsb.edu.vn", "Slides 9–12, 14–15"),
 }
 def rgb(h): return RGBColor.from_string(h)
@@ -154,11 +154,11 @@ for i, k in enumerate(["trong", "vu", "hoa", "son"]):
     text(s, x + 0.05, 5.8, 2.75, 0.3, sl, 10, AMB, True)
 text(s, 0.9, 6.7, 9, 0.35, "Apache Spark 3.5.5 • PySpark • 12/2026", 12, "C9CCE0")
 text(s, 8.5, 6.7, 4.4, 0.35, "Big Data Final Project · FSB     1 / 15", 11, "C9CCE0", align=PP_ALIGN.RIGHT)
-pill(s, "trong", dark=True)
-notes(s, "Nguyễn Công Trọng — mở đầu (0:00–0:30).")
+pill(s, "hoa", dark=True)
+notes(s, "Phạm Ngọc Hoà — mở đầu (0:00–0:30).")
 
 # ---------------- 2. PROBLEM ----------------
-s = base(2, "Phân tích cảm xúc đánh giá TMĐT ở quy mô Big Data", "trong", "Bài toán & động lực")
+s = base(2, "Phân tích cảm xúc đánh giá TMĐT ở quy mô Big Data", "hoa", "Bài toán & động lực")
 vs = [("Volume", "Hàng triệu bình luận tích lũy"), ("Variety", "Văn bản phi cấu trúc + metadata có cấu trúc"),
       ("Velocity", "Đỉnh mùa vụ Q4 gấp 2,3×"), ("Veracity", "Phủ định, tương phản, mỉa mai, ~4% nhiễu nhãn")]
 for i, (a, b) in enumerate(vs):
@@ -180,7 +180,7 @@ for i, g in enumerate(["EDA phân tán bằng RDD & Spark SQL", "Pipeline MLlib 
     text(s, 8.6, y, 4.3, 0.55, g, 14, INK, True, anchor=MSO_ANCHOR.MIDDLE)
 
 # ---------------- 3. SPARK vs MR ----------------
-s = base(3, "Vì sao Spark? So sánh với MapReduce & bản đồ giáo trình", "trong", "Nền tảng Big Data")
+s = base(3, "Vì sao Spark? So sánh với MapReduce & bản đồ giáo trình", "hoa", "Nền tảng Big Data")
 rows = [["Tiêu chí", "Hadoop MapReduce", "Apache Spark"],
         ["Lưu trữ trung gian", "Ghi đĩa (HDFS) sau mỗi pha Map/Reduce", "In-Memory, đồ thị DAG"],
         ["ML lặp (LR, CV)", "Chậm: Disk I/O mỗi vòng lặp", "Nhanh hơn 10–100×"],
@@ -248,7 +248,7 @@ card(s, 9.7, 4.65, 3.15, 2.2, "Quyết định kỹ thuật",
      "Giữ lại 26 từ phủ định trong StopWordsRemover tùy biến.", accent=RED, bsize=14)
 
 # ---------------- 7. ARCHITECTURE ----------------
-s = base(7, "Kiến trúc end-to-end trên Apache Spark 3.5.5", "hoa", "Kiến trúc hệ thống")
+s = base(7, "Kiến trúc end-to-end trên Apache Spark 3.5.5", "trong", "Kiến trúc hệ thống")
 tiers = [("1", "Ingestion", "SparkSession + StructType tường minh; loại bỏ cột rating"),
          ("2", "Dual EDA", "PySpark RDD (WordCount) + Spark SQL (4 truy vấn)"),
          ("3", "Anti-Leakage Split", "Chia 80/20: 20.125 Train / 4.875 Test"),
@@ -269,7 +269,7 @@ kpi(s, 11.1, 3.1, 1.75, 1.5, "4.875", "dòng Test", vsize=22)
 card(s, 9.2, 4.8, 3.65, 1.95, "Tái lập 100%", "Dữ liệu offline, schema cố định, model lưu thành PipelineModel dùng lại cho suy luận.", bsize=13.5)
 
 # ---------------- 8. PIPELINE ----------------
-s = base(8, "Watertight Pipeline 11 giai đoạn", "hoa", "Kỹ thuật đặc trưng")
+s = base(8, "Watertight Pipeline 11 giai đoạn", "trong", "Kỹ thuật đặc trưng")
 def chips(y, label, items, col):
     text(s, 0.5, y, 2.0, 0.9, label, 14, col, True, anchor=MSO_ANCHOR.MIDDLE)
     w = 1.62
@@ -352,7 +352,7 @@ for i, (v, l, d) in enumerate(k3):
     text(s, x + 0.1, 6.28, 3.85, 0.6, d, 9.5, SUB)
 
 # ---------------- 13. LIVE DEMO ----------------
-s = base(13, "Live Demo: suy luận thời gian thực & giám sát micro-batch", "hoa", "python code/03_predict_live_demo.py")
+s = base(13, "Live Demo: suy luận thời gian thực & giám sát micro-batch", "trong", "python code/03_predict_live_demo.py")
 for i, (v, l) in enumerate([("5,44 s", "nạp PipelineModel 11 stage"), ("988,9 ms", "8 review tùy chỉnh"), ("280–641 ms", "mỗi micro-batch (200 review)")]):
     kpi(s, 0.5 + i * 4.15, 1.3, 4.0, 1.0, v, l, vsize=20, lsize=10.5)
 text(s, 0.5, 2.45, 6, 0.3, "Demo 1 — 8 ca khó: đúng 7/8", 13, SUB, True)
@@ -410,8 +410,8 @@ for i, (v, l) in enumerate([("100%", "bám sát giáo trình"), ("0,9609 / 96,03
     kpi(s, 0.5 + i * 3.1, 1.3, 2.95, 1.2, v, l, vsize=22 if i != 1 else 19)
 rows = [["Thành viên", "Phụ trách", "Slide"]] + \
        [[MEM[k][0], r, MEM[k][2].replace("Slides ", "")] for k, r in
-        [("trong", "Bối cảnh, 4Vs, Spark vs MapReduce"), ("vu", "Dữ liệu, EDA (RDD + Spark SQL)"),
-         ("hoa", "Kiến trúc, Pipeline, Live Demo"), ("son", "Mô hình, CV, lỗi, scalability, kết luận")]]
+        [("hoa", "Bối cảnh, 4Vs, Spark vs MapReduce"), ("vu", "Dữ liệu, EDA (RDD + Spark SQL)"),
+         ("trong", "Kiến trúc, Pipeline, Live Demo"), ("son", "Mô hình, CV, lỗi, scalability, kết luận")]]
 table(s, 0.5, 2.8, 7.6, [2.2, 3.6, 1.8], rows, rh=0.5, size=11.5)
 text(s, 8.4, 2.75, 4.4, 0.3, "Tài liệu tham khảo", 13, SUB, True)
 text(s, 8.4, 3.1, 4.45, 1.9, ["Zaharia et al. (2016)", "Meng et al. (2016)", "Devisetty (2024)", "Collier (2024)"], 12.5, INK, spacing=5)

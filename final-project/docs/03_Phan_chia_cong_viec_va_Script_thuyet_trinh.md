@@ -10,9 +10,9 @@
 
 | Thành viên | Email FSB | Nhiệm vụ Xây dựng Đồ án (Offline) | Phụ trách Slide Bảo vệ | Thời lượng nói |
 |---|---|---|---|---|
-| **1. Nguyễn Công Trọng** | `trong25MS13297@fsb.edu.vn` | Nghiên cứu bối cảnh thương mại điện tử, Big Data 4Vs, so sánh Hadoop MapReduce vs Apache Spark, tổng hợp bản đồ liên kết 14 tài liệu giáo trình | **Slide 1, 2, 3** (Mở đầu, Bài toán & Nền tảng Spark) | ~3,5 phút |
+| **1. Nguyễn Công Trọng** | `trong25MS13297@fsb.edu.vn` | Nghiên cứu bối cảnh thương mại điện tử, Big Data 4Vs, so sánh Hadoop MapReduce vs Apache Spark, tổng hợp bản đồ liên kết 14 tài liệu giáo trình | **Slide 7, 8, 13** (Kiến trúc, Pipeline Anti-Leakage & **Live Demo 3 phút**) | ~5,5 phút (gồm Demo) |
 | **2. Nguyễn Văn Vũ** | `vu25MS13298@fsb.edu.vn` | Kiểm định thiết kế bộ dữ liệu 25k đánh giá, viết & chạy phân tích EDA bằng PySpark RDD & Spark SQL (`01_eda_rdd_sql.py`), phân tích insight danh mục & mùa vụ | **Slide 4, 5, 6** (Dữ liệu, EDA Spark SQL & RDD WordCount) | ~3,5 phút |
-| **3. Phạm Ngọc Hoà** | `hoa25MS13299@fsb.edu.vn` | Thiết kế Kiến trúc hệ thống, lập trình Watertight `pyspark.ml.Pipeline` (11 stages, chống Data Leakage, giữ từ phủ định), lưu model & thực hiện **Live Demo** (`03_predict_live_demo.py`) | **Slide 7, 8, 13** (Kiến trúc, Pipeline Anti-Leakage & **Live Demo 3 phút**) | ~5,5 phút (gồm Demo) |
+| **3. Phạm Ngọc Hoà** | `hoa25MS13299@fsb.edu.vn` | Thiết kế Kiến trúc hệ thống, lập trình Watertight `pyspark.ml.Pipeline` (11 stages, chống Data Leakage, giữ từ phủ định), lưu model & thực hiện **Live Demo** (`03_predict_live_demo.py`) | **Slide 1, 2, 3** (Mở đầu, Bài toán & Nền tảng Spark) | ~3,5 phút |
 | **4. Dương Long Sơn** | `son25MS13300@fsb.edu.vn` | Đánh giá đối chứng 4 mô hình MLlib, 3-fold Cross-Validation (Ridge/ElasticNet/Lasso), Phân tích lỗi (Error Analysis), Scalability Benchmark & Tổng kết hướng phát triển | **Slide 9, 10, 11, 12, 14, 15** (Mô hình, ROC/CM, Lỗi, Scalability, Hạn chế & Kết luận) | ~4,5 phút |
 
 ### Bảng Mốc Tiến độ Nhóm (Project Milestones)
