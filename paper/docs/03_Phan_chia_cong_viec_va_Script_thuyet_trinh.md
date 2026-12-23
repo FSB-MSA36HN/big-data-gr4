@@ -10,8 +10,8 @@ Tổng thời lượng thuyết trình mục tiêu: **13,5 phút** (nằm gọn 
 | 2 | **Nguyễn Văn Vũ** (`vu25MS13298@fsb.edu.vn`) | Biên tập phần Data/Metadata và kiến trúc ACR | **Slide 6–8** | Data & Metadata Taxonomy, System Architecture, 4 Core Tables & 2-Stage Autonomy | **3,0 phút** |
 | 3 | **Nguyễn Công Trọng** (`trong25MS13297@fsb.edu.vn`) | Phụ trách Strategy Pattern và phân tích kết quả đầu | **Slide 9–10** | Methodology, Strategy Pattern, Imputation & Anomaly Analysis | **3,0 phút** |
 | 4 | **Dương Long Sơn** (`son25MS13300@fsb.edu.vn`) | Phân tích kết quả cuối và phản biện bài báo | **Slide 11–12** | Convergence, Performance, Conclusion / Critical Review / Future Work | **3,5 phút** |
-| | **Phần trình diễn chung** | | **Slide 13** | Setup & Live Demo — không phân công riêng cho thành viên nào | **tuỳ thời gian** |
-| | **Tổng cộng** | | **14 Slides** | **Nội dung chính + 1 slide demo + Q&A** | **13,5 phút** |
+| | **Phần trình diễn chung** | | **Slide 13–14** | Setup & Live Demo + Demo Overview — không phân công riêng cho thành viên nào | **tuỳ thời gian** |
+| | **Tổng cộng** | | **15 Slides** | **Nội dung chính + 2 slide demo + Q&A** | **13,5 phút** |
 
 ---
 
@@ -92,7 +92,10 @@ Tổng thời lượng thuyết trình mục tiêu: **13,5 phút** (nằm gọn 
 > **[Nếu còn thời gian: mở terminal và chạy `python demo_main.py`]**
 > "Đây là phần setup và demo chung của nhóm. PoC dùng 5.000 sự kiện Smart Highway, thêm 300 bản ghi trùng cho nhánh Batch và đặt ngưỡng Advisor ở 5%. Demo đi qua profiling lỗi, thay đổi Strategy ở runtime, quan sát Stage 1 chuyển sang Stage 2 và khử trùng lặp trong Data Warehouse. Đây là kết quả PoC của nhóm, không phải thực nghiệm trong bài báo gốc."
 
-#### Slide 14 — References & Q&A (~20 giây)
+#### Slide 14 — Demo Overview (~30 giây, phần trình diễn chung)
+> "Slide này tóm tắt demo đang thực hiện những gì. Đầu tiên, chương trình sinh 5.000 sự kiện Smart Highway, chèn các lỗi dữ liệu và 300 bản ghi trùng. Tiếp theo, ACR profiling lỗi, ghi metadata vào 4 bảng lõi, rồi thử nhiều Strategy làm sạch. Sau đó, 20 micro-batch được chạy qua Stage 1 Advisor và Stage 2 Autonomous. Cuối cùng, chương trình xuất các bảng CSV, cơ sở dữ liệu SQLite, biểu đồ kết quả và loại 300/300 bản ghi trùng trong Batch DW."
+
+#### Slide 15 — References & Q&A (~20 giây)
 > "Trên đây là danh mục tài liệu tham khảo chính và toàn bộ phần trình bày của nhóm. Em xin chân thành cảm ơn thầy và các anh chị đã lắng nghe. Nhóm chúng em xin tiếp nhận câu hỏi và góp ý phản biện."
 
 ## 3. Lưu ý kỹ thuật trước khi lên thuyết trình
