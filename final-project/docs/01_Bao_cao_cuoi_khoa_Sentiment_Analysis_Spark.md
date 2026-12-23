@@ -19,7 +19,7 @@ Trong kỷ nguyên thương mại điện tử quy mô lớn, mỗi phút trên 
 
 Đồ án này thiết kế, triển khai và kiểm chứng một **hệ thống Phân tích Cảm xúc (Sentiment Analysis) phân tán trọn gói trên nền tảng Apache Spark 3.5.5 (PySpark)**, bám sát RDD, DataFrame/Spark SQL và Machine Learning Pipeline. Nhóm sử dụng dataset công khai **Women's E-Commerce Clothing Reviews** từ Kaggle (CC0): 22.642 review có nội dung, trong đó 19.819 review rating 1–2 hoặc 4–5 được gắn nhãn nhị phân; 2.823 review 3 sao được loại khỏi huấn luyện. Pipeline 11 giai đoạn kết hợp TF-IDF giữ từ phủ định với metadata `product_category`, `division_name`, tuổi và helpful votes; `rating` và `recommended_ind` bị loại khỏi features để chống Data Leakage.
 
-Kết quả thực nghiệm so sánh 4 thuật toán MLlib trên tập kiểm thử độc lập 4.875 đánh giá cho thấy:
+Kết quả thực nghiệm so sánh 4 thuật toán MLlib trên tập kiểm thử độc lập 3.846 đánh giá cho thấy:
 1. **Tuned Logistic Regression (2-fold CrossValidator, Ridge `regParam=0.1, elasticNetParam=0.0`)** đạt **ROC-AUC = 0,9412**, **Accuracy = 91,08%**, **Weighted F1 = 89,38%** trên 3.846 review test.
 2. **Logistic Regression baseline** đạt ROC-AUC 0,9315 và F1 91,47%; GBT đạt AUC 0,8933, còn Random Forest đạt 0,8910.
 3. **Decision Tree** đạt AUC 0,5349, cho thấy cây đơn lẻ không phù hợp bằng mô hình tuyến tính trên TF-IDF thưa.
@@ -57,7 +57,7 @@ Trong giáo trình môn Big Data (*BigData1.key*, *MapReduce*, *Hadoop For Dummi
 | **Cơ chế lưu trữ trung gian** | Ghi/đọc liên tục ra đĩa HDFS sau mỗi job Map → Reduce | Lưu trữ trên bộ nhớ RAM (RDD/DataFrame `.cache()`) | Tối ưu cho các thuật toán lặp (L-BFGS, GBT, Cross-Validation 27 lần fit) |
 | **Mô hình thực thi** | Cứng nhắc 2 pha Map → Shuffle/Sort → Reduce | Đồ thị không chu trình có hướng (**DAG**) + **Lazy Evaluation** | Tối ưu hóa toàn chuỗi 11 stage trước khi thực thi (Catalyst Optimizer) |
 | **Hệ sinh thái xử lý** | Chủ yếu Batch Processing (Java/Streaming) | Thống nhất Batch, SQL, MLlib, GraphX, Streaming | Một mã nguồn duy nhất cho cả huấn luyện batch và giám sát micro-batch |
-| **Tốc độ cho ML lặp lại** | Chậm (nghẽn Disk I/O) | Nhanh hơn 10×–100× trong bộ nhớ | Huấn luyện 100.000 đánh giá chỉ mất **3,25 giây** trên 8 nhân CPU |
+| **Tốc độ cho ML lặp lại** | Chậm (nghẽn Disk I/O) | In-memory DAG, phù hợp ML lặp | Benchmark local 79.276 review mất **15,39 giây** |
 
 ### 2.2 Bản đồ Ánh xạ Toàn bộ Kiến thức Môn học vào Đồ án
 
@@ -109,7 +109,7 @@ Nhóm tải dataset công khai **Women's E-Commerce Clothing Reviews** từ Kagg
 
 *Nhận định nghiệp vụ:* **Fashion & Apparel (53,62%)** và **Electronics (56,22%)** là hai danh mục có tỷ lệ phàn nàn cao nhất (lần lượt 46,38% và 43,78% tiêu cực), bắt nguồn từ sai lệch kích cỡ/chất vải và lỗi kỹ thuật (pin, kết nối Bluetooth). Ngược lại, **Books & Media** đạt độ hài lòng cao nhất (67,34%).
 
-3. **Metadata:** `division_name`, `age` và `helpful_votes` được dùng làm feature bổ sung. `rating` và `recommended_ind` không được đưa vào feature vì có quan hệ trực tiếp với nhãn.
+3. **Metadata:** `product_category`, `division_name`, độ dài review, `helpful_votes` và số dấu chấm than được dùng làm feature bổ sung. `rating`, `recommended_ind` và `age` không được đưa vào feature vì không cần thiết cho pipeline hiện tại.
 
 4. **Xu hướng mùa vụ (Monthly Trend 2024–2025):** Lưu lượng đánh giá duy trì ổn định quanh mức 750–1.050 lượt/tháng trong Quý 1–Quý 3 nhưng tăng vọt vào Quý 4, đạt đỉnh **1.951 đánh giá vào tháng 12/2025** (gấp ~2,3× tháng thấp điểm). Điều này minh họa trực tiếp áp lực **Velocity** đòi hỏi hệ thống phải có khả năng mở rộng đàn hồi (*horizontal scaling*) với Apache Spark.
 
@@ -127,114 +127,111 @@ Sử dụng chuỗi phép biến đổi RDD kinh điển `filter -> flatMap -> m
 
 ```mermaid
 flowchart LR
-    A["Raw CSV Data<br/>25,000 Reviews<br/>(6.14 MB)"] --> B["SparkSession<br/>Explicit StructType<br/>& Drop 'rating'"]
+    A["Kaggle CSV<br/>22,642 Reviews<br/>(text available)"] --> B["SparkSession<br/>Schema inference<br/>& Drop rating/recommended_ind"]
     B --> C1["Branch 1: PySpark RDD<br/>flatMap → filter → reduceByKey<br/>Lexicon EDA"]
     B --> C2["Branch 2: Spark SQL<br/>TempView 'reviews'<br/>Category / Seasonal KPIs"]
     B --> D["randomSplit 80/20<br/>seed=42<br/>Anti-Leakage Boundary"]
     D --> E["Watertight pyspark.ml.Pipeline (11 Stages)<br/>NLP: Tokenizer → Negation-Aware StopWords → HashingTF(1024) → IDF<br/>Metadata: StringIndexer → OneHotEncoder + Bucketizer<br/>Fusion: VectorAssembler → Classifier"]
-    E --> F["3-Fold CrossValidator<br/>+ ParamGridBuilder<br/>Ridge / ElasticNet / Lasso"]
+    E --> F["2-Fold CrossValidator<br/>+ ParamGridBuilder<br/>Ridge / ElasticNet"]
     F --> G["Saved PipelineModel<br/>models/best_sentiment_pipeline_model"]
-    G --> H["Live Demo & Micro-Batch<br/>Monitoring (Alert >45% Neg)"]
+    G --> H["Simulated Micro-Batch<br/>Monitoring (Alert >45% Neg)"]
 ```
 
 ### 4.2 Thiết kế Watertight Pipeline 11 Giai đoạn & Chống Data Leakage
 Bám sát bài giảng *Pipeline* của Andrew Collier (*"leaky vs watertight model"*), hệ thống áp dụng **2 lớp phòng vệ chống Data Leakage nghiêm ngặt**:
 1. **Loại bỏ rò rỉ nhãn (Target Leakage Prevention):** Cột `rating` (1–5 sao) có tương quan gần như tuyệt đối với `sentiment_label` (TB 4,54 sao ở nhóm tích cực vs 1,55 sao ở nhóm tiêu cực). Trong thực tế sản xuất (phân tích bình luận mạng xã hội, chat CSKH, ticket phản hồi), doanh nghiệp không có sẵn số sao. Vì vậy `df.drop("rating")` được thực hiện ngay bước tiền xử lý đầu tiên.
-2. **Ranh giới Train/Test kín nước:** Tập dữ liệu được tách `randomSplit([0.8, 0.2], seed=42)` thành **Train = 20.125 dòng** và **Test = 4.875 dòng** *trước khi* huấn luyện `IDF`, `StringIndexer`, `OneHotEncoder` và bộ phân loại. Mọi thống kê IDF và ánh xạ chỉ số đều chỉ học từ tập Train, sau đó áp dụng đồng nhất lên tập Test thông qua đối tượng `PipelineModel`.
+2. **Ranh giới Train/Test kín nước:** Tập dữ liệu nhị phân được tách `randomSplit([0.8, 0.2], seed=42)` thành **Train = 15.973 dòng** và **Test = 3.846 dòng** *trước khi* huấn luyện `IDF`, `StringIndexer`, `OneHotEncoder` và bộ phân loại. Mọi thống kê IDF và ánh xạ chỉ số đều chỉ học từ tập Train, sau đó áp dụng đồng nhất lên tập Test thông qua đối tượng `PipelineModel`.
 
 **Chi tiết 11 Stage trong `PipelineModel`:**
 1. `Tokenizer`: Tách văn bản đã làm sạch bằng `regexp_replace` thành mảng từ (`tokens`).
 2. `StopWordsRemover` *(Tùy biến giữ từ phủ định)*: Loại bỏ hư từ tiếng Anh mặc định nhưng **bảo toàn 26 từ phủ định cốt lõi** (*not, no, nor, never, cannot, don't, doesn't, didn't, isn't, wasn't, wouldn't, couldn't, nothing*...).
 3. `HashingTF(numFeatures=1024)`: Ánh xạ token vào vector tần suất thưa (*SparseVector*) cố định 1.024 chiều bằng kỹ thuật băm *MurmurHash3*, không cần quét từ điển toàn cục (tối ưu cho Big Data).
 4. `IDF(minDocFreq=5)`: Giảm trọng số các từ xuất hiện quá phổ biến và loại bỏ nhiễu hiếm xuất hiện dưới 5 văn bản.
-5–6. `StringIndexer` + `OneHotEncoder` cho `product_category` (6 danh mục → vector thưa kích thước k−1, tránh thứ tự giả như bài giảng *One-Hot Encoding*).
-7–8. `StringIndexer` + `OneHotEncoder` cho `verified_purchase` (`Yes`/`No`).
+5–6. `StringIndexer` + `OneHotEncoder` cho `product_category` (7 nhóm → vector thưa, tránh thứ tự giả).
+7–8. `StringIndexer` + `OneHotEncoder` cho `division_name`.
 9. `Bucketizer`: Phân nhóm `review_word_count` thành 4 khoảng `[0–20, 20–35, 35–50, 50+]` (áp dụng trực tiếp kỹ thuật *Bucketing* trong giáo trình).
-10. `VectorAssembler`: Hợp nhất vector TF-IDF (1.024 chiều) với các đặc trưng metadata (`category_ohe`, `verified_ohe`, `length_bucket`, `helpful_votes`, `exclamation_count`) thành vector `features` duy nhất.
+10. `VectorAssembler`: Hợp nhất vector TF-IDF (1.024 chiều) với (`category_ohe`, `division_ohe`, `length_bucket`, `helpful_votes`, `exclamation_count`) thành vector `features` duy nhất.
 11. **Estimator (Classifier):** Một trong 4 thuật toán MLlib được đưa vào so sánh chuẩn hóa.
 
 ---
 
 ## 5. KẾT QUẢ THỰC NGHIỆM VÀ ĐÁNH GIÁ CHUYÊN SÂU
 
-### 5.1 So sánh 4 Mô hình Phân loại PySpark MLlib (Test Set: N = 4.875)
+### 5.1 So sánh 4 Mô hình Phân loại PySpark MLlib (Test Set: N = 3.846)
 
-Toàn bộ 4 thuật toán được huấn luyện và đánh giá trên cùng tập Train (20.125 dòng), cùng tập Test (4.875 dòng) và cùng không gian đặc trưng 1.024 chiều TF-IDF + metadata:
+Toàn bộ 4 thuật toán được huấn luyện và đánh giá trên cùng tập Train (15.973 dòng), cùng tập Test (3.846 dòng) và cùng không gian đặc trưng 1.024 chiều TF-IDF + metadata:
 
 | Mô hình (PySpark MLlib) | ROC-AUC | Accuracy | Precision (W) | Recall (W) | F1-Score (W) | Thời gian Train | Nhận xét kỹ thuật |
 |---|---:|---:|---:|---:|---:|---:|---|
-| **Tuned Logistic Regression (CV — Lasso)** | **0,9609** | **96,02%** | **96,05%** | **96,02%** | **96,03%** | **3,41s*** | **Tốt nhất toàn diện**; L1 chọn lọc đặc trưng thưa hiệu quả |
-| Logistic Regression (L2 Baseline) | 0,9608 | 96,02% | 96,05% | 96,02% | 96,03% | 2,73s | Rất mạnh, tuyến tính phù hợp không gian TF-IDF cao chiều |
-| Gradient-Boosted Trees (GBT, 25 iter) | 0,9580 | 95,88% | 95,90% | 95,88% | 95,88% | 7,30s | Ensemble mạnh nhất nhưng chậm gấp 2,7× LR |
-| Random Forest (30 trees, depth=8) | 0,9556 | 91,86% | 92,01% | 91,86% | 91,78% | 1,82s | AUC cao (+5,5% so với DT) nhưng ngưỡng mặc định 0,5 bị lệch nhẹ |
-| Decision Tree (depth=8) | 0,9006 | 91,53% | 91,71% | 91,53% | 91,44% | **1,27s** | Nhanh nhất nhưng dễ overfit cục bộ, AUC thấp nhất |
+| **Tuned Logistic Regression (CV — Ridge)** | **0,9412** | **91,08%** | **90,40%** | **91,08%** | **89,38%** | **19,59s** | **AUC tốt nhất**; phù hợp không gian TF-IDF thưa |
+| Logistic Regression (L2 Baseline) | 0,9315 | 91,97% | 91,32% | 91,97% | 91,47% | 15,83s | F1 cao nhất, nhưng AUC thấp hơn tuned model |
+| Gradient-Boosted Trees | 0,8933 | 89,47% | 87,87% | 89,47% | 86,87% | 38,47s | Ensemble mạnh nhưng tốn thời gian |
+| Random Forest | 0,8910 | 87,94% | 77,33% | 87,94% | 82,29% | 8,44s | Bị ảnh hưởng bởi mất cân bằng lớp |
+| Decision Tree | 0,5349 | 88,56% | 86,03% | 88,56% | 86,12% | 11,87s | Accuracy cao nhưng khả năng xếp hạng kém |
 
-*Ghi chú: Thời gian 3,41 giây của Tuned LR bao gồm fit lại trọn bộ 11 stage (cả TF-IDF + OHE + Classifier) từ dữ liệu thô; thời gian 4 mô hình trên chỉ tính riêng bước fit bộ phân loại trên tập đặc trưng đã chuẩn bị (thời gian fit riêng feature pipeline là 3,91 giây).*
+*Ghi chú: Thời gian của Tuned LR bao gồm fit lại trọn bộ 11 stage từ dữ liệu thô; thời gian các mô hình baseline chỉ tính riêng bước fit classifier trên tập đặc trưng đã chuẩn bị.*
 
 **Phân tích sâu từ góc nhìn Học máy & Giáo trình:**
 - **Vì sao Logistic Regression thắng cả Random Forest và GBT trên dữ liệu văn bản TF-IDF?** Trong không gian vector thưa 1.024 chiều (sparse high-dimensional text), ranh giới phân tách cảm xúc mang tính cộng tuyến tính (tổng trọng số các từ khóa tích cực trừ đi từ khóa tiêu cực). Logistic Regression tối ưu hóa lồi toàn cục trên toàn bộ 1.024 chiều cùng lúc, trong khi các thuật toán cây quyết định (DT/RF) chỉ rẽ nhánh trên từng đặc trưng đơn lẻ ở mỗi nút nên cần độ sâu lớn mới bao phủ đủ từ vựng.
 - **Minh chứng Ensemble Learning:** So sánh theo ROC-AUC đúng như giáo trình *Pipeline (Ch. 4)*: **Decision Tree (0,9006) < Random Forest (0,9556) < GBT (0,9580)** — chứng tỏ cả hai cơ chế *Bagging* (RF) và *Boosting* (GBT) đều giảm phương sai và cải thiện mạnh khả năng xếp hạng xác suất so với một cây đơn lẻ.
 
-### 5.2 Tối ưu Siêu tham số với 3-Fold CrossValidator & Regularization (Ridge vs ElasticNet vs Lasso)
+### 5.2 Tối ưu Siêu tham số với 2-Fold CrossValidator & Regularization
 
-Nhóm chạy tìm kiếm lưới (`ParamGridBuilder`) gồm **9 cấu hình** (λ ∈ {0.001, 0.01, 0.1} × α ∈ {0.0, 0.5, 1.0}) nhân với **3-fold Cross-Validation** (**27 lượt huấn luyện phân tán**, hoàn tất trong **28,27 giây** với `parallelism=4`):
+Nhóm chạy tìm kiếm lưới (`ParamGridBuilder`) gồm **4 cấu hình** (λ ∈ {0.01, 0.1} × α ∈ {0.0, 0.5}) nhân với **2-fold Cross-Validation** (**8 lượt huấn luyện phân tán**, hoàn tất trong **81,59 giây**):
 
-| `regParam` (λ) | `0.0` (Ridge — L2) | `0.5` (ElasticNet) | `1.0` (Lasso — L1) |
+| `regParam` (λ) | `0.0` (Ridge — L2) | `0.5` (ElasticNet) |
 |---|---:|---:|---:|
-| **0.001** | 0,9629 | 0,9633 | **0,9633 (Tốt nhất)** |
-| **0.01** | 0,9630 | 0,9612 | 0,9605 |
-| **0.1** | 0,9627 | 0,9606 | 0,9352 |
+| **0.01** | 0,9194 | 0,9302 |
+| **0.1** | **0,9352 (Tốt nhất)** | 0,6171 |
 
 **Nhận xét quan trọng về Điều chuẩn (Regularization):**
-- Tại cường độ phạt nhẹ (λ = 0.001), **Lasso (L1, `elasticNetParam=1.0`)** và ElasticNet đạt CV ROC-AUC cao nhất (**0,9633**), vì hình phạt L1 đưa hệ số các bucket băm nhiễu về đúng 0 (*feature selection* đúng như bài giảng *Regularization*).
-- Tuy nhiên khi phạt quá mạnh (λ = 0.1), Lasso sụt mạnh xuống **0,9352** (*underfitting* vì triệt tiêu cả những từ mang cảm xúc quan trọng), trong khi **Ridge (L2)** vẫn giữ ổn định **0,9627** nhờ chỉ co nhỏ chứ không xóa hẳn trọng số.
+- Trong grid rút gọn, Ridge với λ = 0,1 đạt CV AUC cao nhất **0,9352**.
+- ElasticNet với α = 0,5 và λ = 0,1 giảm mạnh xuống **0,6171**, cho thấy điều chuẩn quá mạnh có thể gây underfitting trên dữ liệu mất cân bằng.
 
 ### 5.3 Ma trận Nhầm lẫn (Confusion Matrix) & Phân tích Lỗi (Error Analysis)
 
-Trên tập kiểm thử **4.875 đánh giá**, mô hình **Tuned Logistic Regression** dự đoán đúng **4.681 trường hợp (96,02%)** và chỉ sai **194 trường hợp (3,98%)**:
-- **True Positive (TP):** 2.764 (56,7%) | **True Negative (TN):** 1.917 (39,3%)
-- **False Positive (FP):** 76 (1,6%) | **False Negative (FN):** 118 (2,4%)
+Trên tập kiểm thử **3.846 đánh giá**, mô hình **Tuned Logistic Regression** dự đoán đúng **3.503 trường hợp (91,08%)** và sai **343 trường hợp (8,92%)**:
+- **True Positive (TP):** 3.348 (87,1%) | **True Negative (TN):** 155 (4,0%)
+- **False Positive (FP):** 309 (8,0%) | **False Negative (FN):** 34 (0,9%)
 
 Kiểm tra trực tiếp các mẫu dự đoán sai độ tin cậy cao trong `outputs/error_analysis.json` cho thấy phát hiện khoa học rất giá trị:
-- **Ví dụ False Positive (`REV-18238`, Electronics, nhãn gốc=0, dự đoán=1 với xác suất 98,87%):** *"Honestly surprised by how well-made this wireless earbuds feels. Friends noticed it right away and asked where I got it because the charging speed is so good. No regrets at all with this purchase."* → Nội dung văn bản hoàn toàn tích cực, nhưng nhãn gốc bị gán 0 (tương ứng đúng ~4% **nhiễu nhãn thực tế** khi khách hàng chọn nhầm sao).
-- **Ví dụ False Negative (`REV-12345`, Electronics, nhãn gốc=1, dự đoán=0 với xác suất 98,07%):** *"Very disappointed with this smartwatch; it did not live up to the listing. The bluetooth pairing is noticeably poor and feels poorly engineered. Look for a more reputable brand instead."* → Văn bản hoàn toàn tiêu cực nhưng nhãn gốc là 1.
-- **Ví dụ giới hạn OOV & Va chạm băm (trong Live Demo `DEMO-02`):** Câu *"Terrible blender. It leaked on the first use and the motor stopped working after three days..."* chỉ đạt xác suất dự đoán 55,5% Positive do từ `leaked` chưa từng xuất hiện trong tập huấn luyện (*Out-of-Vocabulary*) và `HashingTF(1024)` xảy ra va chạm băm (*hash collision*) với các bucket mang trọng số dương. Đây là cơ sở thực nghiệm trực tiếp cho đề xuất nâng cấp lên `CountVectorizer` / N-grams hoặc mô hình Transformer ở phần hướng phát triển.
+- **False Positive (`WCR-10149`, Dresses):** review dùng nhiều từ khen như “beautiful”, “perfect”, nhưng nhãn gốc là tiêu cực; đây là dạng nhãn rating không hoàn toàn phản ánh nội dung.
+- **False Negative:** một số review tích cực dùng ngôn ngữ tinh tế, ít từ khóa cảm xúc nên bị bỏ sót.
+- **Giới hạn demo:** hai review phủ định/tương phản trong demo bị dự đoán Positive, cho thấy Unigram TF-IDF chưa xử lý tốt quan hệ ngữ cảnh.
 
 ---
 
 ## 6. ĐÁNH GIÁ KHẢ NĂNG MỞ RỘNG (BIG DATA SCALABILITY BENCHMARK)
 
-### 6.1 Thí nghiệm 1 — Tối ưu hóa Song song theo Số lượng Partition (25.000 dòng)
+### 6.1 Thí nghiệm 1 — Tối ưu hóa Song song theo Số lượng Partition (19.819 dòng)
 
 | Số Partition (`repartition(k)`) | Thời gian Fit trọn Pipeline (giây) | Thông lượng (dòng/giây) | Hệ số tăng tốc (Speedup) |
 |---:|---:|---:|---:|
-| **1 partition** | 3,39s | 7.374,5 | 1,00× (Baseline) |
-| **2 partitions** | 2,24s | 11.177,4 | 1,51× |
-| **4 partitions** | **1,61s** | **15.506,1** | **2,11× (Điểm tối ưu)** |
-| **8 partitions** | 2,13s | 11.735,4 | 1,59× (Over-partition overhead) |
+| **1 partition** | 16,57s | 1.508,6 | 1,00× (Baseline) |
+| **2 partitions** | 18,68s | 1.338,3 | 0,89× |
+| **4 partitions** | 10,66s | 2.345,3 | 1,55× |
+| **8 partitions** | **8,95s** | **2.794,0** | **1,85×** |
 
-**Bài học kỹ thuật Big Data:** Trên tập dữ liệu 6,14 MB, tăng từ 1 lên 4 partitions tận dụng tốt đa nhân CPU giúp giảm hơn một nửa thời gian huấn luyện (3,39s → 1,61s). Tuy nhiên, tăng tiếp lên 8 partitions khiến mỗi partition chỉ còn ~768 KB — chi phí lập lịch tác vụ (*task scheduling*) và gom tổng trung gian (*shuffle/reduce overhead*) vượt quá lợi ích song song hóa. Điều này khẳng định nguyên tắc vàng trong vận hành Spark: **kích thước mỗi partition cần tương xứng với khối lượng dữ liệu** (thường 64–128 MB/partition trên cụm sản xuất).
+**Bài học kỹ thuật Big Data:** Trên dataset Kaggle nhỏ, tăng partition từ 1 lên 8 vẫn cải thiện thời gian do máy thử nghiệm có nhiều lõi CPU. Đây là benchmark minh họa, không nên ngoại suy trực tiếp thành thông lượng production.
 
-### 6.2 Thí nghiệm 2 — Mở rộng theo Quy mô Dữ liệu (10.000 → 100.000 dòng, 8 partitions)
+### 6.2 Thí nghiệm 2 — Mở rộng theo Quy mô Dữ liệu (10.000 → 79.276 dòng, 8 partitions)
 
 | Quy mô dữ liệu (dòng) | Hệ số dữ liệu | Thời gian Fit trọn Pipeline (giây) | Thông lượng (dòng/giây) |
 |---:|---:|---:|---:|
-| 10.000 | 1,0× | 1,86s | 5.384,9 |
-| 25.000 | 2,5× | 2,08s | 12.021,4 |
-| 50.000 | 5,0× | 2,48s | 20.153,9 |
-| **100.000** | **10,0×** | **3,25s** | **30.799,4 (tăng 5,7×)** |
+| 10.000 | 0,5× | 7,42s | 1.347,1 |
+| 19.819 | 1,0× | 9,91s | 1.999,8 |
+| 39.638 | 2,0× | 9,82s | 4.037,6 |
+| **79.276** | **4,0×** | **12,67s** | **6.257,2** |
 
-Khi quy mô dữ liệu tăng **10 lần**, thời gian huấn luyện chỉ tăng **1,75 lần** (tăng trưởng dưới tuyến tính — *sub-linear scaling*). Nguyên nhân là chi phí cố định khởi tạo DAG và JVM được phân bổ đều (*amortized*) trên tập dữ liệu lớn hơn, chứng minh sức mạnh thực sự của Apache Spark khi mở rộng lên hàng triệu bản ghi.
+Khi quy mô dữ liệu tăng gần **8 lần**, thời gian huấn luyện tăng từ **7,42s lên 12,67s**. Đây là benchmark local có tính minh họa; cần thêm thử nghiệm trên cluster để kết luận về production scalability.
 
 ---
 
 ## 7. TRIỂN KHAI LIVE DEMO & ỨNG DỤNG GIÁM SÁT THỜI GIAN THỰC
 
-Tệp `code/03_predict_live_demo.py` nạp trực tiếp mô hình đã lưu (`models/best_sentiment_pipeline_model`, 11 stages) trong **5,44 giây** và trình diễn hai kịch bản ứng dụng thực tế:
-1. **Suy luận theo lô bình luận tùy chỉnh (8 mẫu phức tạp trong 988,9 ms):** Mô hình phân loại chính xác **7/8** trường hợp khó, bao gồm câu phủ định kép (*"Not bad at all! Nothing to complain about..."* → Positive 90,3%), câu phủ định tiêu cực (*"Not worth the price..."* → Negative 95,3%), câu tương phản (*"liked the sleek design... however the strap broke"* → Negative 90,2%), và cả câu mỉa mai (*"Looks amazing sitting on my shelf because the pump refuses to work"* → Negative 90,5%).
-2. **Giám sát Cảm xúc Micro-Batch theo Danh mục (5 batch × 200 đánh giá, ngưỡng cảnh báo >45% tiêu cực):**
-   - Thời gian xử lý mỗi micro-batch chỉ **280,6 – 641,2 ms**.
-   - Hệ thống tự động phát cờ **`ALERT: HIGH NEGATIVE SPIKE!`** cho **Electronics (52,0% tiêu cực)** và **Fashion & Apparel (47,0% tiêu cực)**, trong khi giữ trạng thái **`NORMAL`** cho Books & Media (36,5% tiêu cực), Home & Kitchen (43,5%) và Beauty & Personal Care (44,0%).
+Tệp `code/03_predict_live_demo_kaggle.py` nạp trực tiếp mô hình đã lưu (`models/best_sentiment_pipeline_model`, 11 stages) trong khoảng **21 giây** và trình diễn hai kịch bản:
+1. **Suy luận 4 review tùy chỉnh:** hai ca phủ định/tương phản bị dự đoán nhầm Positive, minh họa giới hạn thực tế của Unigram TF-IDF.
+2. **Giám sát micro-batch mô phỏng:** 5 batch × 200 review theo danh mục; thời gian xử lý khoảng **1.814–4.149 ms/batch**. Đây là mô phỏng batch tuần tự từ CSV, chưa phải Kafka Structured Streaming.
 
 ---
 

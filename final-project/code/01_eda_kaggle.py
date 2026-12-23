@@ -22,6 +22,8 @@ def main():
             .withColumn("char_count", F.length("review_text")))
     train_df = df.filter(F.col("sentiment_label") >= 0).cache()
     total = train_df.count()
+    # Register a temporary SQL view so the EDA explicitly demonstrates Spark SQL.
+    train_df.createOrReplaceTempView("reviews")
 
     t0 = time.perf_counter()
     rdd = train_df.select("sentiment_label", "review_text").rdd
@@ -31,11 +33,36 @@ def main():
     pos_top, neg_top = top(1), top(0)
     rdd_sec = time.perf_counter() - t0
 
-    overall = (train_df.groupBy("sentiment_label").agg(F.count("*").alias("review_count"), F.round(F.avg("sentiment_label") * 100, 2).alias("_x"), F.round(F.avg("word_count"),2).alias("avg_words"), F.round(F.avg("char_count"),2).alias("avg_chars"), F.round(F.avg("helpful_votes"),2).alias("avg_helpful"), F.round(F.avg("rating"),2).alias("avg_rating")).orderBy(F.desc("sentiment_label")).drop("_x").toPandas())
+    overall = spark.sql("""
+        SELECT sentiment_label, COUNT(*) AS review_count,
+               ROUND(AVG(word_count), 2) AS avg_words,
+               ROUND(AVG(char_count), 2) AS avg_chars,
+               ROUND(AVG(helpful_votes), 2) AS avg_helpful,
+               ROUND(AVG(rating), 2) AS avg_rating
+        FROM reviews GROUP BY sentiment_label ORDER BY sentiment_label DESC
+    """).toPandas()
     overall["pct_share"] = (overall.review_count / total * 100).round(2)
-    by_dept = (train_df.groupBy("product_category").agg(F.count("*").alias("total_reviews"), F.sum("sentiment_label").alias("pos_reviews"), F.round(F.avg("sentiment_label")*100,2).alias("pos_rate_pct"), F.round(F.avg("rating"),2).alias("avg_rating"), F.round(F.avg("word_count"),1).alias("avg_words")).withColumn("neg_reviews", F.col("total_reviews")-F.col("pos_reviews")).orderBy(F.desc("total_reviews")).toPandas())
-    by_div = train_df.groupBy("division_name").agg(F.count("*").alias("total_reviews"), F.round(F.avg("sentiment_label")*100,2).alias("pos_rate_pct"), F.round(F.avg("age"),1).alias("avg_age")).orderBy(F.desc("total_reviews")).toPandas()
-    by_age = train_df.groupBy((F.floor(F.col("age")/10)*10).cast("int").alias("age_band")).agg(F.count("*").alias("total_reviews"), F.round(F.avg("sentiment_label")*100,2).alias("pos_rate_pct")).orderBy("age_band").toPandas()
+    by_dept = spark.sql("""
+        SELECT product_category, COUNT(*) AS total_reviews,
+               SUM(sentiment_label) AS pos_reviews,
+               ROUND(AVG(sentiment_label) * 100, 2) AS pos_rate_pct,
+               ROUND(AVG(rating), 2) AS avg_rating,
+               ROUND(AVG(word_count), 1) AS avg_words
+        FROM reviews GROUP BY product_category ORDER BY total_reviews DESC
+    """).toPandas()
+    by_dept["neg_reviews"] = by_dept["total_reviews"] - by_dept["pos_reviews"]
+    by_div = spark.sql("""
+        SELECT division_name, COUNT(*) AS total_reviews,
+               ROUND(AVG(sentiment_label) * 100, 2) AS pos_rate_pct,
+               ROUND(AVG(age), 1) AS avg_age
+        FROM reviews GROUP BY division_name ORDER BY total_reviews DESC
+    """).toPandas()
+    by_age = spark.sql("""
+        SELECT CAST(FLOOR(age / 10) * 10 AS INT) AS age_band,
+               COUNT(*) AS total_reviews,
+               ROUND(AVG(sentiment_label) * 100, 2) AS pos_rate_pct
+        FROM reviews GROUP BY CAST(FLOOR(age / 10) * 10 AS INT) ORDER BY age_band
+    """).toPandas()
 
     summary = {"source":"Kaggle: Women's E-Commerce Clothing Reviews", "license":"CC0", "total_rows_raw": int(df.count()), "total_rows_binary": int(total), "neutral_rows_excluded": int(df.filter(F.col('sentiment_label') == -1).count()), "rdd_elapsed_sec": round(rdd_sec,3), "overall": overall.to_dict('records'), "by_department": by_dept.to_dict('records'), "by_division": by_div.to_dict('records'), "by_age_band": by_age.to_dict('records'), "rdd_top_positive_words":[{"word":w,"count":int(c)} for w,c in pos_top], "rdd_top_negative_words":[{"word":w,"count":int(c)} for w,c in neg_top]}
     (OUT/'eda_summary.json').write_text(json.dumps(summary, indent=2, default=float), encoding='utf-8')

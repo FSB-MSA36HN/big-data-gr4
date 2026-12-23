@@ -152,6 +152,9 @@ def evaluate_predictions(preds):
     eval_roc = BinaryClassificationEvaluator(
         labelCol="sentiment_label", rawPredictionCol="rawPrediction", metricName="areaUnderROC"
     )
+    eval_pr = BinaryClassificationEvaluator(
+        labelCol="sentiment_label", rawPredictionCol="rawPrediction", metricName="areaUnderPR"
+    )
     eval_acc = MulticlassClassificationEvaluator(
         labelCol="sentiment_label", predictionCol="prediction", metricName="accuracy"
     )
@@ -166,6 +169,7 @@ def evaluate_predictions(preds):
     )
 
     auc = float(eval_roc.evaluate(preds))
+    pr_auc = float(eval_pr.evaluate(preds))
     acc = float(eval_acc.evaluate(preds))
     prec = float(eval_prec.evaluate(preds))
     rec = float(eval_rec.evaluate(preds))
@@ -190,10 +194,14 @@ def evaluate_predictions(preds):
 
     return {
         "auc": round(auc, 4),
+        "pr_auc": round(pr_auc, 4),
         "accuracy": round(acc, 4),
         "precision": round(prec, 4),
         "recall": round(rec, 4),
         "f1": round(f1, 4),
+        # Compute class-wise F1 explicitly; Spark's `f1` metric is weighted F1.
+        "positive_f1": round(2 * tp / (2 * tp + fp + fn), 4) if (2 * tp + fp + fn) else 0.0,
+        "negative_f1": round(2 * tn / (2 * tn + fp + fn), 4) if (2 * tn + fp + fn) else 0.0,
         "confusion_matrix": {"tp": tp, "tn": tn, "fp": fp, "fn": fn},
         "roc_curve": {"fpr": fpr, "tpr": tpr},
     }

@@ -33,7 +33,7 @@
       "n": 200,
       "pos_pct": 96.0,
       "neg_pct": 4.0,
-      "latency_ms": 3088.6,
+      "latency_ms": 4149.0,
       "status": "NORMAL"
     },
     {
@@ -42,7 +42,7 @@
       "n": 200,
       "pos_pct": 92.5,
       "neg_pct": 7.5,
-      "latency_ms": 1820.3,
+      "latency_ms": 3751.5,
       "status": "NORMAL"
     },
     {
@@ -51,7 +51,7 @@
       "n": 200,
       "pos_pct": 97.0,
       "neg_pct": 3.0,
-      "latency_ms": 1684.9,
+      "latency_ms": 3014.0,
       "status": "NORMAL"
     },
     {
@@ -60,7 +60,7 @@
       "n": 200,
       "pos_pct": 94.5,
       "neg_pct": 5.5,
-      "latency_ms": 1861.7,
+      "latency_ms": 3288.1,
       "status": "NORMAL"
     },
     {
@@ -69,7 +69,7 @@
       "n": 200,
       "pos_pct": 90.0,
       "neg_pct": 10.0,
-      "latency_ms": 1276.2,
+      "latency_ms": 1814.0,
       "status": "NORMAL"
     }
   ]

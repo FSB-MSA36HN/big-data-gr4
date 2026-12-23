@@ -13,7 +13,7 @@
 | **1. Nguyễn Công Trọng** | `trong25MS13297@fsb.edu.vn` | Nghiên cứu bối cảnh thương mại điện tử, Big Data 4Vs, so sánh Hadoop MapReduce vs Apache Spark, tổng hợp bản đồ liên kết 14 tài liệu giáo trình | **Slide 7, 8, 13** (Kiến trúc, Pipeline Anti-Leakage & **Live Demo 3 phút**) | ~5,5 phút (gồm Demo) |
 | **2. Nguyễn Văn Vũ** | `vu25MS13298@fsb.edu.vn` | Chuẩn hóa dataset Kaggle Women's E-Commerce Clothing Reviews, viết & chạy EDA bằng PySpark RDD & Spark SQL (`01_eda_kaggle.py`), phân tích insight danh mục & nhóm tuổi | **Slide 4, 5, 6** (Dữ liệu, EDA Spark SQL & RDD WordCount) | ~3,5 phút |
 | **3. Phạm Ngọc Hoà** | `hoa25MS13299@fsb.edu.vn` | Thiết kế Kiến trúc hệ thống và liên kết Pipeline MLlib với dataset Kaggle | **Slide 1, 2, 3** (Mở đầu, Bài toán & Nền tảng Spark) | ~3,5 phút |
-| **4. Dương Long Sơn** | `son25MS13300@fsb.edu.vn` | Đánh giá đối chứng 4 mô hình MLlib, 3-fold Cross-Validation (Ridge/ElasticNet/Lasso), Phân tích lỗi (Error Analysis), Scalability Benchmark & Tổng kết hướng phát triển | **Slide 9, 10, 11, 12, 14, 15** (Mô hình, ROC/CM, Lỗi, Scalability, Hạn chế & Kết luận) | ~4,5 phút |
+| **4. Dương Long Sơn** | `son25MS13300@fsb.edu.vn` | Đánh giá đối chứng 4 mô hình MLlib, 2-fold Cross-Validation (Ridge/ElasticNet), Phân tích lỗi (Error Analysis), Scalability Benchmark & Tổng kết hướng phát triển | **Slide 9, 10, 11, 12, 14, 15** (Mô hình, ROC/CM, Lỗi, Scalability, Hạn chế & Kết luận) | ~4,5 phút |
 
 ### Bảng Mốc Tiến độ Nhóm (Project Milestones)
 
@@ -78,22 +78,22 @@
 ### PHẦN D — DƯƠNG LONG SƠN (Slide 9, 10, 11, 12 | ~3,5 phút)
 
 #### Slide 9 — So sánh 4 Mô hình PySpark MLlib (`fig3`) (9:30 – 10:35)
-> *"Cảm ơn Trọng. Nhóm đối chứng công bằng 4 thuật toán MLlib trên cùng tập kiểm thử 4.875 dòng:*  
+> *"Cảm ơn Trọng. Nhóm đối chứng công bằng 4 thuật toán MLlib trên cùng tập kiểm thử 3.846 dòng:*
 > *- **Tuned Logistic Regression (CV — Ridge)** dẫn đầu về ROC-AUC với **0,9412**, Accuracy **91,08%**, Weighted F1 **89,38%** trên 3.846 review test.*  
-> *- **Gradient-Boosted Trees (GBT)** đứng thứ hai với AUC **0,9580** và F1 **95,88%**, nhưng tốn **7,30 giây** (chậm hơn 2,7 lần).*  
-> *- **Random Forest** đạt AUC **0,9556** (F1 91,78%), cải thiện rõ rệt so với **Decision Tree** đơn lẻ (**AUC 0,9006**), xác nhận sức mạnh của Ensemble Learning đúng như giáo trình. Tuy nhiên trên không gian TF-IDF thưa 1.024 chiều, mô hình tuyến tính Logistic Regression vẫn vượt trội cả về độ chính xác lẫn tốc độ."*
+> *- **Gradient-Boosted Trees (GBT)** đạt AUC **0,8933**, F1 **86,87%**, nhưng tốn **38,47 giây**.*
+> *- **Random Forest** đạt AUC **0,8910**, còn Decision Tree chỉ đạt AUC **0,5349**. Kết quả cho thấy Logistic Regression phù hợp hơn với không gian TF-IDF thưa."*
 
-#### Slide 10 — Tối ưu Regularization với 3-Fold CrossValidator & ROC / Confusion Matrix (`fig4`) (10:35 – 11:35)
-> *"Trên biểu đồ bên trái là đường cong ROC của cả 5 cấu hình, cho thấy Tuned LR và GBT ôm sát góc trên bên trái. Bên phải là Ma trận nhầm lẫn của Tuned LR trên 4.875 mẫu test: dự đoán đúng **4.681 mẫu** (TP = 2.764, TN = 1.917), chỉ sai **194 mẫu** (76 FP và 118 FN).*  
-> *Với 3-fold CrossValidator trên lưới 9 cấu hình (27 lượt fit trong 28,27 giây), **Lasso L1 (`regParam=0.001, elasticNetParam=1.0`)** đạt CV AUC cao nhất **0,9633** nhờ triệt tiêu trọng số các bucket nhiễu; còn khi phạt quá mạnh (`0.1`), Lasso giảm xuống 0,9352 trong khi Ridge L2 giữ vững 0,9627."*
+#### Slide 10 — Tối ưu Regularization với 2-Fold CrossValidator & ROC / Confusion Matrix (`fig4`) (10:35 – 11:35)
+> *"Bên phải là Ma trận nhầm lẫn của Tuned LR trên 3.846 mẫu test: dự đoán đúng **3.503 mẫu** (TP = 3.348, TN = 155), sai **343 mẫu** (309 FP và 34 FN).*
+> *Với 2-fold CrossValidator trên lưới 4 cấu hình (8 lượt fit trong 81,59 giây), **Ridge (`regParam=0.1, elasticNetParam=0.0`)** đạt CV AUC cao nhất **0,9352**."*
 
 #### Slide 11 — Phân tích Lỗi (Error Analysis) & Insight Nghiệp vụ (11:35 – 12:20)
-> *"Nhóm không chỉ nhìn vào con số tổng mà kiểm tra trực tiếp 194 ca dự đoán sai. Phát hiện đáng chú ý là phần lớn ca sai độ tin cậy cao — như mã `REV-18238` (văn bản khen hết lời nhưng nhãn gốc là 0) hay `REV-12345` (chê thậm tệ nhưng nhãn gốc là 1) — phản ánh đúng ~4% nhiễu nhãn thực tế khi khách hàng bấm nhầm sao. Điều này khẳng định mô hình đã tiệm cận giới hạn tối ưu Bayes của dữ liệu (~96%)."*
+> *"Nhóm kiểm tra trực tiếp **343 ca** dự đoán sai. Nhiều False Positive có ngôn ngữ khen nhưng nhãn rating thấp, cho thấy rating không phải lúc nào cũng phản ánh nội dung văn bản."*
 
 #### Slide 12 — Đánh giá Khả năng Mở rộng Big Data Scalability (`fig5`) (12:20 – 13:15)
 > *"Để chứng minh đúng bản chất Big Data, nhóm thực hiện hai thí nghiệm Scalability trên Spark:*  
-> *- **Biểu đồ giữa (Partition Scaling trên 19,8k dòng):** Tăng từ 1 lên **8 partitions** giúp giảm thời gian fit từ **18,16s xuống 6,88s**.*  
-> *- **Biểu đồ phải (Volume Scaling 10k → 79k dòng):** Khi dữ liệu tăng gần **8 lần**, thời gian fit tăng từ **11,28s lên 15,39s**. Sau đây em xin mời anh **Nguyễn Công Trọng** chạy **Live Demo** trực tiếp trên terminal."*
+> *- **Biểu đồ giữa (Partition Scaling trên 19,8k dòng):** Tăng từ 1 lên **8 partitions** giảm thời gian fit từ **16,57s xuống 8,95s** trong lần chạy benchmark hiện tại.*
+> *- **Biểu đồ phải (Volume Scaling 10k → 79k dòng):** Khi dữ liệu tăng gần **8 lần**, thời gian fit tăng từ **7,42s lên 12,67s**. Sau đây em xin mời anh **Nguyễn Công Trọng** chạy **Live Demo** trực tiếp trên terminal."*
 
 ---
 
@@ -101,9 +101,9 @@
 
 #### Slide 13 — Live Demo (`python code/03_predict_live_demo_kaggle.py`) (13:15 – 16:15)
 > *(Trọng chuyển sang cửa sổ Terminal và chạy `python code/03_predict_live_demo_kaggle.py`)*  
-> *"Thưa thầy, trên màn hình em đang chạy trực tiếp script `03_predict_live_demo_kaggle.py` trên Apache Spark thật. Mô hình `PipelineModel` 11 stage đã lưu sẵn được nạp trong khoảng **24 giây** mà không cần huấn luyện lại.*  
+> *"Thưa thầy, trên màn hình em đang chạy trực tiếp script `03_predict_live_demo_kaggle.py` trên Apache Spark thật. Mô hình `PipelineModel` 11 stage đã lưu sẵn được nạp trong khoảng **21 giây** mà không cần huấn luyện lại.*
 > *- Ở **Demo 1**, hệ thống suy luận 4 review tùy chỉnh. Ba ca được dự đoán Positive với độ tin cậy 65,1%–92,8%; hai câu tiêu cực bị dự đoán nhầm, cho thấy giới hạn của Unigram TF-IDF khi gặp phủ định và tương phản.*  
-> *- Ở **Demo 2**, hệ thống mô phỏng 5 micro-batch (200 đánh giá/batch) theo các danh mục Bottoms, Dresses, Intimate, Jackets và Tops. Tỷ lệ tiêu cực dao động 3%–10%, thời gian xử lý 1.276–3.089 mili-giây/batch. Em xin mời anh **Dương Long Sơn** chốt lại phần Hạn chế, Hướng phát triển và Kết luận."*
+> *- Ở **Demo 2**, hệ thống mô phỏng 5 micro-batch (200 đánh giá/batch) theo các danh mục Bottoms, Dresses, Intimate, Jackets và Tops. Tỷ lệ tiêu cực dao động 3%–10%, thời gian xử lý khoảng 1.814–4.149 mili-giây/batch. Em xin mời anh **Dương Long Sơn** chốt lại phần Hạn chế, Hướng phát triển và Kết luận."*
 
 ---
 

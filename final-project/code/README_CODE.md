@@ -48,9 +48,9 @@ python code/03_predict_live_demo_kaggle.py
 ```
 **Kịch bản 3 phút cho Nguyễn Công Trọng trình bày trực tiếp trước giảng viên:**
 1. Mở terminal, chạy `python code/03_predict_live_demo_kaggle.py`.
-2. Chỉ cho giảng viên thấy mô hình `PipelineModel` 11 stage đã lưu sẵn được nạp trong khoảng 24 giây (không cần train lại).
+2. Chỉ cho giảng viên thấy mô hình `PipelineModel` 11 stage đã lưu sẵn được nạp trong khoảng 21 giây (không cần train lại).
 3. **Demo 1:** Dự đoán 4 review tùy chỉnh; các ca phủ định/tương phản được giữ lại để minh họa giới hạn thực tế của Unigram TF-IDF.
-4. **Demo 2:** Mô phỏng 5 micro-batch (200 review/batch) theo các danh mục thời trang, thời gian xử lý khoảng 1.276–3.089 ms/batch.
+4. **Demo 2:** Mô phỏng 5 micro-batch (200 review/batch) theo các danh mục thời trang, thời gian xử lý khoảng 1.814–4.149 ms/batch.
 
 ---
 

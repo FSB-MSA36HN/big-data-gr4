@@ -4,7 +4,7 @@
   "total_rows_raw": 22642,
   "total_rows_binary": 19819,
   "neutral_rows_excluded": 2823,
-  "rdd_elapsed_sec": 5.82,
+  "rdd_elapsed_sec": 8.403,
   "overall": [
     {
       "sentiment_label": 1,

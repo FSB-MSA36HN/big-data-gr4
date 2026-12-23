@@ -339,9 +339,9 @@ for i, (a, b) in enumerate([("Cảnh báo sớm lô hàng lỗi", "Theo dõi đ�
 # ---------------- 12. CV & SCALABILITY ----------------
 s = base(12, "Cross-Validation (Ridge vs Lasso) & Scalability", "son", "Tối ưu & khả năng mở rộng")
 pic(s, "fig5_cv_hyperparameter_and_scalability.png", 0.5, 1.3, 12.33, 4.2)
-k3 = [("0,9352", "2-Fold CV · 4 configs / 84,12 s", "Ridge (λ=0.1, α=0.0) tốt nhất trong grid; ElasticNet α=0.5 suy giảm rõ."),
-      ("2,64×", "Partition Scaling (19,8k dòng)", "8 partitions: 6,88 s vs 18,16 s (1 partition); throughput tăng khi tăng partition."),
-      ("5.150", "dòng/giây · Volume Scaling", "Dữ liệu 4× (10k→79k) nhưng thời gian chỉ 1,36× (11,28 s → 15,39 s)")]
+k3 = [("0,9352", "2-Fold CV · 4 configs / 81,59 s", "Ridge (λ=0.1, α=0.0) tốt nhất trong grid; ElasticNet α=0.5 suy giảm rõ."),
+      ("1,85×", "Partition Scaling (19,8k dòng)", "8 partitions: 8,95 s vs 16,57 s (1 partition); kết quả phụ thuộc tải máy local."),
+      ("6.257", "dòng/giây · Volume Scaling", "Dữ liệu 8× (10k→79k) nhưng thời gian 7,42 s → 12,67 s")]
 for i, (v, l, d) in enumerate(k3):
     x = 0.5 + i * 4.15
     rect(s, x, 5.65, 4.0, 1.25, LIGHT); rect(s, x, 5.65, 4.0, 0.06, AMB)
@@ -351,7 +351,7 @@ for i, (v, l, d) in enumerate(k3):
 
 # ---------------- 13. LIVE DEMO ----------------
 s = base(13, "Live Demo: suy luận thời gian thực & giám sát micro-batch", "trong", "python code/03_predict_live_demo_kaggle.py")
-for i, (v, l) in enumerate([("24,03 s", "nạp PipelineModel 11 stage"), ("4 review", "suy luận review tùy chỉnh"), ("1.276–3.089 ms", "mỗi micro-batch (200 review)")]):
+for i, (v, l) in enumerate([("20,95 s", "nạp PipelineModel 11 stage"), ("4 review", "suy luận review tùy chỉnh"), ("1.814–4.149 ms", "mỗi micro-batch (200 review)")]):
     kpi(s, 0.5 + i * 4.15, 1.3, 4.0, 1.0, v, l, vsize=20, lsize=10.5)
 text(s, 0.5, 2.45, 6, 0.3, "Demo 1 — 4 ca review tùy chỉnh", 13, SUB, True)
 cu = [("DEMO-01", "Positive (clear)", "POS", 92.8, True), ("DEMO-02", "Negative (negation)", "POS", 84.3, False),

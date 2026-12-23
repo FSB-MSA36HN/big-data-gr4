@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 00_generate_dataset.py
-Generates a deterministic, realistic 25,000-row E-Commerce Product Reviews dataset
-for the FSB Big Data Final Project: Sentiment Analysis with Apache Spark.
+Legacy optional fixture generator. The official project path uses
+`00_prepare_kaggle_dataset.py` and the public Kaggle dataset; this script is
+kept only for offline unit tests or classroom demonstrations.
 
 Columns:
 - review_id: Unique identifier (REV-00001 .. REV-25000)
