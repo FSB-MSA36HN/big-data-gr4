@@ -17,18 +17,18 @@
 
 Chạy từ thư mục gốc `big-data-final-project/`:
 
-### Bước 0 (Tùy chọn — dữ liệu đã có sẵn tại `data/ecommerce_reviews_25k.csv`):
+### Bước 0 — Tải và chuẩn hóa dataset Kaggle:
 ```bash
-python code/00_generate_dataset.py
+python code/00_prepare_kaggle_dataset.py
 ```
-Tạo lại bộ dữ liệu chuẩn 25.000 đánh giá (`seed=42`, 6.14 MB, 100% offline).
+Tạo `data/womens_clothing_reviews.csv` từ dataset Women's E-Commerce Clothing Reviews. Nhãn được tạo từ Rating: 4–5 là Positive, 1–2 là Negative, 3 sao là Neutral và loại khỏi huấn luyện.
 
 ### Bước 1 — EDA phân tán với PySpark RDD & Spark SQL (~9 giây):
 ```bash
-python code/01_eda_rdd_sql.py
+python code/01_eda_kaggle.py
 ```
 **Đầu ra:**
-- Thống kê phân bố nhãn, 6 danh mục, trạng thái Verified Purchase và xu hướng theo tháng bằng Spark SQL.
+- Thống kê phân bố nhãn, danh mục, division và nhóm tuổi bằng Spark SQL.
 - Top 15 từ khóa tích cực & tiêu cực bằng PySpark RDD (`flatMap -> filter -> map -> reduceByKey -> sortBy`).
 - Biểu đồ: `outputs/fig1_eda_sentiment_and_categories.png`, `outputs/fig2_top_words_rdd_comparison.png`, và `outputs/eda_summary.json`.
 
@@ -37,20 +37,20 @@ python code/01_eda_rdd_sql.py
 python code/02_train_evaluate_pipeline.py
 ```
 **Đầu ra:**
-- So sánh công bằng 4 mô hình MLlib (`LogisticRegression`, `DecisionTreeClassifier`, `RandomForestClassifier`, `GBTClassifier`) trên tập test 4.875 dòng (`rating` đã bị loại bỏ để chống Data Leakage).
-- Tinh chỉnh 3-fold `CrossValidator` + `ParamGridBuilder` (Ridge vs ElasticNet vs Lasso).
+- So sánh 4 mô hình MLlib trên 3.846 dòng test (`rating` và `recommended_ind` đã bị loại bỏ để chống Data Leakage).
+- Tinh chỉnh 2-fold `CrossValidator` với 4 cấu hình Ridge/ElasticNet.
 - Lưu mô hình tốt nhất tại `models/best_sentiment_pipeline_model/`.
 - Xuất phân tích lỗi (`outputs/error_analysis.json`), benchmark mở rộng theo Partition & Data Volume (`outputs/model_metrics.json`) và 3 biểu đồ: `fig3`, `fig4`, `fig5`.
 
 ### Bước 3 — Live Demo lúc Bảo vệ Cuối khóa (~12 giây):
 ```bash
-python code/03_predict_live_demo.py
+python code/03_predict_live_demo_kaggle.py
 ```
 **Kịch bản 3 phút cho Nguyễn Công Trọng trình bày trực tiếp trước giảng viên:**
-1. Mở terminal, chạy `python code/03_predict_live_demo.py`.
-2. Chỉ cho giảng viên thấy mô hình `PipelineModel` 11 stage đã lưu sẵn được nạp trong ~5 giây (không cần train lại!).
-3. **Demo 1 (Custom Reviews):** Dự đoán 8 đánh giá thực tế gồm câu rõ ràng, câu phủ định (*Not bad at all!*, *Not worth the price*), câu tương phản (*liked the design... however broke*), và câu mỉa mai (*Looks amazing sitting on my shelf because the pump refuses to work*). Kết quả 7/8 chính xác; giải thích trung thực ca `DEMO-02` (va chạm băm `HashingTF` + từ OOV `leaked`) để ghi điểm phản biện khoa học.
-4. **Demo 2 (Micro-Batch Monitoring):** Mô phỏng 5 micro-batch (200 review/batch) đi qua Spark Pipeline trong 280–640 ms/batch, tự động bật cờ cảnh báo `ALERT: HIGH NEGATIVE SPIKE!` cho danh mục **Electronics (52.0% tiêu cực)** và **Fashion & Apparel (47.0% tiêu cực)**.
+1. Mở terminal, chạy `python code/03_predict_live_demo_kaggle.py`.
+2. Chỉ cho giảng viên thấy mô hình `PipelineModel` 11 stage đã lưu sẵn được nạp trong khoảng 24 giây (không cần train lại).
+3. **Demo 1:** Dự đoán 4 review tùy chỉnh; các ca phủ định/tương phản được giữ lại để minh họa giới hạn thực tế của Unigram TF-IDF.
+4. **Demo 2:** Mô phỏng 5 micro-batch (200 review/batch) theo các danh mục thời trang, thời gian xử lý khoảng 1.276–3.089 ms/batch.
 
 ---
 

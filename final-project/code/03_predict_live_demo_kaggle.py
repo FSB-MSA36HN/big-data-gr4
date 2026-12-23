@@ -14,6 +14,14 @@ def derived(df):
             .withColumn('exclamation_count',(F.length('review_text')-F.length(F.regexp_replace('review_text','!',''))).cast('double'))
             .withColumn('helpful_votes',F.col('helpful_votes').cast('double')))
 def main():
+    if not MODEL.exists():
+        raise FileNotFoundError(
+            f"Không tìm thấy model tại {MODEL}. Hãy chạy trước: python code/02_train_evaluate_pipeline.py"
+        )
+    if not DATA.exists():
+        raise FileNotFoundError(
+            f"Không tìm thấy dataset tại {DATA}. Hãy chạy trước: python code/00_prepare_kaggle_dataset.py"
+        )
     spark=(SparkSession.builder.master('local[*]').appName('FSB-Kaggle-Live-Demo').config('spark.sql.shuffle.partitions','4').getOrCreate()); spark.sparkContext.setLogLevel('ERROR')
     t=time.perf_counter(); model=PipelineModel.load(str(MODEL)); print(f'[OK] Loaded Kaggle PipelineModel in {time.perf_counter()-t:.2f}s')
     rows=[('DEMO-01','Dresses','General','Positive (clear)','Amazing dress! The fabric is beautiful and comfortable. Totally worth every penny.'),('DEMO-02','Intimate','Initmates','Negative (negation)','Not worth the price at all. The stitching is not durable and I would not recommend it.'),('DEMO-03','Jackets','General','Negative (contrast)','I liked the color, however the jacket shrank after one wash and feels poorly made.'),('DEMO-04','Tops','General','Positive (subtle)','Simple, practical top that fits well and feels comfortable for daily wear.')]

@@ -221,6 +221,10 @@ def preprocess_raw_df(df):
 
 def main():
     t_start = time.perf_counter()
+    if not os.path.exists(DATA_PATH):
+        raise FileNotFoundError(
+            f"Không tìm thấy {DATA_PATH}. Hãy chạy trước: python code/00_prepare_kaggle_dataset.py"
+        )
     spark = build_spark()
     print(f"Spark {spark.version} | Parallelism: {spark.sparkContext.defaultParallelism}")
 
@@ -692,7 +696,7 @@ def main():
     ax2.set_xlabel("Number of Spark Partitions")
     ax2.set_ylabel("End-to-End Pipeline Fit Time (s)")
     ax2.set_ylim(0, max(p_t) * 1.24)
-    ax2.set_title("B. Partition Parallelism (25k Rows)", color=NAVY, pad=10)
+    ax2.set_title("B. Partition Parallelism (19.8k Rows)", color=NAVY, pad=10)
     ax2.grid(axis="y", linestyle="--", alpha=0.4)
     ax2.set_axisbelow(True)
     for bar, val in zip(bars_p, p_t):

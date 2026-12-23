@@ -19,10 +19,11 @@ import csv
 import datetime
 import os
 import random
+from pathlib import Path
 
 SEED = 42
 N_ROWS = 25000
-OUTPUT_PATH = "/workspace/big-data-final-project/data/ecommerce_reviews_25k.csv"
+OUTPUT_PATH = str(Path(__file__).resolve().parents[1] / "data" / "ecommerce_reviews_25k.csv")
 
 CATEGORIES = [
     ("Electronics", 0.24, 0.54),
