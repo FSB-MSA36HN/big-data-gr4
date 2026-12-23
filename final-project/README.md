@@ -22,7 +22,7 @@
 Đồ án tích hợp trực tiếp **toàn bộ 4 khối kiến thức cốt lõi** từ 14 tài liệu môn học:
 
 1. **Nền tảng Big Data, Hadoop/HDFS/YARN & MapReduce vs Spark:** Giải thích đặc trưng 3Vs/4Vs trong đánh giá thương mại điện tử, vì sao Disk I/O theo từng vòng lặp của MapReduce kém hiệu quả cho ML/NLP lặp lại, và cách Spark In-Memory DAG + Partitions giải quyết triệt để.
-2. **PySpark RDD (Ch. 2):** Áp dụng `flatMap`, `filter`, `map`, `reduceByKey`, `sortBy` với hàm `lambda` để thống kê phân tán từ vựng tích cực/tiêu cực trên 25.000 văn bản trong 1,55 giây.
+2. **PySpark RDD (Ch. 2):** Áp dụng `flatMap`, `filter`, `map`, `reduceByKey`, `sortBy` với hàm `lambda` để thống kê phân tán từ vựng tích cực/tiêu cực trên 25.000 văn bản trong khoảng 1,62 giây.
 3. **PySpark DataFrames & Spark SQL (Ch. 3):** Định nghĩa tường minh `StructType`/`StructField` schema, `createOrReplaceTempView("reviews")` và 4 truy vấn `spark.sql(...)` phân tích tỷ lệ cảm xúc theo danh mục, trạng thái Verified Purchase và mùa vụ Q4.
 4. **Machine Learning với PySpark (`pyspark.ml` — 4 chương):**
    - **Data Preparation & NLP:** `regexp_replace`, `Tokenizer`, `StopWordsRemover` (tùy biến giữ lại từ phủ định *not, no, never, didn't*...), `HashingTF`, `IDF`.

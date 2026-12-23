@@ -57,7 +57,7 @@
 > *- Thứ tư, nhóm **Verified Purchase** có tỷ lệ tích cực **60,0%**, cao hơn nhóm chưa xác minh (**53,0%**) tới 7 điểm phần trăm — chứng minh đây là đặc trưng metadata có giá trị dự báo cao."*
 
 #### Slide 6 — Phân tích Tần suất Từ Phân tán bằng PySpark RDD (`fig2`) (6:00 – 7:00)
-> *"Song song với Spark SQL, nhóm ứng dụng chuỗi biến đổi PySpark RDD (`filter -> flatMap -> map -> reduceByKey -> sortBy`) để đếm từ phân tán trên 25.000 bình luận chỉ trong **1,55 giây**.*  
+> *"Song song với Spark SQL, nhóm ứng dụng chuỗi biến đổi PySpark RDD (`filter -> flatMap -> map -> reduceByKey -> sortBy`) để đếm từ phân tán trên 25.000 bình luận trong khoảng **1,62 giây**.*  
 > *Trên biểu đồ bên phải có một phát hiện NLP rất thú vị: bên cạnh các từ tiêu cực rõ ràng như `frustrating` (2.291) hay `refund` (1.465), từ **`good` xuất hiện tới 1.574 lần trong các đánh giá tiêu cực** (do các cụm *'not good'* hay *'good ratings'*). Phát hiện này trực tiếp dẫn tới quyết định kỹ thuật giữ lại từ phủ định trong bước tiền xử lý. Xin mời anh **Nguyễn Công Trọng** trình bày Kiến trúc hệ thống và Pipeline MLlib."*
 
 ---

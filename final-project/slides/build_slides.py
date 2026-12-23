@@ -136,7 +136,6 @@ def notes(s, t): s.notes_slide.notes_text_frame.text = t
 s = prs.slides.add_slide(BLANK)
 rect(s, 0, 0, 13.333, 7.5, INK)
 rect(s, 0, 0, 0.35, 7.5, AMB)
-text(s, 0.9, 0.55, 8, 0.4, "ĐỒ ÁN CUỐI KHÓA · MÔN BIG DATA · FSB", 13, AMB, True)
 text(s, 0.9, 1.15, 11.2, 2.1, "PHÂN TÍCH CẢM XÚC KHÁCH HÀNG THƯƠNG MẠI ĐIỆN TỬ PHÂN TÁN VỚI APACHE SPARK",
      36, WHITE, True)
 text(s, 0.9, 3.2, 11, 0.5, "Sentiment Analysis with PySpark MLlib — từ RDD & Spark SQL đến Pipeline, Cross-Validation và Live Demo",
@@ -154,7 +153,6 @@ for i, k in enumerate(["trong", "vu", "hoa", "son"]):
     text(s, x + 0.05, 5.8, 2.75, 0.3, sl, 10, AMB, True)
 text(s, 0.9, 6.7, 9, 0.35, "Apache Spark 3.5.5 • PySpark • 12/2026", 12, "C9CCE0")
 text(s, 8.5, 6.7, 4.4, 0.35, "Big Data Final Project · FSB     1 / 15", 11, "C9CCE0", align=PP_ALIGN.RIGHT)
-pill(s, "hoa", dark=True)
 notes(s, "Phạm Ngọc Hoà — mở đầu (0:00–0:30).")
 
 # ---------------- 2. PROBLEM ----------------
@@ -417,7 +415,6 @@ text(s, 8.4, 2.75, 4.4, 0.3, "Tài liệu tham khảo", 13, SUB, True)
 text(s, 8.4, 3.1, 4.45, 1.9, ["Zaharia et al. (2016)", "Meng et al. (2016)", "Devisetty (2024)", "Collier (2024)"], 12.5, INK, spacing=5)
 sh = rect(s, 0.5, 5.5, 12.33, 1.3, INK)
 text(s, 0.8, 5.55, 8, 0.6, "Xin cảm ơn thầy và lớp đã lắng nghe!", 22, WHITE, True, anchor=MSO_ANCHOR.MIDDLE)
-text(s, 0.8, 6.15, 8, 0.5, "Nhóm rất mong nhận được câu hỏi và góp ý — cả 4 thành viên cùng trả lời Q&A.", 12.5, "C9CCE0")
 text(s, 9.5, 5.55, 3.2, 1.2, "Q&A", 44, AMB, True, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
 
 prs.save(OUT)

@@ -50,7 +50,7 @@
 - **Người trình bày:** Nguyễn Văn Vũ
 - **Hình ảnh chèn:** `/workspace/big-data-final-project/outputs/fig2_top_words_rdd_comparison.png`
 - **Nội dung chính:**
-  - Chuỗi RDD: `filter → flatMap → map(w, 1) → reduceByKey → sortBy` hoàn tất trong **1,55 giây** trên 25.000 văn bản.
+  - Chuỗi RDD: `filter → flatMap → map(w, 1) → reduceByKey → sortBy` hoàn tất trong khoảng **1,62 giây** trên 25.000 văn bản.
   - **Phát hiện NLP then chốt:** Từ `good` xuất hiện tới **1.574 lần trong đánh giá tiêu cực** (do câu phủ định/tương phản như *"not good"*) → Cơ sở kỹ thuật buộc phải giữ lại 26 từ phủ định trong `StopWordsRemover`.
 
 ### Slide 7 — Kiến trúc Hệ thống End-to-End trên Apache Spark 3.5.5

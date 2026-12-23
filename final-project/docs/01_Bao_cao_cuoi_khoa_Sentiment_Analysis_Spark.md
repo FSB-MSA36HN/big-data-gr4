@@ -116,7 +116,7 @@ Trong giáo trình môn Big Data (*BigData1.key*, *MapReduce*, *Hadoop For Dummi
 4. **Xu hướng mùa vụ (Monthly Trend 2024–2025):** Lưu lượng đánh giá duy trì ổn định quanh mức 750–1.050 lượt/tháng trong Quý 1–Quý 3 nhưng tăng vọt vào Quý 4, đạt đỉnh **1.951 đánh giá vào tháng 12/2025** (gấp ~2,3× tháng thấp điểm). Điều này minh họa trực tiếp áp lực **Velocity** đòi hỏi hệ thống phải có khả năng mở rộng đàn hồi (*horizontal scaling*) với Apache Spark.
 
 ### 3.3 Phân tích Tần suất Từ Phân tán bằng PySpark RDD
-Sử dụng chuỗi phép biến đổi RDD kinh điển `filter -> flatMap -> map(lambda w: (w, 1)) -> reduceByKey(lambda a, b: a + b) -> sortBy` trên 25.000 văn bản (hoàn tất trong **1,55 giây**):
+Sử dụng chuỗi phép biến đổi RDD kinh điển `filter -> flatMap -> map(lambda w: (w, 1)) -> reduceByKey(lambda a, b: a + b) -> sortBy` trên 25.000 văn bản (hoàn tất trong khoảng **1,62 giây**):
 - **Nhóm từ đặc trưng Tích cực:** *solid* (2.759), *well* (2.393), *quick* (2.336), *reliable* (2.318), *recommend* (2.041), *great* (1.961), *good* (1.851).
 - **Nhóm từ đặc trưng Tiêu cực:** *frustrating* (2.291), *money* (1.704 — trong cụm *"waste of money"*), *refund* (1.465), *packaging* (1.414), *better* (1.304 — *"expected much better"*), *price* (1.255).
 - **Phát hiện NLP quan trọng:** Từ **"good"** xuất hiện tới **1.574 lần trong các đánh giá tiêu cực** (chỉ kém 1.851 lần ở nhóm tích cực!) do các cấu trúc phủ định và tương phản như *"not sure how this has good ratings"*, *"not good"*, *"looks good in photos, though broken"*. Đây chính là lý do trực tiếp khiến nhóm phải **tùy biến `StopWordsRemover` giữ lại các từ phủ định** thay vì dùng danh sách mặc định của Spark.
