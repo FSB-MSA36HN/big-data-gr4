@@ -8,14 +8,16 @@
 - **Hội nghị:** *2018 6th International Conference on Multimedia Computing and Systems (ICMCS)*, May 2018, IEEE, pp. 1–6
 - **DOI:** `10.1109/icmcs.2018.8525920`
 
-## 2. Thành viên nhóm & Phân công (13 Slides, ~11,5 phút)
+## 2. Thành viên nhóm & Phân công (13 Slides)
 
-| Thành viên | Email FSB | Phụ trách | Thời lượng |
+Kịch bản chi tiết (`docs/03`) viết theo giọng chia sẻ kiến thức, dài hơn bản tóm tắt gạch đầu dòng. Nếu đọc nguyên văn mất **~37 phút**, vượt khung 20–25 phút — xem lưu ý trong `docs/03` về cách nói ngắn lại thay vì đọc nguyên văn (thời lượng "nói thật" ước tính bên dưới).
+
+| Thành viên | Email FSB | Phụ trách | Thời lượng khi nói thật |
 |---|---|---|---|
-| **Phạm Ngọc Hoà** | `hoa25MS13299@fsb.edu.vn` | Slide 1–5: Cover, Problem & Motivation, Related Works, Related Theory | 4,0 phút |
-| **Nguyễn Văn Vũ** | `vu25MS13298@fsb.edu.vn` | Slide 6–8: Data & Metadata, System Architecture, System Detail | 3,0 phút |
-| **Nguyễn Công Trọng** | `trong25MS13297@fsb.edu.vn` | Slide 9–10: Methodology, Experimental | 2,5 phút |
-| **Dương Long Sơn** | `son25MS13300@fsb.edu.vn` | Slide 11–13: Result Analysis, Conclusion/Future Work, References & Q&A | 2,5 phút |
+| **Phạm Ngọc Hoà** | `hoa25MS13299@fsb.edu.vn` | Slide 1–5: Cover, Problem & Motivation, Related Works, Related Theory | ~4,0 phút |
+| **Nguyễn Văn Vũ** | `vu25MS13298@fsb.edu.vn` | Slide 6–8: Data & Metadata, System Architecture, System Detail | ~3,0 phút |
+| **Nguyễn Công Trọng** | `trong25MS13297@fsb.edu.vn` | Slide 9–10: Methodology, Experimental | ~2,5 phút |
+| **Dương Long Sơn** | `son25MS13300@fsb.edu.vn` | Slide 11–13: Result Analysis, Conclusion/Future Work, References & Q&A | ~2,5 phút |
 
 Chi tiết kịch bản lời nói từng slide: xem `docs/03_Phan_chia_cong_viec_va_Script_thuyet_trinh.md`.
 
