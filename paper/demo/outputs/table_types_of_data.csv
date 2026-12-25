@@ -1,5 +1,0 @@
-Id_type_data,Name_Type,Size,Data_Target_Type
-ID-TD1,Highway Speed Telemetry (Float),8 bytes,Structured
-ID-TD2,Event Timestamp (Date),19 bytes,Structured
-ID-TD3,Sensor Diagnostic Log (Text),64 bytes,Semi-Structured
-ID-TD4,Traffic Event Record (Row),128 bytes,Structured
