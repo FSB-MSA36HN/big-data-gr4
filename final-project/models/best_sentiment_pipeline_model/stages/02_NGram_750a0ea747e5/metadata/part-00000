@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.NGram","timestamp":1798342583644,"sparkVersion":"3.5.5","uid":"NGram_750a0ea747e5","paramMap":{"outputCol":"bigrams","inputCol":"filtered_tokens","n":2},"defaultParamMap":{"outputCol":"NGram_750a0ea747e5__output","n":2}}

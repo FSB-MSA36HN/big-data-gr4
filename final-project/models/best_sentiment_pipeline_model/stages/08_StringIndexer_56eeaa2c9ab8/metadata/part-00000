@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.StringIndexerModel","timestamp":1798342594981,"sparkVersion":"3.5.5","uid":"StringIndexer_56eeaa2c9ab8","paramMap":{"inputCol":"division_name","outputCol":"division_idx","handleInvalid":"keep"},"defaultParamMap":{"handleInvalid":"error","outputCol":"StringIndexer_56eeaa2c9ab8__output","stringOrderType":"frequencyDesc"}}

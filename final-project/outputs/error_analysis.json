@@ -1,106 +1,106 @@
 {
-  "total_test_rows": 3846,
-  "total_errors": 343,
-  "false_positives_count": 309,
-  "false_negatives_count": 34,
-  "sample_false_positives": [
+  "total_test_rows": 3967,
+  "total_errors": 293,
+  "missed_negative_count": 50,
+  "false_alarm_count": 243,
+  "sample_missed_negatives": [
     {
-      "review_id": "WCR-10149",
-      "category": "Dresses",
-      "true_label": 0,
-      "predicted": 1,
-      "prob_positive": 0.9826,
-      "review_text": "Beautiful dress; so excited to wear it!!! I saw this dress in the catalog and had to have it. when i went to the store it was sold out so i had them order and ship it to me in two sizes - my regular and one size larger. when i got them, i tried on my regular size first and it was just perfect! beautiful pattern and material. light and airy. sexy with the low-cut \"keyhole.\" i am sooo happy with my purchase."
-    },
-    {
-      "review_id": "WCR-10330",
-      "category": "Bottoms",
-      "true_label": 0,
-      "predicted": 1,
-      "prob_positive": 0.9748,
-      "review_text": "Buyer beware- stretches out significantly! I am obsessed with denim and have two other pairs of ag jeans from retailer that i am very happy with. my recent preference has been for high-rise skinny jeans and decided to give these a try because of the versatile medium wash. when i tried these on in my normal size, they were so cute that i bought them full-priced. i could tell that the material was pretty stretchy (which is what makes them soft and comfortable), but was not expecting them to stretch out and sag after a few hours. by th"
-    },
-    {
-      "review_id": "WCR-10253",
+      "review_id": "WCR-09208",
       "category": "Tops",
       "true_label": 0,
       "predicted": 1,
-      "prob_positive": 0.9708,
-      "review_text": "Cute but a bit too long I bought the xs regular and it was a little too long and wide. i was unable to find a petite version in the store or online. the ruffles were also bigger than how they appear on the model. i am 5'1\" tall and weigh 110 lbs. i believe the petite would have been a much better fit. i regret not discovering this top sooner when more size options were available."
+      "confidence": 0.9302,
+      "review_text": "Runs huge! This is a great top but it is really big. i have a similar top from the same brand and the size small fits as expected. this top is easily 2 inches wider everywhere. i would love to exchange it for an extra small, but am afraid that even that size would be too large. the blue pattern is beautiful and the fabric is light and airy, which is perfect for warm days, but the size issue is out of control!"
     },
     {
-      "review_id": "WCR-16715",
-      "category": "Bottoms",
-      "true_label": 0,
-      "predicted": 1,
-      "prob_positive": 0.9468,
-      "review_text": "Fatal design flaw... zipper in the back? These would have been the perfect black pants! great cut, love the wide band in the front, true to size, quality construction. but a zipper in the back?!!! i had to ask my husband to help me zip them up. perhaps they would be easier to put on if my bum were a little smaller, but the pants fit perfectly - they were just too hard to put on. sending them back, since i don't have an assistant to zip them up whenever i need."
-    },
-    {
-      "review_id": "WCR-02345",
-      "category": "Tops",
-      "true_label": 0,
-      "predicted": 1,
-      "prob_positive": 0.946,
-      "review_text": "Beautiful jacket and i got lots of compliments. true to size. it's not thick but it's very warm."
-    },
-    {
-      "review_id": "WCR-17573",
+      "review_id": "WCR-17940",
       "category": "Dresses",
       "true_label": 0,
       "predicted": 1,
-      "prob_positive": 0.9458,
-      "review_text": "So baggy I grabbed this dress to try on in my usual size, because i needed to see what the hype was about this style of dress, and it left me puzzled. the print was pretty, but no amount of tailoring could save it for me. it was wearing me. maybe it could wear three of me. i feel like this is a way for clothing manufacturers to cut corners, by making a garment without details (no installing more time consuming zippers, buttons or snaps, and making something that fits a wide range of sizes because it"
+      "confidence": 0.8889,
+      "review_text": "I got this dress in the mail today and really thought i was going to love it. the color is a beautiful rich red, which was a nice surprise. i was expecting more of a dusty red from the picture. love the fabric - soft and appears to be good quality. the length is perfect - hit right at my knees (size small). the flow of the dress is great as well. the ultimate flaw would be the arm and neck holes. the neck hole was choking me but yet a little loose at the back of the neck - almost like it was on"
+    },
+    {
+      "review_id": "WCR-21925",
+      "category": "Intimate",
+      "true_label": 0,
+      "predicted": 1,
+      "confidence": 0.8377,
+      "review_text": "Love but also very annoying I love this tank, it is so comfortable but it does have its flaws. it rolls up every time i walk or do anything, it becomes very bothersome."
+    },
+    {
+      "review_id": "WCR-10645",
+      "category": "Tops",
+      "true_label": 0,
+      "predicted": 1,
+      "confidence": 0.8163,
+      "review_text": "Sleeves destroy this beautiful blouse This is exactly the same cut as the breton peasant blouse, which i also ordered. it's extremely tight thru the bust and the sleeves are very wide at the top which adds width to the look of this blouse. it added 20 pounds! the print is beautiful. the ruffles are trimmed with a golden colored thread which is a beautiful detail. i ordered size large and am well endowed. steer clear if you have a bust."
+    },
+    {
+      "review_id": "WCR-11712",
+      "category": "Tops",
+      "true_label": 0,
+      "predicted": 1,
+      "confidence": 0.8032,
+      "review_text": "Nice fit. This is a very slimming, well-made, nice fitting top-i just disliked the colors. they did not look good on me. otherwise this is a very nice piece!"
+    },
+    {
+      "review_id": "WCR-01307",
+      "category": "Tops",
+      "true_label": 0,
+      "predicted": 1,
+      "confidence": 0.8009,
+      "review_text": "Beautiful and soft, yet length is deceiving! It is such a cute design and very soft and comfortable, but the picture for this product is very deceiving! it looks like the sweater is fairly long in the pictured product page, but it is considerably short. i am nearly six foot tall, but thought by this picture it would be lengthy, not at all! it is a beautiful sweater, might work better for a shorter stature."
     }
   ],
-  "sample_false_negatives": [
+  "sample_false_alarms": [
     {
-      "review_id": "WCR-03435",
-      "category": "Trend",
+      "review_id": "WCR-00135",
+      "category": "Intimate",
       "true_label": 1,
       "predicted": 0,
-      "prob_negative": 0.9059,
-      "review_text": "Not what i expected I am going to review this pretty much the way the person ahead of me reviewed it. first, the colors are way more vibrant in person than in the photo. there is even a lavender (which you can sort of see under the yellow stripe). it really makes it look different. second, it is monstrously huge. i am 5'3\", 110 pounds and i ordered the xs and it completely swallowed me up. because of the vibrancy of the colors, it didn't blend well with my fair complexion and also, it is like a heavy sweater, not a"
+      "confidence": 0.9563,
+      "review_text": "Feminine alternative to your shapeless puffer I am obsessed with peplum down coats because the ones you usually see have no shape and are extremely unflattering. i was excited for this to arrive. this is quite nice and it looks more feminine than the other down coats out there. the coat itself runs just true to my shirt size but not what i want for a coat. i will be returning this for a size up because i will want to wear a sweater or at least maybe a thicker shirt under this especially for winter or fall. the fabric is decent and the weigh"
     },
     {
-      "review_id": "WCR-01562",
-      "category": "Bottoms",
+      "review_id": "WCR-17659",
+      "category": "Jackets",
       "true_label": 1,
       "predicted": 0,
-      "prob_negative": 0.8456,
-      "review_text": "Sizing issue Such a beautiful print. i sized up to a 14 because it looked like it has a high waist and it does. the waist comes almost to my bra line. unfortunately, there's a huge amount of fabric and it swallowed me. not slimming at all. i felt like i was wearing a curtain. i loved the slits in the photo but due to the amount of fabric they weren't visible. i'm short and this literally pooled on the ground a few inches. if you're tall and thin, this is a beauty."
+      "confidence": 0.9396,
+      "review_text": "Not like picture I really wanted to love this coat. it is well made and unique. i usually buy the petite versions but they were sold out. however i went ahead and purchased a regular size because i wanted a second winter coat. sadly, it looked more like a cocoon coat on me. it stuck out at the back. probably because it was not a petite. it pulled across my chest, like shoulders were too short. for reference, i am 5 feet, 109lbs, and a 32d. i didn't mind the fluffiness of the top portion and the tie is useful for"
     },
     {
-      "review_id": "WCR-17370",
-      "category": "Bottoms",
-      "true_label": 1,
-      "predicted": 0,
-      "prob_negative": 0.8205,
-      "review_text": "It's not them it's me. so sad. ordered two sizes 25 r and 24 p. nothing about them worked for me. i loved the colors (blue and green). i loved\" the fabric (heavy washed soft cotton). i loved the style. ah but there is the rub. i am so small that the width of the legs just swallowed me up. whereas the 24s fit around the waist and the length, while longer than i'd have liked was doable, there was just so much fabric around my skinny legs i felt as though i was wearing huge balloons on each leg. (t"
-    },
-    {
-      "review_id": "WCR-19683",
+      "review_id": "WCR-07848",
       "category": "Tops",
       "true_label": 1,
       "predicted": 0,
-      "prob_negative": 0.7379,
-      "review_text": "Tight in the chest I'm 5'2 and based on some other reviews i opted for the regular rather than petite and am glad i did. even the regular is kind of short. if i raise my arm(s) all the way up, skin is typically exposed. i originally ordered a medium and i liked the fit everywhere except for the chest. i'm a 34dd and i felt like i couldn't move my arms. i exchanged it for a large to sacrifice some of the fit for some more arm movement. the cut is already a bit boxy so having it a bit boxier with more arm movement w"
+      "confidence": 0.9282,
+      "review_text": "Gorgeous but falls apart This top is a lot more striking in person. on, it's quite stunning. it is a tad short but that's part of the aesthetic and i don't find it unflattering. however, the first time i wore it one of the black rope/thread details disintegrated and fell apart. i tried to reinforce the end and reattach it but it just came apart again. i understand the nature of the top makes it more delicate, but this was definitely disappointing. i mentioned it when i went back into the store and the sales girl sympath"
     },
     {
-      "review_id": "WCR-00789",
+      "review_id": "WCR-06035",
       "category": "Tops",
       "true_label": 1,
       "predicted": 0,
-      "prob_negative": 0.7284,
-      "review_text": "Cute but short I ordered the green, black and ivory because i thought they were so cute. the sweater is short but still cute. the ivory one i will return though. it has sparkle that's not noticeable in the online picture plus when it arrived it had a huge snag in the fabric. i'm actually quite surprised they sent it to me in such poor condition."
+      "confidence": 0.9247,
+      "review_text": "Stiff fabric I normally am a xl or size 18 in fabric tops (if they're not knit and do not stretch.) but, this looked to be a bit boxy and so i bought the 16 and it fit fine. it fit like on the model....tailored, but loose and not really a lot of fabric or boxy. now, the fabric is stiff. and, it's sheer. but, the pockets land where your breasts are. so, i wore this with a nude bra and it's just like in the photo. there are peeks but you don't see anything. however, if this is for work, i'd put a cami under"
     },
     {
-      "review_id": "WCR-05248",
+      "review_id": "WCR-20996",
       "category": "Tops",
       "true_label": 1,
       "predicted": 0,
-      "prob_negative": 0.7236,
-      "review_text": "Not for the full of chest I am a 34dd so i purchased the small in green, hoping for a more fitted silhouette. i got what i wanted and it looked great overall. except for the chest. it just sort of mashed my chest down in a very unflattering way. but despite all that i almost kept the coat because it was so soft and warm and beautiful. and sturdy! i could have sized up for a better fit in the chest but then it would have been boxy and we hourglass shaped ladies know how poorly that works out. wish this would have worked b"
+      "confidence": 0.9192,
+      "review_text": "A dud for me Loved the colors (greenish, coal and white) and shirt texture but the fit was horrible. i sized up to an xl because you can never tell sizing with this line. that didn't help. it fit, although a bit long but the deal breaker was that i looked huge from the side view. since i carry my weight in my mid section, high/low cuts on the side are tricky on my frame. it fit well in the bust over my 34g's and looked nice from the front. i do recommend it. if you have my body issues you might pass."
+    },
+    {
+      "review_id": "WCR-18193",
+      "category": "Tops",
+      "true_label": 1,
+      "predicted": 0,
+      "confidence": 0.9159,
+      "review_text": "Large on bottom Another lovely, billowy top. i tried on the xsp and the bottom was just huge. and i have a huge bottom - haha! it flowed out so far in the back that it looked silly. it's too bad, because from the waist up, it looks great!"
     }
   ]
 }

@@ -4,7 +4,22 @@
   "total_rows_raw": 22642,
   "total_rows_binary": 19819,
   "neutral_rows_excluded": 2823,
-  "rdd_elapsed_sec": 8.403,
+  "master": "local[*]",
+  "application_id": "local-1798341799266",
+  "data_path": "data/womens_clothing_reviews.csv",
+  "rdd_elapsed_sec": 3.422,
+  "negation_by_class": [
+    {
+      "sentiment_label": 1,
+      "pct_with_negation": 50.98,
+      "good_count": 1557
+    },
+    {
+      "sentiment_label": 0,
+      "pct_with_negation": 75.57,
+      "good_count": 252
+    }
+  ],
   "overall": [
     {
       "sentiment_label": 1,
@@ -181,6 +196,10 @@
       "count": 7041
     },
     {
+      "word": "not",
+      "count": 6995
+    },
+    {
       "word": "top",
       "count": 6494
     },
@@ -219,13 +238,13 @@
     {
       "word": "beautiful",
       "count": 3558
-    },
-    {
-      "word": "fabric",
-      "count": 3405
     }
   ],
   "rdd_top_negative_words": [
+    {
+      "word": "not",
+      "count": 1754
+    },
     {
       "word": "dress",
       "count": 1188
@@ -281,10 +300,6 @@
     {
       "word": "really",
       "count": 504
-    },
-    {
-      "word": "material",
-      "count": 460
     }
   ]
 }

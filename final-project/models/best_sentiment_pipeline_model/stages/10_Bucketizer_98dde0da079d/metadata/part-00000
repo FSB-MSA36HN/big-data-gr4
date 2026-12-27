@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.Bucketizer","timestamp":1798342598761,"sparkVersion":"3.5.5","uid":"Bucketizer_98dde0da079d","paramMap":{"outputCol":"length_bucket","splits":[0.0,20.0,35.0,50.0,"Inf"],"inputCol":"review_word_count"},"defaultParamMap":{"handleInvalid":"error","outputCol":"Bucketizer_98dde0da079d__output"}}

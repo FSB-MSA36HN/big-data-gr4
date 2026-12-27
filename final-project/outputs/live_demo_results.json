@@ -1,75 +1,75 @@
 {
-  "source": "Kaggle Womens E-Commerce Clothing Reviews",
+  "model_load_sec": 12.19,
+  "alert_threshold_pct": 25.0,
   "custom_reviews": [
     {
       "review_id": "DEMO-01",
       "case_type": "Positive (clear)",
       "predicted": "POSITIVE",
-      "confidence_pct": 92.8
+      "confidence_pct": 83.9,
+      "correct": true
     },
     {
       "review_id": "DEMO-02",
       "case_type": "Negative (negation)",
-      "predicted": "POSITIVE",
-      "confidence_pct": 84.3
+      "predicted": "NEGATIVE",
+      "confidence_pct": 81.0,
+      "correct": true
     },
     {
       "review_id": "DEMO-03",
       "case_type": "Negative (contrast)",
-      "predicted": "POSITIVE",
-      "confidence_pct": 65.1
+      "predicted": "NEGATIVE",
+      "confidence_pct": 70.3,
+      "correct": true
     },
     {
       "review_id": "DEMO-04",
       "case_type": "Positive (subtle)",
       "predicted": "POSITIVE",
-      "confidence_pct": 92.6
+      "confidence_pct": 77.5,
+      "correct": true
     }
   ],
-  "micro_batches": [
+  "simulated_batches": [
     {
-      "batch": 1,
       "department": "Bottoms",
       "n": 200,
-      "pos_pct": 96.0,
-      "neg_pct": 4.0,
-      "latency_ms": 4149.0,
+      "predicted_neg_pct": 16.0,
+      "actual_neg_pct": 10.0,
+      "latency_ms": 1246,
       "status": "NORMAL"
     },
     {
-      "batch": 2,
       "department": "Dresses",
       "n": 200,
-      "pos_pct": 92.5,
-      "neg_pct": 7.5,
-      "latency_ms": 3751.5,
+      "predicted_neg_pct": 19.0,
+      "actual_neg_pct": 13.0,
+      "latency_ms": 707,
       "status": "NORMAL"
     },
     {
-      "batch": 3,
       "department": "Intimate",
       "n": 200,
-      "pos_pct": 97.0,
-      "neg_pct": 3.0,
-      "latency_ms": 3014.0,
+      "predicted_neg_pct": 16.0,
+      "actual_neg_pct": 10.0,
+      "latency_ms": 561,
       "status": "NORMAL"
     },
     {
-      "batch": 4,
       "department": "Jackets",
-      "n": 200,
-      "pos_pct": 94.5,
-      "neg_pct": 5.5,
-      "latency_ms": 3288.1,
+      "n": 171,
+      "predicted_neg_pct": 18.1,
+      "actual_neg_pct": 9.9,
+      "latency_ms": 803,
       "status": "NORMAL"
     },
     {
-      "batch": 5,
       "department": "Tops",
       "n": 200,
-      "pos_pct": 90.0,
-      "neg_pct": 10.0,
-      "latency_ms": 1814.0,
+      "predicted_neg_pct": 14.0,
+      "actual_neg_pct": 11.0,
+      "latency_ms": 605,
       "status": "NORMAL"
     }
   ]
