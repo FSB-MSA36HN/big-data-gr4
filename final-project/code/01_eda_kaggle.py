@@ -1,23 +1,19 @@
 #!/usr/bin/env python3
 """Spark RDD + Spark SQL EDA for the normalized Kaggle clothing reviews."""
-import json, os, re, sys, time
-os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
-from pathlib import Path
+import json, re, time
+from sentiment_common import DATA_PATH, OUT_DIR as OUT, build_spark, read_reviews
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from pyspark.sql import SparkSession, functions as F
+from pyspark.sql import functions as F
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data/womens_clothing_reviews.csv"
-OUT = ROOT / "outputs"
-STOP = {"the", "and", "for", "this", "that", "with", "was", "have", "from", "are", "but", "not", "you", "your", "all", "its", "had", "has", "out", "very", "just", "about", "after", "more", "than", "into", "when", "they", "them", "will", "can", "been", "were", "only", "also", "one", "two", "three", "not"}
+# "not" is deliberately absent: how often negation appears in each class is one of the findings.
+STOP = {"the", "and", "for", "this", "that", "with", "was", "have", "from", "are", "but", "you", "your", "all", "its", "had", "has", "out", "very", "just", "about", "after", "more", "than", "into", "when", "they", "them", "will", "can", "been", "were", "only", "also", "one", "two", "three"}
 
 def main():
-    OUT.mkdir(exist_ok=True)
-    spark = (SparkSession.builder.master("local[*]").appName("FSB-Kaggle-EDA").config("spark.sql.shuffle.partitions", "8").getOrCreate())
-    spark.sparkContext.setLogLevel("ERROR")
-    df = spark.read.csv(str(DATA), header=True, inferSchema=True, quote='"', escape='"')
+    OUT.mkdir(parents=True, exist_ok=True)
+    spark = build_spark("FSB-Kaggle-EDA")
+    df = read_reviews(spark)
     df = (df.withColumn("word_count", F.size(F.split(F.trim("review_text"), r"\s+")))
             .withColumn("char_count", F.length("review_text")))
     train_df = df.filter(F.col("sentiment_label") >= 0).cache()
@@ -33,6 +29,13 @@ def main():
     pos_top, neg_top = top(1), top(0)
     rdd_sec = time.perf_counter() - t0
 
+    # How often each class uses negation, and how often "good" appears in it.
+    language = spark.sql(r"""
+        SELECT sentiment_label,
+               ROUND(AVG(CASE WHEN lower(review_text) RLIKE "\\b(not|no|never|nothing|cannot)\\b|n't\\b" THEN 1 ELSE 0 END) * 100, 2) AS pct_with_negation,
+               SUM(size(split(lower(review_text), "\\bgood\\b")) - 1) AS good_count
+        FROM reviews GROUP BY sentiment_label ORDER BY sentiment_label DESC
+    """).toPandas()
     overall = spark.sql("""
         SELECT sentiment_label, COUNT(*) AS review_count,
                ROUND(AVG(word_count), 2) AS avg_words,
@@ -64,7 +67,7 @@ def main():
         FROM reviews GROUP BY CAST(FLOOR(age / 10) * 10 AS INT) ORDER BY age_band
     """).toPandas()
 
-    summary = {"source":"Kaggle: Women's E-Commerce Clothing Reviews", "license":"CC0", "total_rows_raw": int(df.count()), "total_rows_binary": int(total), "neutral_rows_excluded": int(df.filter(F.col('sentiment_label') == -1).count()), "rdd_elapsed_sec": round(rdd_sec,3), "overall": overall.to_dict('records'), "by_department": by_dept.to_dict('records'), "by_division": by_div.to_dict('records'), "by_age_band": by_age.to_dict('records'), "rdd_top_positive_words":[{"word":w,"count":int(c)} for w,c in pos_top], "rdd_top_negative_words":[{"word":w,"count":int(c)} for w,c in neg_top]}
+    summary = {"source":"Kaggle: Women's E-Commerce Clothing Reviews", "license":"CC0", "total_rows_raw": int(df.count()), "total_rows_binary": int(total), "neutral_rows_excluded": int(df.filter(F.col('sentiment_label') == -1).count()), "master": spark.sparkContext.master, "application_id": spark.sparkContext.applicationId, "data_path": DATA_PATH if DATA_PATH.startswith("hdfs") else "data/womens_clothing_reviews.csv", "rdd_elapsed_sec": round(rdd_sec,3), "negation_by_class": language.to_dict("records"), "overall": overall.to_dict('records'), "by_department": by_dept.to_dict('records'), "by_division": by_div.to_dict('records'), "by_age_band": by_age.to_dict('records'), "rdd_top_positive_words":[{"word":w,"count":int(c)} for w,c in pos_top], "rdd_top_negative_words":[{"word":w,"count":int(c)} for w,c in neg_top]}
     (OUT/'eda_summary.json').write_text(json.dumps(summary, indent=2, default=float), encoding='utf-8')
 
     navy, teal, coral, blue = '#0F172A','#0D9488','#E11D48','#2563EB'

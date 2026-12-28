@@ -1,8 +1,8 @@
 # Hướng dẫn Chạy Code & Live Demo — Sentiment Analysis with Apache Spark
 
 ## 1. Yêu cầu môi trường (Prerequisites)
-- **Java (JDK/JRE 17 hoặc 21):** kiểm tra bằng `java -version`
-- **Python 3.10 – 3.12** (khuyến nghị 3.12)
+- **Java 8, 11 hoặc 17** (các phiên bản Spark 3.5 hỗ trợ): kiểm tra bằng `java -version`. Kết quả trong repo chạy với Java 8.
+- **Python 3.10 – 3.11.** Kết quả trong repo chạy với Python 3.10 trên Ubuntu 22.04 (WSL).
 - Cài đặt thư viện:
   ```bash
   pip install -r code/requirements.txt
@@ -15,7 +15,7 @@
 
 ## 2. Thứ tự chạy toàn bộ Pipeline (Full Reproducibility)
 
-Chạy từ thư mục gốc `big-data-final-project/`:
+Chạy từ thư mục `final-project/`. Các script dùng chung `code/sentiment_common.py` (schema, cách chia train/test, các stage đặc trưng).
 
 ### Bước 0 — Tải và chuẩn hóa dataset Kaggle:
 ```bash
@@ -23,34 +23,59 @@ python code/00_prepare_kaggle_dataset.py
 ```
 Tạo `data/womens_clothing_reviews.csv` từ dataset Women's E-Commerce Clothing Reviews. Nhãn được tạo từ Rating: 4–5 là Positive, 1–2 là Negative, 3 sao là Neutral và loại khỏi huấn luyện.
 
-### Bước 1 — EDA phân tán với PySpark RDD & Spark SQL (~9 giây):
+### Bước 1 — EDA phân tán với PySpark RDD & Spark SQL:
 ```bash
 python code/01_eda_kaggle.py
 ```
 **Đầu ra:**
-- Thống kê phân bố nhãn, danh mục, division và nhóm tuổi bằng Spark SQL.
+- Thống kê phân bố nhãn, danh mục, division, nhóm tuổi và tỷ lệ dùng từ phủ định bằng Spark SQL.
 - Top 15 từ khóa tích cực & tiêu cực bằng PySpark RDD (`flatMap -> filter -> map -> reduceByKey -> sortBy`).
 - Biểu đồ: `outputs/fig1_eda_sentiment_and_categories.png`, `outputs/fig2_top_words_rdd_comparison.png`, và `outputs/eda_summary.json`.
 
-### Bước 2 — Huấn luyện Pipeline, So sánh 4 Mô hình, Cross-Validation & Scalability (~85 giây):
+### Bước 2 — Chọn đặc trưng, cross-validation và so sánh mô hình (khoảng 8 phút)
 ```bash
-python code/02_train_evaluate_pipeline.py
+python code/02_train_evaluate_pipeline.py             # chạy đầy đủ
+python code/02_train_evaluate_pipeline.py --reuse-cv  # dùng lại kết quả CV đã lưu, khoảng 3,5 phút
 ```
 **Đầu ra:**
-- So sánh 4 mô hình MLlib trên 3.846 dòng test (`rating` và `recommended_ind` đã bị loại bỏ để chống Data Leakage).
-- Tinh chỉnh 2-fold `CrossValidator` với 4 cấu hình Ridge/ElasticNet.
-- Lưu mô hình tốt nhất tại `models/best_sentiment_pipeline_model/`.
-- Xuất phân tích lỗi (`outputs/error_analysis.json`), benchmark mở rộng theo Partition & Data Volume (`outputs/model_metrics.json`) và 3 biểu đồ: `fig3`, `fig4`, `fig5`.
+- So sánh có/không có bigram và trọng số lớp bằng 3-fold CV trên tập train.
+- Tìm λ và α bằng 3-fold `CrossValidator`, chọn theo F1 của lớp Negative.
+- Kết quả của 4 thuật toán trên 3.967 dòng test, `outputs/model_metrics.json`, `outputs/error_analysis.json`, `fig3`, `fig4`.
+- Mô hình tốt nhất tại `models/best_sentiment_pipeline_model/`.
 
-### Bước 3 — Live Demo lúc Bảo vệ Cuối khóa (~12 giây):
+### Bước 3 — Benchmark (khoảng 5 phút, nên chạy khi máy rảnh)
+```bash
+python code/04_scalability_benchmark.py              # đo và vẽ fig5
+python code/04_scalability_benchmark.py --plot-only  # chỉ vẽ lại fig5
+```
+
+### Bước 4 — Live Demo lúc bảo vệ (khoảng 30 giây)
 ```bash
 python code/03_predict_live_demo_kaggle.py
 ```
-**Kịch bản 3 phút cho Nguyễn Công Trọng trình bày trực tiếp trước giảng viên:**
-1. Mở terminal, chạy `python code/03_predict_live_demo_kaggle.py`.
-2. Chỉ cho giảng viên thấy mô hình `PipelineModel` 11 stage đã lưu sẵn được nạp trong khoảng 21 giây (không cần train lại).
-3. **Demo 1:** Dự đoán 4 review tùy chỉnh; các ca phủ định/tương phản được giữ lại để minh họa giới hạn thực tế của Unigram TF-IDF.
-4. **Demo 2:** Mô phỏng 5 micro-batch (200 review/batch) theo các danh mục thời trang, thời gian xử lý khoảng 1.814–4.149 ms/batch.
+1. Mô hình 13 stage đã lưu được nạp trong khoảng 12 giây, không train lại.
+2. **Demo 1:** 4 review tự viết, gồm một ca phủ định và một ca tương phản (đúng 4/4).
+3. **Demo 2:** 5 batch mô phỏng lấy từ tập test, in tỷ lệ Negative dự đoán bên cạnh tỷ lệ thực tế.
+
+### Chạy trên HDFS + YARN
+```bash
+hdfs dfs -mkdir -p /user/$USER/sentiment
+hdfs dfs -put -f data/womens_clothing_reviews.csv /user/$USER/sentiment/
+
+export HADOOP_CONF_DIR=$HADOOP_HOME/etc/hadoop
+export SPARK_MASTER=yarn
+export REVIEWS_PATH=hdfs:///user/$USER/sentiment/womens_clothing_reviews.csv
+export OUTPUT_DIR=outputs/yarn
+export PYSPARK_SUBMIT_ARGS="--num-executors 1 --executor-cores 2 --executor-memory 1g pyspark-shell"
+python code/01_eda_kaggle.py
+yarn application -list -appStates FINISHED
+
+# Slide 7 đọc file này
+cp outputs/yarn/eda_summary.json outputs/eda_summary_yarn.json
+# Xóa biến môi trường, để các script sau chạy lại ở chế độ local
+unset HADOOP_CONF_DIR SPARK_MASTER REVIEWS_PATH OUTPUT_DIR PYSPARK_SUBMIT_ARGS
+```
+Script dùng Python của môi trường hiện tại cho cả executor, nên cách này phù hợp với cụm một node. Trên cụm nhiều node, mỗi máy cần có cùng môi trường Python.
 
 ---
 
