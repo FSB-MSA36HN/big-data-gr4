@@ -37,7 +37,7 @@ Các sàn thương mại điện tử hiện đại tiếp nhận hàng triệu 
 - **Veracity (Độ xác thực & Nhiễu):** Văn bản thực tế chứa nhiều sắc thái khó như câu phủ định (*"not bad at all"*, *"would not recommend"*), câu tương phản (*"giao hàng nhanh nhưng dùng 3 ngày đã hỏng"*), mỉa mai (*sarcasm*) và số sao không khớp lời viết (xem mục 5.4).
 
 ### 1.2 Hạn chế của Hệ thống Truyền thống & Mục tiêu Đồ án
-Các giải pháp đơn máy (`pandas` + `scikit-learn`) yêu cầu nạp toàn bộ ma trận đặc trưng vào RAM của một máy chủ duy nhất, dẫn tới lỗi tràn bộ nhớ (*Out-of-Memory*) khi tập từ vựng và số bản ghi tăng lên hàng triệu. Trong khi đó, kiến trúc **Hadoop MapReduce** thế hệ đầu tuy phân tán tốt nhưng phải ghi dữ liệu trung gian xuống đĩa HDFS sau mỗi pha *Map* và *Reduce*, gây nghẽn cổ chai I/O nghiêm trọng đối với các thuật toán Machine Learning cần lặp đi lặp lại nhiều vòng (*iterative optimization* như L-BFGS trong Logistic Regression hay các vòng boosting trong GBT).
+Các giải pháp đơn máy (`pandas` + `scikit-learn`) yêu cầu nạp toàn bộ ma trận đặc trưng vào RAM của một máy chủ duy nhất, dẫn tới lỗi tràn bộ nhớ (*Out-of-Memory*) khi tập từ vựng và số bản ghi tăng lên hàng triệu. Trong khi đó, kiến trúc **Hadoop MapReduce** thế hệ đầu tuy phân tán tốt nhưng phải ghi output của pha *Map* xuống đĩa cục bộ và output của pha *Reduce* lên HDFS, nên mỗi vòng lặp (một job) lại phải đọc ghi đĩa, gây nghẽn cổ chai I/O nghiêm trọng đối với các thuật toán Machine Learning cần lặp đi lặp lại nhiều vòng (*iterative optimization* như L-BFGS trong Logistic Regression hay các vòng boosting trong GBT).
 
 Do đó, đồ án đặt ra **4 mục tiêu cụ thể**:
 1. Xây dựng quy trình xử lý và phân tích dữ liệu đánh giá phân tán hoàn toàn bằng **Apache Spark (PySpark)**, kết hợp nhuần nhuyễn RDD, DataFrame và Spark SQL.
@@ -54,7 +54,7 @@ Trong giáo trình môn Big Data (*BigData1.key*, *MapReduce*, *Hadoop For Dummi
 
 | Tiêu chí so sánh | Hadoop MapReduce (HDFS + YARN) | Apache Spark (In-Memory DAG Engine) | Ý nghĩa đối với Sentiment Analysis |
 |---|---|---|---|
-| **Cơ chế lưu trữ trung gian** | Ghi/đọc liên tục ra đĩa HDFS sau mỗi job Map → Reduce | Lưu trữ trên bộ nhớ RAM (RDD/DataFrame `.cache()`) | Tối ưu cho các thuật toán lặp (L-BFGS, GBT, Cross-Validation) |
+| **Cơ chế lưu trữ trung gian** | Output của Map ghi ra đĩa cục bộ, output của Reduce ghi lên HDFS; job sau phải đọc lại từ HDFS | Lưu trữ trên bộ nhớ RAM (RDD/DataFrame `.cache()`) | Tối ưu cho các thuật toán lặp (L-BFGS, GBT, Cross-Validation) |
 | **Mô hình thực thi** | Cứng nhắc 2 pha Map → Shuffle/Sort → Reduce | Đồ thị không chu trình có hướng (**DAG**) + **Lazy Evaluation** | Spark chỉ tính khi gặp action như `count()`, và Catalyst tối ưu cả kế hoạch truy vấn |
 | **Hệ sinh thái xử lý** | Chủ yếu Batch Processing (Java/Streaming) | Thống nhất Batch, SQL, MLlib, GraphX, Streaming | Cùng một `PipelineModel` dùng cho huấn luyện và suy luận theo batch |
 | **Tốc độ cho ML lặp lại** | Chậm (nghẽn Disk I/O) | In-memory DAG, phù hợp ML lặp | Fit trọn pipeline trên 158.552 dòng mất 24,4s (một máy) |

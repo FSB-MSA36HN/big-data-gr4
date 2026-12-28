@@ -10,9 +10,9 @@
 
 | Thành viên | Email FSB | Nhiệm vụ Xây dựng Đồ án (Offline) | Phụ trách Slide Bảo vệ | Thời lượng nói |
 |---|---|---|---|---|
-| **1. Nguyễn Công Trọng** | `trong25MS13297@fsb.edu.vn` | Nghiên cứu bối cảnh thương mại điện tử, Big Data 4Vs, so sánh Hadoop MapReduce vs Apache Spark, tổng hợp bản đồ liên kết 14 tài liệu giáo trình | **Slide 7, 8** (Kiến trúc, Pipeline Anti-Leakage) và **Live Demo** sau slide 12 | ~5,5 phút (gồm Demo) |
+| **1. Nguyễn Công Trọng** | `trong25MS13297@fsb.edu.vn` | Thiết kế Kiến trúc hệ thống và liên kết Pipeline MLlib với dataset Kaggle, chống Data Leakage, xây dựng Live Demo | **Slide 7, 8** (Kiến trúc, Pipeline Anti-Leakage) và **Live Demo** sau slide 12 | ~5,5 phút (gồm Demo) |
 | **2. Nguyễn Văn Vũ** | `vu25MS13298@fsb.edu.vn` | Chuẩn hóa dataset Kaggle Women's E-Commerce Clothing Reviews, viết & chạy EDA bằng PySpark RDD & Spark SQL (`01_eda_kaggle.py`), phân tích insight danh mục & nhóm tuổi | **Slide 4, 5, 6** (Dữ liệu, EDA Spark SQL & RDD WordCount) | ~3,5 phút |
-| **3. Phạm Ngọc Hoà** | `hoa25MS13299@fsb.edu.vn` | Thiết kế Kiến trúc hệ thống và liên kết Pipeline MLlib với dataset Kaggle | **Slide 1, 2, 3** (Mở đầu, Bài toán & Nền tảng Spark) | ~3,5 phút |
+| **3. Phạm Ngọc Hoà** | `hoa25MS13299@fsb.edu.vn` | Nghiên cứu bối cảnh thương mại điện tử, Big Data 4Vs, so sánh Hadoop MapReduce vs Apache Spark, tổng hợp bản đồ liên kết 14 tài liệu giáo trình | **Slide 1, 2, 3** (Mở đầu, Bài toán & Nền tảng Spark) | ~3,5 phút |
 | **4. Dương Long Sơn** | `son25MS13300@fsb.edu.vn` | Đánh giá đối chứng 4 mô hình MLlib, 3-fold Cross-Validation (Ridge/ElasticNet), Phân tích lỗi (Error Analysis), Scalability Benchmark & Tổng kết hướng phát triển | **Slide 9 – 14** (Mô hình, ROC/CM, Lỗi, Scalability, Hạn chế & Kết luận) | ~4,5 phút |
 
 ### Bảng Mốc Tiến độ Nhóm (Project Milestones)
@@ -21,7 +21,7 @@
 |---|---|---|---|
 | **Mốc 1** | Tải và chuẩn hóa dataset Kaggle, thiết kế nhãn nhị phân và schema | Trọng + Vũ | `data/womens_clothing_reviews.csv` |
 | **Mốc 2** | Chạy EDA phân tán với PySpark RDD & Spark SQL, xuất biểu đồ `fig1`, `fig2` | Vũ | `01_eda_kaggle.py`, `eda_summary.json` |
-| **Mốc 3** | Xây dựng Watertight Pipeline 13 stage, so sánh 4 mô hình, 3-fold CV, Error Analysis & Scalability | Hoà + Sơn | `02_train_evaluate_pipeline.py`, `04_scalability_benchmark.py`, `fig3..5`, `models/` |
+| **Mốc 3** | Xây dựng Watertight Pipeline 13 stage, so sánh 4 mô hình, 3-fold CV, Error Analysis & Scalability | Trọng + Sơn | `02_train_evaluate_pipeline.py`, `04_scalability_benchmark.py`, `fig3..5`, `models/` |
 | **Mốc 4** | Xây dựng Live Demo (`03_predict_live_demo_kaggle.py`), hoàn thiện Báo cáo, Q&A & Slide `.pptx`, chạy thử ghép thoại 4 người | Cả nhóm (Trọng điều phối Demo) | Bộ ZIP hoàn chỉnh sẵn sàng bảo vệ |
 
 ---

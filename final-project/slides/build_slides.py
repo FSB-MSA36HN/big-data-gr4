@@ -188,7 +188,7 @@ for i, g in enumerate(["EDA phân tán bằng RDD & Spark SQL", "Pipeline MLlib 
 # ---------------- 3. SPARK vs MR ----------------
 s = base(3, "Vì sao Spark? So sánh với MapReduce & bản đồ giáo trình", "hoa", "Nền tảng Big Data")
 rows = [["Tiêu chí", "Hadoop MapReduce", "Apache Spark"],
-        ["Lưu trữ trung gian", "Ghi đĩa (HDFS) sau mỗi pha Map/Reduce", "In-Memory, đồ thị DAG"],
+        ["Lưu trữ trung gian", "Map ghi đĩa cục bộ, Reduce ghi HDFS", "In-Memory, đồ thị DAG"],
         ["ML lặp (LR, CV)", "Chậm: Disk I/O mỗi vòng lặp", "Giữ dữ liệu trong RAM (tới 100× theo sổ tay)"],
         ["Mô hình thực thi", "Từng job Map → Reduce rời rạc", "Lazy Evaluation, tối ưu cả kế hoạch"],
         ["Hệ sinh thái", "Chủ yếu Batch", "Thống nhất Batch / SQL / ML / Streaming"]]
