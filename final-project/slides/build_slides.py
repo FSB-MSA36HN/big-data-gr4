@@ -328,13 +328,18 @@ for i, (a, v, p, c) in enumerate(cm):
 s = base(11, "Phân tích lỗi & giá trị nghiệp vụ", "son", "Error Analysis")
 text(s, 0.5, 1.2, 7, 0.3, f"{ERR['total_errors']} ca sai / {vi(N_TEST)}: {ERR['missed_negative_count']} bỏ sót, {ERR['false_alarm_count']} báo động nhầm", 13, SUB, True)
 def quote(e, start, n):  # trích nguyên văn, bắt đầu từ cụm `start`
-    t = e["review_text"]; i = t.index(start); return "“…" + t[i:i + n].rsplit(" ", 1)[0] + "…”"
-miss = next(e for e in ERR["sample_missed_negatives"] if e["review_id"] == "WCR-09208")
-alarm = next(e for e in ERR["sample_false_alarms"] if e["review_id"] == "WCR-07848")
+    t = e["review_text"]; i = max(t.find(start), 0); return "“…" + t[i:i + n].rsplit(" ", 1)[0] + "…”"
+def pick(samples, review_id, note):  # sau khi train lại, ví dụ đã chọn có thể không còn: lấy ca đầu tiên
+    e = next((e for e in samples if e["review_id"] == review_id), None)
+    if e: return e, note
+    print(f"WARNING: {review_id} is no longer in error_analysis.json; slide 11 uses {samples[0]['review_id']}. Update the script and report.")
+    return samples[0], "ca sai có độ tin cậy cao nhất"
+miss, miss_note = pick(ERR["sample_missed_negatives"], "WCR-09208", "nhiều lời khen, chê gián tiếp về kích cỡ")
+alarm, alarm_note = pick(ERR["sample_false_alarms"], "WCR-07848", "khách kể lỗi thật nhưng vẫn cho 4–5 sao")
 errs = [(f"{miss['review_id']} · Bỏ sót Negative · {miss['category']}", RED, quote(miss, "This is a great top", 150),
-         f"Đoán Positive {pct(miss['confidence'])}: nhiều lời khen, chê gián tiếp về kích cỡ"),
+         f"Đoán Positive {pct(miss['confidence'])}: {miss_note}"),
         (f"{alarm['review_id']} · Báo động nhầm · {alarm['category']}", RED, quote(alarm, "the first time i wore it", 150),
-         f"Đoán Negative {pct(alarm['confidence'])}: khách kể lỗi thật nhưng vẫn cho 4–5 sao")]
+         f"Đoán Negative {pct(alarm['confidence'])}: {alarm_note}")]
 for i, (h, c, q, f) in enumerate(errs):
     y = 1.6 + i * 1.95
     rect(s, 0.5, y, 7.2, 1.8, LIGHT); rect(s, 0.5, y, 0.07, 1.8, c)

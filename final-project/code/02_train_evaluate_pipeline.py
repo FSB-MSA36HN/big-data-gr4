@@ -231,8 +231,11 @@ def main():
             best_cfg["class_weight"], regParam=best_grid["regParam"],
             elasticNetParam=best_grid["elasticNetParam"])]).fit(train_df)
     best_preds = best_model.transform(test_df).cache()
-    final, _ = evaluate(best_preds)
-    assert final["confusion_matrix"] == results[0]["confusion_matrix"], "saved model differs from the reported one"
+    # Report the saved model itself: a separate fit can differ by a few borderline reviews.
+    final, rocs[results[0]["model"]] = evaluate(best_preds)
+    if final["confusion_matrix"] != results[0]["confusion_matrix"]:
+        print("WARNING: the two fits differ slightly; reporting the saved model:", final, flush=True)
+    results[0].update(final)
     best_model.write().overwrite().save(MODEL_PATH)
     default_stops = len(StopWordsRemover.loadDefaultStopWords("english"))
     (OUT_DIR / "error_analysis.json").write_text(

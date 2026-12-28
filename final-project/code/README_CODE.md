@@ -69,6 +69,11 @@ export OUTPUT_DIR=outputs/yarn
 export PYSPARK_SUBMIT_ARGS="--num-executors 1 --executor-cores 2 --executor-memory 1g pyspark-shell"
 python code/01_eda_kaggle.py
 yarn application -list -appStates FINISHED
+
+# Slide 7 đọc file này
+cp outputs/yarn/eda_summary.json outputs/eda_summary_yarn.json
+# Xóa biến môi trường, để các script sau chạy lại ở chế độ local
+unset HADOOP_CONF_DIR SPARK_MASTER REVIEWS_PATH OUTPUT_DIR PYSPARK_SUBMIT_ARGS
 ```
 Script dùng Python của môi trường hiện tại cho cả executor, nên cách này phù hợp với cụm một node. Trên cụm nhiều node, mỗi máy cần có cùng môi trường Python.
 
