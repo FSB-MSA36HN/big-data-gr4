@@ -5,6 +5,9 @@ Environment variables (all optional) let the same scripts run locally or on a cl
   SPARK_MASTER   e.g. local[*] (default), local[4], yarn
   REVIEWS_PATH   e.g. hdfs:///user/<name>/sentiment/womens_clothing_reviews.csv
   OUTPUT_DIR     where JSON files and figures are written (default: outputs/)
+  MODEL_DIR      where the trained model is saved and loaded
+                 (default: models/..., or a folder inside OUTPUT_DIR when OUTPUT_DIR is set)
+  SPARK_DRIVER_MEMORY  driver heap (default: 2g; Spark's own default is 1g)
 """
 import os
 import sys
@@ -30,7 +33,10 @@ def local_uri(path) -> str:
 
 
 DATA_PATH = os.environ.get("REVIEWS_PATH", local_uri(ROOT / "data" / "womens_clothing_reviews.csv"))
-MODEL_PATH = local_uri(ROOT / "models" / "best_sentiment_pipeline_model")
+# A run with its own OUTPUT_DIR keeps its own model, so it cannot overwrite the committed one.
+MODEL_DIR = Path(os.environ.get("MODEL_DIR") or (
+    OUT_DIR if "OUTPUT_DIR" in os.environ else ROOT / "models") / "best_sentiment_pipeline_model")
+MODEL_PATH = local_uri(MODEL_DIR)
 
 NUM_FEATURES = 1 << 14
 SEED = 42
@@ -65,6 +71,10 @@ def build_spark(app_name: str, shuffle_partitions: int = 8) -> SparkSession:
         .master(os.environ.get("SPARK_MASTER", "local[*]"))
         .appName(app_name)
         .config("spark.sql.shuffle.partitions", str(shuffle_partitions))
+        # 2g is enough for training and the demo, and safe on 8 GB machines (see README_CODE.md).
+        # Takes effect because the scripts start the JVM themselves (python script.py).
+        # With spark-submit, pass --driver-memory instead.
+        .config("spark.driver.memory", os.environ.get("SPARK_DRIVER_MEMORY", "2g"))
         .getOrCreate()
     )
     spark.sparkContext.setLogLevel("ERROR")

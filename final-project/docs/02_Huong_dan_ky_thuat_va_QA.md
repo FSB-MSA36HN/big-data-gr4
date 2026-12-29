@@ -59,7 +59,16 @@ Tài liệu này giúp cả 4 thành viên nhóm (kể cả các bạn không ch
 **Trả lời:** Danh sách mặc định xóa cả từ phủ định như `not`, `no`, `didn't`. Trong dataset này, 75,6% review tiêu cực có từ phủ định, so với 51,0% ở review tích cực, nên xóa chúng là mất tín hiệu. Nhóm giữ lại 20 từ, và nhờ vậy bigram như *not worth* mới tồn tại.
 
 ### Câu 5: `HashingTF` khác `CountVectorizer` thế nào? Tại sao chọn `HashingTF` 16.384 chiều?
-**Trả lời:** `CountVectorizer` phải quét dữ liệu để xây từ điển, đổi lại không va chạm và tra ngược được từ. `HashingTF` băm thẳng từ sang chỉ số nên không cần từ điển, nhưng hai từ có thể rơi vào cùng ô. Dataset có khoảng 14 nghìn từ khác nhau; với 1.024 ô, trung bình 14 từ chung một ô. Vì vậy nhóm tăng lên 16.384. Khi thêm bigram, va chạm vẫn còn nhưng ít hơn.
+**Trả lời:** `CountVectorizer` phải quét dữ liệu để xây từ điển, đổi lại không va chạm và tra ngược được từ. `HashingTF` băm thẳng từ sang chỉ số nên không cần từ điển, nhưng hai từ có thể rơi vào cùng ô. Tập train có khoảng 13 nghìn từ khác nhau; với 1.024 ô, trung bình khoảng 13 từ chung một ô. Khi thêm khoảng 163 nghìn bigram, nhóm tăng lên 16.384 ô để mật độ va chạm không tăng (khoảng 11 cụm mỗi ô). Va chạm vẫn còn, nhưng cách này cho F1 Negative cao nhất trong các cấu hình đã thử.
+
+**Nếu bị hỏi thêm: bigram đóng góp bao nhiêu?** Giữ nguyên 16.384 chiều, trọng số lớp, λ = 0,05 và α = 0,1, rồi so sánh có và không có bigram:
+
+| 16.384 chiều | F1 Negative (CV) | F1 Negative (test) | Recall Negative | Báo động nhầm |
+|---|---:|---:|---:|---:|
+| Chỉ unigram | 0,732 | 0,709 | 91,4% | 301 |
+| Unigram + bigram | 0,743 | 0,734 | 89,0% | 243 |
+
+Bigram giúp giảm 58 báo động nhầm, đổi lại bỏ sót thêm 11 review tiêu cực (39 → 50). Phần tăng lớn hơn đến từ số chiều: chỉ dùng unigram, tăng từ 1.024 lên 16.384 ô đưa F1 khi CV từ 0,644 lên 0,732. Đây là thí nghiệm bổ sung sau khi đã chọn mô hình, không dùng để chọn cấu hình.
 
 ### Câu 6: Tại sao Logistic Regression tốt hơn các mô hình cây?
 **Trả lời:** Trong TF-IDF thưa, cảm xúc đến từ nhiều từ, mỗi từ góp một ít. Logistic Regression cộng tất cả đóng góp đó; cây chỉ xét một từ ở mỗi nút. F1 Negative của LR là 0,7339, Random Forest 0,5246, GBT 0,4731. Nhóm chỉ tinh chỉnh LR, nên các mô hình cây có thể còn cải thiện được.
