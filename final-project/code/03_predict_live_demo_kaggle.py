@@ -4,7 +4,7 @@ import json
 import time
 
 from sentiment_common import (
-    LABEL, MODEL_PATH, OUT_DIR, ROOT, build_spark, preprocess, read_reviews, split_train_test,
+    LABEL, MODEL_DIR, MODEL_PATH, OUT_DIR, build_spark, preprocess, read_reviews, split_train_test,
 )
 from pyspark.ml import PipelineModel
 from pyspark.sql import functions as F
@@ -19,8 +19,8 @@ CUSTOM = [
 
 
 def main():
-    if not (ROOT / "models" / "best_sentiment_pipeline_model").exists():
-        raise FileNotFoundError("Chưa có model. Hãy chạy trước: python code/02_train_evaluate_pipeline.py")
+    if not MODEL_DIR.exists():
+        raise FileNotFoundError(f"Chưa có model tại {MODEL_DIR}. Hãy chạy trước: python code/02_train_evaluate_pipeline.py")
     spark = build_spark("FSB-Sentiment-Live-Demo", shuffle_partitions=4)
     t = time.perf_counter()
     model = PipelineModel.load(MODEL_PATH)

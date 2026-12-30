@@ -43,6 +43,31 @@ python code/02_train_evaluate_pipeline.py --reuse-cv  # dùng lại kết quả 
 - Kết quả của 4 thuật toán trên 3.967 dòng test, `outputs/model_metrics.json`, `outputs/error_analysis.json`, `fig3`, `fig4`.
 - Mô hình tốt nhất tại `models/best_sentiment_pipeline_model/`.
 
+`--reuse-cv` dừng lại và báo lỗi nếu dữ liệu, lưới tham số, số fold, seed hoặc code tạo đặc trưng đã thay đổi so với lúc chạy CV.
+
+**Biến môi trường tùy chọn:**
+
+| Biến | Mặc định | Ý nghĩa |
+|---|---|---|
+| `OUTPUT_DIR` | `outputs/` | Nơi ghi JSON và biểu đồ. Khi đặt biến này, model cũng được lưu trong thư mục đó, nên không ghi đè model trong `models/`. |
+| `MODEL_DIR` | theo `OUTPUT_DIR` | Nơi lưu và nạp model. Ví dụ, để demo dùng model có sẵn khi đã đặt `OUTPUT_DIR`: `MODEL_DIR=models/best_sentiment_pipeline_model`. |
+| `SPARK_DRIVER_MEMORY` | `2g` | Bộ nhớ của Spark driver. Có thể tăng, ví dụ `4g`, nếu máy còn trống RAM. |
+
+**Vì sao bộ nhớ driver mặc định là 2g, không phải 6g như bản cũ?**
+- Code phải chạy được trên máy của mọi thành viên. Trên máy 8 GB RAM, hoặc WSL được cấp ít RAM, mức 6g có thể làm máy chậm hẳn hoặc khiến tiến trình bị tắt giữa chừng.
+- 2g là đủ: nhóm đã chạy trọn bước huấn luyện và demo ở mức này trên WSL có 8 GB RAM. Demo chỉ nạp model có sẵn rồi dự đoán.
+- Mức RAM không làm đổi kết quả của mô hình chính: số liệu Logistic Regression giống hệt lần chạy trước với mức mặc định của Spark (1g).
+
+Nếu gặp `OutOfMemoryError` và máy còn trống RAM, hãy tăng mức này khi chạy, không cần sửa code:
+```bash
+# Linux, macOS, WSL
+SPARK_DRIVER_MEMORY=4g python code/03_predict_live_demo_kaggle.py
+```
+```powershell
+# Windows PowerShell
+$env:SPARK_DRIVER_MEMORY="4g"; python code/03_predict_live_demo_kaggle.py
+```
+
 ### Bước 3 — Benchmark (khoảng 5 phút, nên chạy khi máy rảnh)
 ```bash
 python code/04_scalability_benchmark.py              # đo và vẽ fig5
@@ -73,7 +98,7 @@ yarn application -list -appStates FINISHED
 # Slide 7 đọc file này
 cp outputs/yarn/eda_summary.json outputs/eda_summary_yarn.json
 # Xóa biến môi trường, để các script sau chạy lại ở chế độ local
-unset HADOOP_CONF_DIR SPARK_MASTER REVIEWS_PATH OUTPUT_DIR PYSPARK_SUBMIT_ARGS
+unset HADOOP_CONF_DIR SPARK_MASTER REVIEWS_PATH OUTPUT_DIR MODEL_DIR PYSPARK_SUBMIT_ARGS
 ```
 Script dùng Python của môi trường hiện tại cho cả executor, nên cách này phù hợp với cụm một node. Trên cụm nhiều node, mỗi máy cần có cùng môi trường Python.
 

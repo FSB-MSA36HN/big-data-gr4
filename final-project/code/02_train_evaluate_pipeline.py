@@ -6,14 +6,18 @@ training rows. The test rows are only used once, to report the final numbers.
 The target of the project is to catch negative reviews (12% of the data), so models are
 selected by the F1 score of the Negative class, not by accuracy or ROC-AUC.
 
---reuse-cv skips steps 1 and 2 and reads their results from outputs/model_metrics.json.
+--reuse-cv skips steps 1 and 2 and reads their results from model_metrics.json in OUTPUT_DIR, or
+from outputs/ if that folder has none. It stops if the data, grid, folds, seed or the code that
+builds the features has changed since those results were computed.
 """
+import hashlib
+import inspect
 import json
 import sys
 import time
 
 from sentiment_common import (
-    LABEL, MODEL_PATH, NEGATIONS, NUM_FEATURES, OUT_DIR, SEED, add_class_weight, build_feature_stages,
+    LABEL, MODEL_PATH, NEGATIONS, NUM_FEATURES, OUT_DIR, ROOT, SEED, add_class_weight, build_feature_stages,
     build_spark, custom_stop_words, preprocess, read_reviews, split_train_test,
 )
 
@@ -176,6 +180,31 @@ def select_by_cv(train_df):
     return ablation, cv_grid, cv_sec, cv_model.bestModel
 
 
+def cv_settings(train_df):
+    """Everything the CV scores depend on. Saved with them, and compared before reusing them."""
+    parts = [preprocess, split_train_test, add_class_weight, custom_stop_words, build_feature_stages,
+             logistic, cross_validate, select_by_cv]
+    code = "\n".join([inspect.getsource(f) for f in parts] + sorted(NEGATIONS) + [str(NUM_FEATURES)])
+    columns = [F.col(c) for c in sorted(train_df.columns)]
+    data = train_df.agg(F.sum(F.xxhash64(*columns).cast("decimal(38,0)"))).first()[0]
+    return {"folds": FOLDS, "seed": SEED, "reg_values": REG_VALUES, "elastic_values": ELASTIC_VALUES,
+            "train_data_hash": str(data), "feature_code_hash": hashlib.sha256(code.encode("utf-8")).hexdigest()[:16]}
+
+
+def load_previous_cv(settings):
+    name = "model_metrics.json"
+    path = next((d / name for d in (OUT_DIR, ROOT / "outputs") if (d / name).exists()), None)
+    if path is None:
+        sys.exit("No saved CV results found, run without --reuse-cv")
+    previous = json.loads(path.read_text(encoding="utf-8"))
+    saved = previous.get("cv_settings", {})
+    changed = [k for k in settings if saved.get(k) != settings[k]]
+    if changed:
+        sys.exit(f"CV results in {path} do not match this run ({', '.join(changed)}), run without --reuse-cv")
+    print(f"Reusing CV results from {path}", flush=True)
+    return previous
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     spark = build_spark("FSB-Sentiment-Train")
@@ -187,9 +216,9 @@ def main():
     n_test_pos = test_df.filter(F.col(LABEL) == 1).count()
     print(f"Train={n_train:,} Test={n_test:,} class weights={weights}", flush=True)
 
+    settings = cv_settings(train_df)
     if "--reuse-cv" in sys.argv:
-        previous = json.loads((OUT_DIR / "model_metrics.json").read_text(encoding="utf-8"))
-        assert previous["train_rows"] == n_train, "training data changed, run without --reuse-cv"
+        previous = load_previous_cv(settings)
         ablation, cv_grid, cv_sec = previous["ablation"], previous["cv_grid"], previous["cv_total_sec"]
         best_model = None
     else:
@@ -247,6 +276,7 @@ def main():
         "class_weights": {str(k): round(v, 4) for k, v in weights.items()},
         "pipeline_stages": len(best_model.stages), "negations_kept": default_stops - len(custom_stop_words()),
         "negation_list_size": len(NEGATIONS), "selection_metric": "F1 of the Negative class", "cv_folds": FOLDS,
+        "cv_settings": settings,
         "ablation": ablation, "cv_grid": cv_grid, "best_params": best_grid, "cv_total_sec": round(cv_sec, 1),
         "model_results": results}, indent=2, ensure_ascii=False), encoding="utf-8")
     plot(results, rocs, final)
